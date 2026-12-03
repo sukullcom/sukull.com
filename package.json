@@ -36,6 +36,7 @@
     "@codemirror/lang-javascript": "^6.2.2",
     "@codemirror/lang-python": "github:codemirror/lang-python",
     "@hello-pangea/dnd": "^18.0.1",
+    "@mediapipe/tasks-vision": "^1.2.3",
     "@monaco-editor/react": "^4.6.0",
     "@radix-ui/react-avatar": "^1.1.1",
     "@radix-ui/react-dialog": "^1.1.2",

@@ -1,16 +1,36 @@
 import { FeedWrapper } from "@/components/feed-wrapper";
 import CustomCard from "@/components/custom-card";
 import Image from "next/image";
-import { Zap, Brain, CircleCheck, Target, Grid3X3, Palette, Languages } from "lucide-react";
+import { Zap, Brain, CircleCheck, Target, Grid3X3, Palette, Languages, Music2, Piano, Drum } from "lucide-react";
 
 interface GameData {
   id: string;
   name: string;
   imageSrc?: string;
   icon?: React.ReactNode;
+  /** Varsayılan `/games/<id>`; tam ekran deneyimler kendi adresinde durur. */
+  href?: string;
 }
 
 const gamesData: GameData[] = [
+  {
+    id: "air-harp",
+    name: "Air Harp",
+    icon: <Music2 className="w-14 h-14 text-suk-play" />,
+    href: "/air-harp",
+  },
+  {
+    id: "air-piano",
+    name: "Air Piano",
+    icon: <Piano className="w-14 h-14 text-suk-play" />,
+    href: "/air-piano",
+  },
+  {
+    id: "air-drums",
+    name: "Air Drums",
+    icon: <Drum className="w-14 h-14 text-suk-play" />,
+    href: "/air-drums",
+  },
   {
     id: "snakable",
     name: "Snakable",
@@ -79,7 +99,7 @@ const GamesPage = async () => {
                   imageSrc={game.imageSrc}
                   icon={game.icon}
                   title={game.name}
-                  href={`/games/${game.id}`}
+                  href={game.href ?? `/games/${game.id}`}
                   buttonText="Oyna"
                   variant="muted"
                 />

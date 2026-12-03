@@ -11,6 +11,7 @@ import {
 import { getApiAllowedOrigins } from '@/lib/same-origin-api'
 import { isPublicShareImage, isRetiredMarketplacePath } from '@/lib/marketplace/public-path'
 import { isPublicPrivateLessonPath } from '@/lib/private-lesson-public'
+import { permissionsPolicyFor } from '@/lib/permissions-policy'
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -149,7 +150,6 @@ const SECURITY_HEADERS_ENTRIES: ReadonlyArray<readonly [string, string]> = Objec
   ['X-Content-Type-Options', 'nosniff'],
   ['Referrer-Policy', 'strict-origin-when-cross-origin'],
   ['X-XSS-Protection', '1; mode=block'],
-  ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'],
   ['Content-Security-Policy', CSP_HEADER_VALUE],
 ] as const);
 
@@ -271,6 +271,9 @@ function applyHeaders(
   for (const [k, v] of SECURITY_HEADERS_ENTRIES) {
     response.headers.set(k, v);
   }
+  // Kamera yalnızca Air Harp sayfasında açılabilir; sitenin geri kalanında
+  // `camera=()` ile kapalı kalır.
+  response.headers.set('Permissions-Policy', permissionsPolicyFor(pathname));
   response.headers.set(REQUEST_ID_HEADER, requestId);
 
   const policy = classifyCachePolicy(pathname, isAuthenticatedRoute);
@@ -637,6 +640,6 @@ export const config = {
      * NOT: `/_next/data` (RSC flight) dahil — korumalı sayfalarda oturum
      * kontrolü için middleware gerekir.
      */
-    "/((?!_next/static|_next/image|_next/webpack-hmr|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|icon$|apple-icon$|icons/|heads/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|_next/webpack-hmr|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|icon$|apple-icon$|icons/|heads/|vendor/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|webmanifest)$).*)",
   ],
 }

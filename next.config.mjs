@@ -173,6 +173,27 @@ const nextConfig = {
           },
         ],
       },
+      // Air Harp el takip modeli + WASM (~22 MB). Dosya adları paket sürümüyle
+      // değişmediği için bir günlük önbellek + SWR: güncellemede en geç ertesi gün yenilenir.
+      {
+        source: '/vendor/air-harp/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      // Air Piano piyano örnekleri (~1,9 MB, değişmez).
+      {
+        source: '/vendor/air-piano/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=604800, stale-while-revalidate=2592000',
+          },
+        ],
+      },
       // İkon dosyaları — sürüm query (`?v=5`) değişince yeni dosya gelir.
       {
         source: '/icons/:path*',
