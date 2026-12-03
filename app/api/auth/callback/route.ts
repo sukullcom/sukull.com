@@ -230,7 +230,7 @@ export async function GET(request: NextRequest) {
                                 next === '/reset-password' ||
                                 requestUrl.href.includes('type=recovery');
 
-    let redirectTo = '/';
+    let redirectTo = '/learn';
     
     if (isPasswordRecovery) {
       redirectTo = '/reset-password';
@@ -274,7 +274,7 @@ export async function GET(request: NextRequest) {
       }
       
       if (next && next !== '/reset-password') {
-        redirectTo = safeNextPath(next, '/');
+        redirectTo = safeNextPath(next, '/learn');
       }
     }
     

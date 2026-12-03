@@ -1,0 +1,63 @@
+{
+  "edits": [
+    {"id":28567,"options":[
+      {"id":116038,"from":"Çok dikkatli dinlemek","to":"Konuşulanları can kulağıyla dinlemek"},
+      {"id":116039,"from":"Hiç duymamak","to":"Söyleneni duyup hemen başkasına anlatmak"},
+      {"id":116040,"from":"Kulaklarını tıkamak","to":"Kendisine söyleneni duymazdan gelmek"}]},
+    {"id":28571,"options":[
+      {"id":116058,"from":"Su çok önemlidir.","to":"Suyu tasarruflu kullanmak gerekir."},
+      {"id":116059,"from":"Göller damlalardan oluşur.","to":"Her işin zamanında yapılması gerekir."},
+      {"id":116060,"from":"Yağmur yağınca göl oluşur.","to":"Bir işe başlamak, bitirmekten zordur."}]},
+    {"id":28573,"options":[
+      {"id":116065,"from":"Öğrenciler tek başına çalışmak yerine grup ödevi yaptılar.","to":"Öğrenciler ödevi paylaşıp birlikte bitirdiler."},
+      {"id":116066,"from":"Ali sabah çok erken kalktı.","to":"Ali sabah erkenden kalkıp koşuya çıktı."},
+      {"id":116067,"from":"Ayşe bahçede tek başına çiçek topladı.","to":"Ayşe bahçedeki çiçekleri tek başına suladı."},
+      {"id":116068,"from":"Mehmet tek başına kitap okudu.","to":"Mehmet kütüphanede sessizce kitap okudu."}]},
+    {"id":28579,"options":[
+      {"id":116093,"from":"Ali okula gitti.","to":"Ali okula erkenden gitti."},
+      {"id":116094,"from":"Yıldız çok çalışkan bir öğrenci.","to":"Yıldız sınıfın en çalışkanı."},
+      {"id":116095,"from":"Köpek havladı.","to":"Gökte parlak bir yıldız vardı."},
+      {"id":116096,"from":"Çiçekler açtı.","to":"Köpek bütün gece havladı."}]},
+    {"id":28656,"options":[
+      {"id":116453,"from":"Annesi: dedi ki git.","to":"Annem: dün akşam bize kek yaptı."},
+      {"id":116454,"from":"Öğretmen şunları söyledi: \"Derslerinize çalışın.\"","to":"Öğretmen şunu söyledi: \"Çalışın.\""},
+      {"id":116455,"from":"Bugün: hava güzeldi.","to":"Bugün hava: çok güzel ve güneşli."},
+      {"id":116456,"from":"Okul: bahçesi geniştir.","to":"Okulun: bahçesi geniş ve yeşildir."}]},
+    {"id":28657,"options":[
+      {"id":116458,"from":"Bugün okula... gittim.","to":"Bugün okula... erkenden gittim."},
+      {"id":116459,"from":"...Dün hava güzeldi.","to":"...Dün hava çok güzel ve sıcaktı."},
+      {"id":116460,"from":"Kitabı okudum....","to":"Kitabı dün akşam bitirdim...."}]},
+    {"id":28668,"options":[
+      {"id":116509,"from":"Ormanlar çok önemlidir.","to":"Ormanlar doğa için çok önemli alanlardır."},
+      {"id":116511,"from":"Ormanlar kesilmelidir.","to":"Ağaçlar kesilip ekonomiye kazandırılmalıdır."},
+      {"id":116512,"from":"Denizler de önemlidir.","to":"Denizler ormanlardan daha çok oksijen üretir."}]},
+    {"id":28686,"options":[
+      {"id":116593,"from":"Saat bozuktur.","to":"Saat bozulup durmuştur."},
+      {"id":116594,"from":"Kişinin görme sorunu vardır veya ortam karanlıktır.","to":"Kişi rakamları net göremiyordur."},
+      {"id":116595,"from":"Kişi saat okumayı bilmiyordur.","to":"Kişi saati okumayı bilmiyordur."},
+      {"id":116596,"from":"Saat çok büyüktür.","to":"Saat geç olduğu için uykuludur."}]},
+    {"id":28710,"options":[
+      {"id":116705,"from":"-da (hâl eki) ve -yız (kişi eki)","to":"-da (hâl) ve -yız (kişi)"},
+      {"id":116706,"from":"-ul ve -dayız","to":"-ul (yapım) ve -da (hâl)"},
+      {"id":116707,"from":"Sadece -da","to":"Yalnızca -da (hâl)"},
+      {"id":116708,"from":"Sadece -yız","to":"Yalnızca -yız (kişi)"}]},
+    {"id":28711,"options":[
+      {"id":116709,"from":"Çekim eki her zaman sondadır.","to":"Çekim eki her zaman yapım ekinden önce gelir."},
+      {"id":116710,"from":"Yapım eki sözcüğün anlamını veya türünü değiştirir, çekim eki değiştirmez.","to":"Yapım eki yeni sözcük türetir, çekim eki türetmez."},
+      {"id":116711,"from":"Yapım eki kısa, çekim eki uzundur.","to":"Yapım eki tek heceli, çekim eki iki hecelidir."},
+      {"id":116712,"from":"Çekim eki sadece fiillere gelir.","to":"Yapım eki fiillere, çekim eki isimlere gelir."}]},
+    {"id":28715,"options":[
+      {"id":116729,"from":"Ünlü düşmesi","to":"Ünlü düşmesi"},
+      {"id":116730,"from":"Ünsüz benzeşmesi (ünsüz sertleşmesi)","to":"Ünsüz benzeşmesi"},
+      {"id":116731,"from":"Ünlü daralması","to":"Ünsüz yumuşaması"}]},
+    {"id":28723,"options":[
+      {"id":116767,"from":"Kaynaştırma (araya 's' ünsüzü girer)","to":"Kaynaştırma"}]}
+  ],
+  "add": [
+    {"lessonId":3315,"type":"DRAG_DROP","question":"Sözcük çiftlerini sınıflandır.","explanation":"Eş anlamlılar aynı anlamı, zıt anlamlılar karşıt anlamı taşır.","zones":[{"label":"Eş anlamlı"},{"label":"Zıt anlamlı"}],"items":[{"text":"cevap – yanıt","zone":0},{"text":"uzun – kısa","zone":1},{"text":"okul – mektep","zone":0},{"text":"zengin – yoksul","zone":1},{"text":"siyah – kara","zone":0},{"text":"erken – geç","zone":1}]},
+    {"lessonId":3319,"type":"DRAG_DROP","question":"İsimleri özel isim ve cins isim olarak sınıflandır.","explanation":"Özel isimler tek bir varlığa verilen adlardır ve büyük harfle başlar.","zones":[{"label":"Özel isim"},{"label":"Cins isim"}],"items":[{"text":"Ankara","zone":0},{"text":"kitap","zone":1},{"text":"Van Gölü","zone":0},{"text":"masa","zone":1},{"text":"Atatürk","zone":0},{"text":"deniz","zone":1}]},
+    {"lessonId":3324,"type":"DRAG_DROP","question":"Sözcükleri fiil olanlar ve olmayanlar diye ayır.","explanation":"Fiiller iş, oluş veya hareket bildirir ve -mek/-mak eki alabilir.","zones":[{"label":"Fiil"},{"label":"Fiil değil"}],"items":[{"text":"okudu","zone":0},{"text":"güzel","zone":1},{"text":"yazacak","zone":0},{"text":"kalem","zone":1},{"text":"gülüyor","zone":0},{"text":"mavi","zone":1}]},
+    {"lessonId":3338,"type":"DRAG_DROP","question":"Özellikleri ait oldukları metin türüne yerleştir.","explanation":"Hikâyede olay, kişi, yer ve zaman; şiirde dize ve kıta; bilgilendirici metinde bilgi aktarımı öne çıkar.","zones":[{"label":"Hikâye"},{"label":"Şiir"},{"label":"Bilgilendirici"}],"items":[{"text":"Olay, kişi, yer ve zaman vardır","zone":0},{"text":"Dize ve kıtalardan oluşur","zone":1},{"text":"Bir konuda bilgi verir","zone":2},{"text":"Uyak bulunabilir","zone":1},{"text":"Kahramanın başından geçenleri anlatır","zone":0},{"text":"Ansiklopedi maddesi bu türdendir","zone":2}]},
+    {"lessonId":3341,"type":"DRAG_DROP","question":"Tireden sonraki ekleri yapım eki ve çekim eki olarak sınıflandır.","explanation":"Yapım ekleri yeni sözcük türetir (göz → gözlük); çekim ekleri sözcüğü cümleye bağlar (kitap → kitaplar).","zones":[{"label":"Yapım eki"},{"label":"Çekim eki"}],"items":[{"text":"göz-lük","zone":0},{"text":"kitap-lar","zone":1},{"text":"simit-çi","zone":0},{"text":"ev-de","zone":1},{"text":"tuz-lu","zone":0},{"text":"kalem-im","zone":1}]}
+  ]
+}

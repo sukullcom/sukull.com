@@ -9,7 +9,7 @@ import {
   tryExtractTokenExpiry,
 } from '@/utils/supabase/session-cache'
 import { getApiAllowedOrigins } from '@/lib/same-origin-api'
-import { isPublicExamplePath, isPublicMarketplacePath, isPublicShareImage } from '@/lib/marketplace/public-path'
+import { isPublicShareImage, isRetiredMarketplacePath } from '@/lib/marketplace/public-path'
 import { isPublicPrivateLessonPath } from '@/lib/private-lesson-public'
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -250,8 +250,6 @@ function classifyCachePolicy(pathname: string, isAuthenticatedRoute: boolean): C
       pathname === '/unauthorized' ||
       pathname === '/robots.txt' ||
       pathname === '/sitemap.xml' ||
-      isPublicMarketplacePath(pathname) ||
-      isPublicExamplePath(pathname) ||
       isPublicShareImage(pathname) ||
       isPublicPrivateLessonPath(pathname))
   ) {
@@ -334,6 +332,13 @@ export async function middleware(req: NextRequest) {
   const forwardedHeaders = new Headers(req.headers);
   forwardedHeaders.set(REQUEST_ID_HEADER, requestId);
 
+  // Kapatılan hizmet pazarı sayfaları → eğitim ana sayfası.
+  if (isRetiredMarketplacePath(pathname)) {
+    const redirect = NextResponse.redirect(new URL('/', req.url));
+    redirect.headers.set(REQUEST_ID_HEADER, requestId);
+    return redirect;
+  }
+
   if (disabledRoutes.some(r => pathname === r || pathname.startsWith(r + '/'))) {
     const redirect = NextResponse.redirect(new URL('/games', req.url));
     redirect.headers.set(REQUEST_ID_HEADER, requestId);
@@ -351,8 +356,6 @@ export async function middleware(req: NextRequest) {
   const isPublic =
     pathname === '/' ||
     publicPaths.some((p) => pathname === p || pathname.startsWith(p)) ||
-    isPublicMarketplacePath(pathname) ||
-    isPublicExamplePath(pathname) ||
     isPublicShareImage(pathname) ||
     isAuthApi ||
     isPublicDocument;
@@ -397,6 +400,17 @@ export async function middleware(req: NextRequest) {
   }
 
   if (pathname === '/') {
+    // Oturum çerezi olan kullanıcı tanıtım sayfasını görmez, derslerine gider.
+    // Süresi dolmuş çerezde `/learn` zaten `/login`e yönlendirir.
+    const hasSessionCookie = req.cookies
+      .getAll()
+      .some((c) => c.name.startsWith('sb-') && c.name.includes('-auth-token'));
+    if (hasSessionCookie) {
+      const redirect = NextResponse.redirect(new URL('/learn', req.url));
+      redirect.headers.set(REQUEST_ID_HEADER, requestId);
+      redirect.headers.set('Cache-Control', 'private, no-store, max-age=0, must-revalidate');
+      return redirect;
+    }
     const { response } = createClient(req, { [REQUEST_ID_HEADER]: requestId });
     applyHeaders(response, pathname, requestId, false, req);
     return response;
@@ -414,8 +428,6 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/yasal/') ||
     pathname === '/courses' ||
     pathname.startsWith('/courses/') ||
-    isPublicMarketplacePath(pathname) ||
-    isPublicExamplePath(pathname) ||
     isPublicShareImage(pathname)
   ) {
     const response = NextResponse.next({ request: { headers: forwardedHeaders } });
@@ -470,7 +482,7 @@ export async function middleware(req: NextRequest) {
       if (publicPaths.some((p) => pathname === p)) {
         if (pathname === '/reset-password' || pathname === '/clear-session') return response;
         if (pathname === '/login' && req.nextUrl.searchParams.get('logout') === 'true') return response;
-        const redirect = NextResponse.redirect(new URL('/', req.url));
+        const redirect = NextResponse.redirect(new URL('/learn', req.url));
         redirect.headers.set(REQUEST_ID_HEADER, requestId);
         return redirect;
       }
@@ -496,7 +508,7 @@ export async function middleware(req: NextRequest) {
     if (user && publicPaths.some(p => pathname === p)) {
       if (pathname === '/reset-password' || pathname === '/clear-session') return response;
       if (pathname === '/login' && req.nextUrl.searchParams.get('logout') === 'true') return response;
-      const redirect = NextResponse.redirect(new URL('/', req.url));
+      const redirect = NextResponse.redirect(new URL('/learn', req.url));
       redirect.headers.set(REQUEST_ID_HEADER, requestId);
       return redirect;
     }

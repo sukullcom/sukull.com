@@ -1,6 +1,6 @@
 import { FeedWrapper } from "@/components/feed-wrapper";
 import { ReferralInviteShopCard } from "@/components/referral-invite-dialog";
-import { getUserProgress, checkSubscriptionStatus } from "@/db/queries";
+import { getUserProgress } from "@/db/queries";
 import { getServerUser } from "@/lib/auth";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -12,10 +12,7 @@ const ShopPage = async () => {
     redirect("/login");
   }
 
-  const userProgressData = getUserProgress();
-  const hasInfiniteHearts = checkSubscriptionStatus(user.id);
-
-  const [userProgress, hasActiveSubscription] = await Promise.all([userProgressData, hasInfiniteHearts]);
+  const userProgress = await getUserProgress();
 
   if (!userProgress || !userProgress.activeCourse) {
     redirect("/courses?message=select-course");
@@ -36,9 +33,7 @@ const ShopPage = async () => {
           <Items
             hearts={userProgress.hearts}
             points={userProgress.points}
-            hasActiveSubscription={hasActiveSubscription}
             hasInfiniteHearts={userProgress.hasInfiniteHearts}
-            subscriptionExpiresAt={userProgress.subscriptionExpiresAt}
             streakFreezeCount={userProgress.streakFreezeCount ?? 0}
           />
         </div>

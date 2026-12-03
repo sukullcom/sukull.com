@@ -14,7 +14,7 @@ export default function CreateAccountPage({
       <p className="text-sm font-bold uppercase tracking-wide text-suk-brand">Sukull</p>
       <h1 className="mt-2 text-3xl font-extrabold text-foreground">Hesap oluştur</h1>
       <p className="mb-6 mt-2 text-sm leading-relaxed text-muted-foreground">
-        Hizmet al veya hizmet ver. Hesap ücretsiz; Sukull ücret almaz.
+        E-posta ve şifren yeterli. Sonra sınıfını ve okulunu seçip derslere başlarsın.
       </p>
       <div className="w-full rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
         <CreateAccountForm referralCodeFromUrl={referralFromUrl} />

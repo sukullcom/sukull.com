@@ -1,0 +1,28 @@
+{
+  "set": [
+    [37142,153471,"Bütün canlılara merhamet eden"],[37142,153472,"Çok güçlü ve kuvvetli olan"],[37142,153473,"Her şeyi en iyi bilen"],[37142,153474,"Bütün canlılara rızık veren"],
+    [37148,153499,"Her şeyin bilinçli bir yaratıcısı olduğunu"],[37148,153500,"Doğanın tamamen tesadüfen oluştuğunu"],[37148,153501,"Doğayı insanların yarattığını"],[37148,153502,"Doğada hiçbir düzen bulunmadığını"],
+    [37160,153555,"Elinden geleni yapıp Allah'a güvenmeli"],[37160,153556,"Hiçbir şey yapmadan beklemeli"],[37160,153557,"Yalnızca üzülüp ağlamalı"],[37160,153558,"Hemen pes edip vazgeçmeli"],
+    [37163,153571,"Çalıştıktan sonra sonucu Allah'a bırakmak"],[37163,153572,"Hiç çalışmadan yalnızca Allah'a güvenmek"],[37163,153573,"Yalnızca ibadet edip çalışmayı bırakmak"],[37163,153574,"Her işte başkalarının yardımını beklemek"],
+    [37172,153611,"Yüz, kollar, ayaklar yıkanır; baş meshedilir"],[37172,153612,"Yalnızca eller ve yüz yıkanır"],[37172,153613,"Yalnızca yüz ve baş yıkanır"],[37172,153614,"Yalnızca ayaklar ve kollar yıkanır"],
+    [37178,153639,"Eğilip elleri dizlere koymak"],[37178,153640,"Alnı yere koyup kapanmak"],[37178,153641,"Ellerini bağlayıp ayakta durmak"],[37178,153642,"Dizlerin üzerine oturmak"],
+    [37181,153655,"Başlangıç tekbirinden sonra"],[37181,153656,"Rükûda eğilirken"],[37181,153657,"Secdeye kapanınca"],[37181,153658,"Selam verdikten sonra"],
+    [37190,153695,"Birlik ve kardeşlik duygusunu güçlendirir"],[37190,153696,"Yalnızca ibadetin yerine getirilmesini sağlar"],[37190,153697,"Toplum için hiçbir katkısı yoktur"],[37190,153698,"Yalnızca büyükler için önem taşır"],
+    [37195,153720,"Hz. Muhammed'e indirilen son ilahi kitaptır"],[37195,153719,"Hz. Musa'ya indirilen ilahi kitaptır"],[37195,153721,"Farsça olarak indirilmiş ilahi kitaptır"],[37195,153722,"Toplam 50 sureden oluşan ilahi kitaptır"],
+    [37207,153775,"Ondan sonra ilahi kitap gönderilmeyecek"],[37207,153776,"İlahi kitapların en kısası olduğu"],[37207,153777,"Yalnızca Araplara gönderildiği"],[37207,153778,"Önceki kitapların tekrarı olduğu"],
+    [37214,153807,"Peygamber ve toplumların ibretlik hikâyesi"],[37214,153808,"Kur'an'ın sayfalarına verilen ad"],[37214,153809,"Namazda okunan duaların genel adı"],[37214,153810,"Kur'an'daki uzun surelere verilen ad"],
+    [37220,153835,"Bolluk ve bereket"],[37220,153836,"Güneşin doğuşu"],[37220,153837,"Yıldızların ışığı"],[37220,153838,"Dağların yüksekliği"],
+    [37225,153859,"Putları bırakıp yalnız Allah'a ibadet etmeleri"],[37225,153860,"Daha büyük ve güzel evler yapmaları"],[37225,153861,"Yurtlarını bırakıp başka ülkeye göç etmeleri"],[37225,153862,"Daha çok hayvan besleyip zenginleşmeleri"],
+    [37226,153863,"Doğru yolda sabırla devam etmek"],[37226,153864,"Büyük gemiler yapmayı öğrenmek"],[37226,153865,"Denizcilik bilgisi edinmek"],[37226,153866,"Hayvanları evcilleştirmeyi öğrenmek"],
+    [37247,153960,"Hastaları iyileştirme"],[37247,153959,"Denizi ikiye yarma"],[37247,153961,"Ateşte yanmama"],[37247,153962,"Büyük gemi yapma"],
+    [37249,153971,"Allah'a güvenmek, doğru ve sabırlı olmak"],[37249,153972,"Olabildiğince çok mal biriktirip zengin olmak"],[37249,153973,"Herkesle tartışıp kavga etmek"],[37249,153974,"İnsanlardan uzaklaşıp yalnız yaşamak"],
+    [37250,153975,"Zulme karşı adaleti savunmak"],[37250,153976,"Büyük gemiler yapmayı öğrenmek"],[37250,153977,"Ateşe atılınca sabretmek"],[37250,153978,"Hastaları iyileştirmeyi öğrenmek"],
+    [37283,154131,"Ayakkabıyı çıkarıp sessiz olmak"],[37283,154132,"Yüksek sesle konuşup gülmek"],[37283,154133,"Koşarak içeri girmek"],[37283,154134,"Halıların üstünde yemek yemek"],
+    [37304,154227,"İhtiyaçtan fazla tüketip savurganlık yapmak"],[37304,154228,"Tasarruflu davranıp ölçülü harcamak"],[37304,154229,"Elindekini başkalarıyla paylaşmak"],[37304,154230,"Az yemek yiyip ölçülü beslenmek"],
+    [37313,154271,"İnsanları ayırıp dışlamak"],[37313,154272,"Birbirine yardım etmek"],[37313,154273,"Elindekini paylaşmak"],[37313,154274,"Herkese saygılı olmak"]
+  ],
+  "add": [
+    {"lessonId":4785,"type":"DRAG_DROP","question":"Namazdaki hareketleri anlamlarıyla eşleştir.","zones":[{"label":"Kıyam"},{"label":"Rükû"},{"label":"Secde"}],"items":[{"text":"Ayakta durmak","zone":0},{"text":"Elleri dizlere koyarak eğilmek","zone":1},{"text":"Alnı ve burnu yere koymak","zone":2},{"text":"Fatiha suresini okumak","zone":0},{"text":"\"Sübhâne rabbiye'l-azîm\" demek","zone":1},{"text":"\"Sübhâne rabbiye'l-a'lâ\" demek","zone":2}]},
+    {"lessonId":4797,"type":"DRAG_DROP","question":"Peygamberleri onlarla ilgili bilgilerle eşleştir.","zones":[{"label":"Hz. Nuh"},{"label":"Hz. İbrahim"},{"label":"Hz. Musa"}],"items":[{"text":"Büyük gemiyi yaptı","zone":0},{"text":"Ateşe atıldı ama yanmadı","zone":1},{"text":"Firavun'a karşı mücadele etti","zone":2},{"text":"Tufandan inananlarla kurtuldu","zone":0},{"text":"Kâbe'yi oğluyla birlikte inşa etti","zone":1},{"text":"Kendisine Tevrat indirildi","zone":2}]}
+  ]
+}

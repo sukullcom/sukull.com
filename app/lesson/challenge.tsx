@@ -1,12 +1,12 @@
 import { challengeOptions, challenges } from "@/db/schema";
 import { cn } from "@/lib/utils";
 import { Card } from "./card";
-import { DragDropChallenge } from "./drag-drop-challenge";
+import { type DragDropChallengeHandle, DragDropChallenge } from "./drag-drop-challenge";
 import { FillBlankChallenge } from "./fill-blank-challenge";
 import { type MatchPairsChallengeHandle, MatchPairsChallenge } from "./match-pairs-challenge";
 import { type SequenceChallengeHandle, SequenceChallenge } from "./sequence-challenge";
 import { TimerChallenge } from "./timer-challenge";
-import type { Ref } from "react";
+import { type Ref, useMemo } from "react";
 import Image from "next/image";
 
 type Props = {
@@ -23,7 +23,26 @@ type Props = {
   onPairMistake?: () => void;
   sequenceListRef?: Ref<SequenceChallengeHandle | null>;
   matchPairsRef?: Ref<MatchPairsChallengeHandle | null>;
+  dragDropRef?: Ref<DragDropChallengeHandle | null>;
 };
+
+/**
+ * Seçmeli şıkları her soru açılışında karıştırır. İçerikte doğru şık çoğu
+ * zaman ilk sıradaydı (ASSIST'te ~%91); sıra artık ipucu vermez. Bileşen her
+ * soru için yeniden mount edildiğinden (quiz `key`), sıra soru boyunca sabit kalır.
+ */
+function useShuffledOptions<T extends { id: number }>(options: T[]): T[] {
+  const ids = options.map((o) => o.id).join(",");
+  return useMemo(() => {
+    const a = [...options];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids]);
+}
 
 export const Challenge = ({
   options,
@@ -39,7 +58,12 @@ export const Challenge = ({
   onPairMistake,
   sequenceListRef,
   matchPairsRef,
+  dragDropRef,
 }: Props) => {
+  const shuffledOptions = useShuffledOptions(options);
+  // Uzun şıklar iki sütunda sıkışıp okunmuyordu; tek sütuna geç.
+  const hasLongOptions = options.some((o) => (o.text ?? "").length > 28);
+
   // Function to render question image if it exists
   const renderQuestionImage = () => {
     if (!questionImageSrc) return null;
@@ -65,13 +89,13 @@ export const Challenge = ({
       case "DRAG_DROP":
         return (
           <DragDropChallenge
+            ref={dragDropRef}
             options={options}
             onSelect={onSelect}
             status={status}
             selectedOption={selectedOption}
             disabled={disabled}
-            type={type}
-            questionImageSrc={questionImageSrc} // Pass questionImageSrc
+            questionImageSrc={questionImageSrc}
           />
         );
 
@@ -133,10 +157,12 @@ export const Challenge = ({
             <div
               className={cn(
                 "grid gap-2",
-                "grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]"
+                hasLongOptions
+                  ? "grid-cols-1"
+                  : "grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]"
               )}
             >
-              {options.map((option) => (
+              {shuffledOptions.map((option) => (
                 <Card
                   key={option.id}
                   id={option.id}
@@ -164,12 +190,13 @@ export const Challenge = ({
             <div
               className={cn(
                 "grid gap-2",
-                type === "ASSIST" && "grid-cols-1",
+                (type === "ASSIST" || hasLongOptions) && "grid-cols-1",
                 type === "SELECT" &&
+                  !hasLongOptions &&
                   "grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(0,1fr))]"
               )}
             >
-              {options.map((option) => (
+              {shuffledOptions.map((option) => (
                 <Card
                   key={option.id}
                   id={option.id}
@@ -191,13 +218,13 @@ export const Challenge = ({
 
   // If there's a time limit but it's not a TIMER_CHALLENGE type, wrap with timer
   if (timeLimit && type !== "TIMER_CHALLENGE") {
+    // İç bileşen görseli zaten çiziyor; zamanlayıcı ikinci kez çizmesin.
     return (
       <TimerChallenge
         timeLimit={timeLimit}
         onTimeUp={onTimeUp || (() => {})}
         disabled={disabled}
         status={status}
-        questionImageSrc={questionImageSrc} // Pass questionImageSrc
       >
         {renderChallengeContent()}
       </TimerChallenge>

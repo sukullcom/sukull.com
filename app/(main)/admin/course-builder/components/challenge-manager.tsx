@@ -28,6 +28,7 @@ import {
 } from "../actions";
 import { toast } from "sonner";
 import { MathRenderer } from "@/components/ui/math-renderer";
+import { validateChallengeContent } from "@/lib/challenge-content-validator";
 
 type Challenge = typeof challenges.$inferSelect & {
   lesson?: typeof lessons.$inferSelect & {
@@ -66,6 +67,73 @@ interface ChallengeManagerProps {
   courseId: number;
   courseName: string;
   onChallengeCreated?: () => void; // Add callback prop
+}
+
+const blank = (extra: Partial<ChallengeOption> = {}): ChallengeOption => ({
+  text: "",
+  correct: false,
+  imageSrc: "",
+  audioSrc: "",
+  ...extra,
+});
+
+const zoneData = (zoneId: string) => JSON.stringify({ type: "zone", zoneId });
+const itemData = (zoneId: string) => JSON.stringify({ type: "item", zoneId });
+
+function readDragData(opt: ChallengeOption): { type?: string; zoneId?: string } {
+  if (!opt.dragData) return {};
+  try {
+    return JSON.parse(opt.dragData) as { type?: string; zoneId?: string };
+  } catch {
+    return {};
+  }
+}
+
+/** Her tür için boş şablon. Sahte "Correct" şıkkı eklenmez. */
+function defaultOptionsFor(type: string): ChallengeOption[] {
+  switch (type) {
+    case "SELECT":
+    case "ASSIST":
+    case "TIMER_CHALLENGE":
+    case "FILL_BLANK":
+      return [blank(), blank(), blank(), blank()];
+    case "DRAG_DROP":
+      return [
+        blank({ dragData: zoneData("z1") }),
+        blank({ dragData: zoneData("z2") }),
+        blank({ dragData: itemData("z1") }),
+        blank({ dragData: itemData("z2") }),
+        blank({ dragData: itemData("z1") }),
+      ];
+    case "MATCH_PAIRS":
+      return [1, 2, 3].flatMap((pairId) => [blank({ pairId }), blank({ pairId })]);
+    case "SEQUENCE":
+      return [1, 2, 3].map((correctOrder) => blank({ correctOrder }));
+    default:
+      return [];
+  }
+}
+
+/** Kaydetmeden önce boş şıkları atar, türe özgü alanları tutarlı hale getirir. */
+function prepareOptionsForSave(type: string, options: ChallengeOption[]): ChallengeOption[] {
+  const filled = options.filter(
+    (o) => o.text !== "Correct" && ((o.text ?? "").trim() !== "" || (o.imageSrc ?? "").trim() !== ""),
+  );
+  const trimmed = filled.map((o) => ({ ...o, text: (o.text ?? "").trim() }));
+  switch (type) {
+    case "FILL_BLANK":
+      return trimmed.map((o) => ({ ...o, isBlank: o.correct }));
+    case "SEQUENCE":
+      return trimmed
+        .slice()
+        .sort((a, b) => (a.correctOrder ?? 0) - (b.correctOrder ?? 0))
+        .map((o, i) => ({ ...o, correct: false, correctOrder: i + 1 }));
+    case "MATCH_PAIRS":
+    case "DRAG_DROP":
+      return trimmed.map((o) => ({ ...o, correct: false }));
+    default:
+      return trimmed;
+  }
 }
 
 export function ChallengeManager({ courseId, courseName, onChallengeCreated }: ChallengeManagerProps) {
@@ -242,7 +310,7 @@ export function ChallengeManager({ courseId, courseName, onChallengeCreated }: C
     }
 
     // Validate options based on challenge type
-    const validationResult = validateChallengeOptions(editChallenge.type, editChallengeOptions);
+    const validationResult = validateChallengeOptions(editChallenge.type, editChallengeOptions, editChallenge.question, editChallenge.timeLimit);
     
     if (!validationResult.isValid) {
       toast.error(validationResult.message);
@@ -266,7 +334,7 @@ export function ChallengeManager({ courseId, courseName, onChallengeCreated }: C
       
       if (challengeResult.success) {
         // Step 2: Update the challenge options
-        const convertedOptions = editChallengeOptions.map(opt => ({
+        const convertedOptions = (validationResult.options ?? []).map(opt => ({
           id: opt.id,
           text: opt.text,
           correct: opt.correct,
@@ -320,7 +388,7 @@ export function ChallengeManager({ courseId, courseName, onChallengeCreated }: C
     }
 
     // Validate options based on challenge type
-    const validationResult = validateChallengeOptions(newChallenge.type, challengeOptions);
+    const validationResult = validateChallengeOptions(newChallenge.type, challengeOptions, newChallenge.question, newChallenge.timeLimit);
     if (!validationResult.isValid) {
       toast.error(validationResult.message);
       return;
@@ -343,7 +411,7 @@ export function ChallengeManager({ courseId, courseName, onChallengeCreated }: C
       
       if (challengeResult.success && challengeResult.challenge) {
         // Step 2: Create the challenge options
-        const convertedOptions = challengeOptions.map(opt => ({
+        const convertedOptions = (validationResult.options ?? []).map(opt => ({
           text: opt.text,
           correct: opt.correct,
           imageSrc: opt.imageSrc || undefined, // Convert null to undefined
@@ -460,181 +528,22 @@ export function ChallengeManager({ courseId, courseName, onChallengeCreated }: C
     return CHALLENGE_TYPES.find(t => t.value === type) || CHALLENGE_TYPES[0];
   };
 
-  const initializeChallengeOptions = (type: string) => {
-    switch (type) {
-      case "SELECT":
-      case "ASSIST": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "DRAG_DROP": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "item", itemId: 1 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "item", itemId: 2 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "zone", zoneId: "zone1", correctItemId: 1 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "zone", zoneId: "zone2", correctItemId: 2 }) },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "FILL_BLANK": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", isBlank: true },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", isBlank: true },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "MATCH_PAIRS": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 2 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 2 },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "SEQUENCE": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 2 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 3 },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "TIMER_CHALLENGE": {
-        setChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      default:
-        setChallengeOptions([]);
-    }
-  };
+  const initializeChallengeOptions = (type: string) => setChallengeOptions(defaultOptionsFor(type));
+  const initializeEditChallengeOptions = (type: string) => setEditChallengeOptions(defaultOptionsFor(type));
 
-  const initializeEditChallengeOptions = (type: string) => {
-    switch (type) {
-      case "SELECT":
-      case "ASSIST": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "DRAG_DROP": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "item", itemId: 1 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "item", itemId: 2 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "zone", zoneId: "zone1", correctItemId: 1 }) },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", dragData: JSON.stringify({ type: "zone", zoneId: "zone2", correctItemId: 2 }) },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "FILL_BLANK": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", isBlank: true },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", isBlank: true },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "MATCH_PAIRS": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 2 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", pairId: 2 },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "SEQUENCE": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 1 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 2 },
-          { text: "", correct: false, imageSrc: "", audioSrc: "", correctOrder: 3 },
-          { text: "Correct", correct: true, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      case "TIMER_CHALLENGE": {
-        setEditChallengeOptions([
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" },
-          { text: "", correct: false, imageSrc: "", audioSrc: "" }
-        ]);
-        break;
-      }
-      default:
-        setEditChallengeOptions([]);
-    }
-  };
-
-  const validateChallengeOptions = (type: string, options: ChallengeOption[]) => {
-    switch (type) {
-      case "SELECT":
-      case "ASSIST": {
-        // 🚀 UPDATED: Allow image-only options (text OR image required)
-        const hasCorrectAnswer = options.some(opt => opt.correct && (opt.text?.trim() || opt.imageSrc?.trim()));
-        const hasEnoughOptions = options.filter(opt => opt.text?.trim() || opt.imageSrc?.trim()).length >= 2;
-        
-        if (!hasCorrectAnswer) return { isValid: false, message: "Lütfen bir seçeneği doğru olarak işaretleyin (metin veya resim)" };
-        if (!hasEnoughOptions) return { isValid: false, message: "Lütfen en az 2 seçenek sağlayın (metin veya resim)" };
-        break;
-      }
-      case "DRAG_DROP": {
-        const items = options.filter(opt => opt.dragData && JSON.parse(opt.dragData).type === "item");
-        const zones = options.filter(opt => opt.dragData && JSON.parse(opt.dragData).type === "zone");
-        
-        // Check if items have either text or image
-        const validItems = items.filter(item => item.text?.trim() || item.imageSrc?.trim());
-        if (validItems.length < 2) return { isValid: false, message: "Lütfen en az 2 sürüklenebilir öğe sağlayın (metin veya resim)" };
-        if (zones.length < 2) return { isValid: false, message: "Lütfen en az 2 bırakma alanı sağlayın" };
-        break;
-      }
-      case "FILL_BLANK": {
-        const blanks = options.filter(opt => opt.isBlank && opt.text?.trim());
-        if (blanks.length === 0) return { isValid: false, message: "Lütfen boşluklar için cevaplar sağlayın" };
-        break;
-      }
-      case "MATCH_PAIRS": {
-        // Check if pairs have either text or image
-        const pairs = options.filter(opt => opt.pairId && (opt.text?.trim() || opt.imageSrc?.trim()));
-        if (pairs.length < 4) return { isValid: false, message: "Lütfen en az 2 çift (4 öğe) sağlayın (metin veya resim)" };
-        break;
-      }
-      case "SEQUENCE": {
-        // Check if sequence items have either text or image
-        const sequenceItems = options.filter(opt => opt.correctOrder && (opt.text?.trim() || opt.imageSrc?.trim()));
-        if (sequenceItems.length < 2) return { isValid: false, message: "Lütfen en az 2 sıralama öğesi sağlayın (metin veya resim)" };
-        break;
-      }
-      case "TIMER_CHALLENGE": {
-        // 🚀 UPDATED: Allow image-only options (text OR image required)
-        const timerCorrect = options.some(opt => opt.correct && (opt.text?.trim() || opt.imageSrc?.trim()));
-        const timerOptions = options.filter(opt => opt.text?.trim() || opt.imageSrc?.trim()).length >= 2;
-        if (!timerCorrect) return { isValid: false, message: "Lütfen bir seçeneği doğru olarak işaretleyin (metin veya resim)" };
-        if (!timerOptions) return { isValid: false, message: "Lütfen en az 2 seçenek sağlayın (metin veya resim)" };
-        break;
-      }
-    }
-    return { isValid: true };
+  /** Oyundaki doğrulayıcıyla aynı kurallar; hata varsa kaydetmez, uyarıları gösterir. */
+  const validateChallengeOptions = (type: string, options: ChallengeOption[], question = "", timeLimit?: number) => {
+    const prepared = prepareOptionsForSave(type, options);
+    const issues = validateChallengeContent({
+      type,
+      question,
+      timeLimit,
+      options: prepared,
+    });
+    const error = issues.find((i) => i.level === "error");
+    if (error) return { isValid: false, message: error.message };
+    for (const w of issues) toast.warning(w.message);
+    return { isValid: true, options: prepared };
   };
 
   if (loadingChallenges) {
@@ -1356,13 +1265,10 @@ function ChallengeOptionsFormInline({ challengeType, options, setOptions }: Chal
         // correct is already set to false above
         break;
       case "DRAG_DROP": {
-        const itemCount = options.filter(opt => opt.dragData && JSON.parse(opt.dragData).type === "item").length;
-        newOption.dragData = JSON.stringify({ type: "item", itemId: itemCount + 1 });
+        const firstZone = options.map(readDragData).find((d) => d.type === "zone")?.zoneId ?? "z1";
+        newOption.dragData = itemData(firstZone);
         break;
       }
-      case "FILL_BLANK":
-        newOption.isBlank = true;
-        break;
       case "MATCH_PAIRS": {
         const maxPairId = Math.max(...options.filter(opt => opt.pairId).map(opt => opt.pairId!), 0);
         newOption.pairId = maxPairId + 1;
@@ -1513,161 +1419,132 @@ function DragDropForm({ options, updateOption, removeOption, addOption, setOptio
   addOption: () => void;
   setOptions: (options: ChallengeOption[]) => void;
 }) {
-  const items = options.filter((opt) => opt.dragData && JSON.parse(opt.dragData).type === "item");
-  const zones = options.filter((opt) => opt.dragData && JSON.parse(opt.dragData).type === "zone");
-  
+  const zones = options
+    .map((o, index) => ({ o, index, d: readDragData(o) }))
+    .filter((x) => x.d.type === "zone");
+  const items = options
+    .map((o, index) => ({ o, index, d: readDragData(o) }))
+    .filter((x) => x.d.type === "item");
+
   const addZone = () => {
-    const zoneCount = zones.length;
-    const newZone = {
-      text: "",
-      correct: false,
-      dragData: JSON.stringify({ type: "zone", zoneId: `zone${zoneCount + 1}`, correctItemId: 1 })
-    };
-    setOptions([...options, newZone]);
+    const used = new Set(zones.map((z) => z.d.zoneId));
+    let n = zones.length + 1;
+    while (used.has(`z${n}`)) n++;
+    setOptions([...options, blank({ dragData: zoneData(`z${n}`) })]);
+  };
+
+  const removeZone = (index: number, zoneId?: string) => {
+    if (zones.length <= 2) {
+      toast.error("En az 2 kutu gerekli");
+      return;
+    }
+    const fallback = zones.find((z) => z.d.zoneId !== zoneId)?.d.zoneId ?? "z1";
+    setOptions(
+      options
+        .filter((_, i) => i !== index)
+        .map((o) => {
+          const d = readDragData(o);
+          return d.type === "item" && d.zoneId === zoneId ? { ...o, dragData: itemData(fallback) } : o;
+        }),
+    );
   };
 
   return (
     <div className="space-y-6">
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold">Drag Items</h3>
-          <Button onClick={addOption} size="sm">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Item
-          </Button>
-        </div>
-        
-        {items.map((item) => {
-          const fullIndex = options.findIndex((opt) => opt === item);
-          const dragData = JSON.parse(item.dragData!);
-          
-          return (
-            <div key={fullIndex} className="space-y-3 p-3 border rounded-lg bg-blue-50">
-              <div className="flex items-center space-x-2">
-                <span className="text-sm font-medium w-16">Item {dragData.itemId}:</span>
-                <Input
-                  placeholder="Item text (optional if image provided)"
-                  value={item.text}
-                  onChange={(e) => updateOption(fullIndex, "text", e.target.value)}
-                  className="flex-1"
-                />
-                <Button variant="ghost" size="sm" onClick={() => removeOption(fullIndex)}>
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-              </div>
-              <div>
-                <Label className="text-xs text-gray-600">Item Image (İsteğe Bağlı)</Label>
-                <ImageUpload
-                  value={item.imageSrc || ""}
-                  onChange={(url) => updateOption(fullIndex, "imageSrc", url)}
-                  placeholder="Sürüklenebilir öğe için resim yükleyin"
-                  className="mt-1"
-                />
-              </div>
-            </div>
-          );
-        })}
+      <div className="rounded-lg bg-purple-50 p-4 text-sm text-gray-700">
+        <b>Sınıflandır:</b> Öğrenci her öğeye dokunup ait olduğu kutuya koyar (telefonda da tek
+        dokunuşla çalışır). En az 2 kutu ve 3 öğe girin; her öğenin doğru kutusunu seçin.
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold">Drop Zones</h3>
+          <h3 className="text-lg font-semibold">Kutular (kategoriler)</h3>
           <Button onClick={addZone} size="sm">
-            <Plus className="w-4 h-4 mr-2" />
-            Add Zone
+            <Plus className="mr-2 h-4 w-4" />
+            Kutu ekle
           </Button>
         </div>
-        
-        {zones.map((zone) => {
-          const fullIndex = options.findIndex((opt) => opt === zone);
-          const dragData = JSON.parse(zone.dragData!);
-          
-          return (
-            <div key={fullIndex} className="flex items-center space-x-2 p-3 border rounded-lg bg-green-50">
-              <span className="text-sm font-medium w-20">Zone {dragData.zoneId}:</span>
+        {zones.map(({ o, index, d }, i) => (
+          <div key={`zone-${index}`} className="flex items-center gap-2 rounded-lg border bg-green-50 p-3">
+            <span className="w-16 shrink-0 text-sm font-medium">Kutu {i + 1}</span>
+            <Input
+              placeholder="Kategori adı (ör. Asal sayılar)"
+              value={o.text || ""}
+              onChange={(e) => updateOption(index, "text", e.target.value)}
+              className="flex-1"
+            />
+            <Button variant="ghost" size="sm" onClick={() => removeZone(index, d.zoneId)}>
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold">Öğeler</h3>
+          <Button onClick={addOption} size="sm">
+            <Plus className="mr-2 h-4 w-4" />
+            Öğe ekle
+          </Button>
+        </div>
+        {items.map(({ o, index, d }) => (
+          <div key={`item-${index}`} className="space-y-2 rounded-lg border bg-blue-50 p-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <Input
-                placeholder="Alan etiketi"
-                value={zone.text}
-                onChange={(e) => updateOption(fullIndex, "text", e.target.value)}
+                placeholder="Öğe metni (ör. 7) — LaTeX: $x^2$"
+                value={o.text || ""}
+                onChange={(e) => updateOption(index, "text", e.target.value)}
                 className="flex-1"
               />
               <Select
-                value={dragData.correctItemId?.toString()}
-                onValueChange={(value) => {
-                  const newDragData = { ...dragData, correctItemId: parseInt(value) };
-                  updateOption(fullIndex, "dragData", JSON.stringify(newDragData));
-                }}
+                value={d.zoneId}
+                onValueChange={(zoneId) => updateOption(index, "dragData", itemData(zoneId))}
               >
-                <SelectTrigger className="w-32">
-                  <SelectValue placeholder="Item" />
+                <SelectTrigger className="sm:w-48">
+                  <SelectValue placeholder="Doğru kutu" />
                 </SelectTrigger>
                 <SelectContent>
-                  {items.map((item) => {
-                    const itemData = JSON.parse(item.dragData!);
-                    return (
-                      <SelectItem key={itemData.itemId} value={itemData.itemId.toString()}>
-                        Item {itemData.itemId}
-                      </SelectItem>
-                    );
-                  })}
+                  {zones.map((z, i) => (
+                    <SelectItem key={z.d.zoneId} value={z.d.zoneId ?? ""}>
+                      {z.o.text?.trim() || `Kutu ${i + 1}`}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
-              <Button variant="ghost" size="sm" onClick={() => removeOption(fullIndex)}>
-                <Trash2 className="w-4 h-4" />
+              <Button variant="ghost" size="sm" onClick={() => removeOption(index)}>
+                <Trash2 className="h-4 w-4" />
               </Button>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-function FillBlankForm({ options, updateOption, removeOption, addOption }: {
+function FillBlankForm({ options, updateOption, removeOption, addOption, setOptions }: {
   options: ChallengeOption[];
   updateOption: (index: number, field: string, value: unknown) => void;
   removeOption: (index: number) => void;
   addOption: () => void;
   setOptions: (options: ChallengeOption[]) => void;
 }) {
-  const blankOptions = options.filter((opt) => opt.isBlank);
-  
   return (
     <div className="space-y-4">
-      <div className="bg-blue-50 p-4 rounded-lg">
-        <h3 className="font-semibold mb-2">Talimatlar</h3>
-        <p className="text-sm text-gray-700">
-          Soruda boşlukları işaretlemek için &quot;{"{1}"}&quot;, &quot;{"{2}"}&quot;, vb. kullanın. 
-          Ardından aşağıya doğru cevapları girin.
-        </p>
+      <div className="rounded-lg bg-blue-50 p-4 text-sm text-gray-700">
+        Soru metninde boşluğun yerine <b>tek bir</b> <code>{"{1}"}</code> veya <code>___</code> yazın
+        (formül işaretlerinin <code>$…$</code> dışında). Aşağıya boşluğa gelecek doğru cevabı ve
+        çeldiricileri girip doğru olanı işaretleyin.
       </div>
-      
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Boşluk Cevapları</h3>
-        <Button onClick={addOption} size="sm">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Blank
-        </Button>
-      </div>
-      
-      {blankOptions.map((option, index) => {
-        const fullIndex = options.findIndex((opt) => opt === option);
-        
-        return (
-          <div key={fullIndex} className="flex items-center space-x-2 p-3 border rounded-lg">
-            <span className="text-sm font-medium w-16">Boşluk {index + 1}:</span>
-            <Input
-              placeholder="Bu boşluk için doğru cevap"
-              value={option.text}
-              onChange={(e) => updateOption(fullIndex, "text", e.target.value)}
-              className="flex-1"
-            />
-            <Button variant="ghost" size="sm" onClick={() => removeOption(fullIndex)}>
-              <Trash2 className="w-4 h-4" />
-            </Button>
-          </div>
-        );
-      })}
+      <SelectAssistForm
+        options={options}
+        updateOption={updateOption}
+        removeOption={removeOption}
+        addOption={addOption}
+        setOptions={setOptions}
+        formId="fill-blank"
+      />
     </div>
   );
 }
@@ -1761,7 +1638,7 @@ function MatchPairsForm({ options, updateOption, setOptions }: {
   );
 }
 
-function SequenceForm({ options, updateOption, removeOption, addOption }: {
+function SequenceForm({ options, updateOption, addOption, setOptions }: {
   options: ChallengeOption[];
   updateOption: (index: number, field: string, value: unknown) => void;
   removeOption: (index: number) => void;
@@ -1773,7 +1650,7 @@ function SequenceForm({ options, updateOption, removeOption, addOption }: {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">Sıralama Öğeleri</h3>
+        <h3 className="text-lg font-semibold">Sıralama Öğeleri (doğru sırayla girin)</h3>
         <Button onClick={addOption} size="sm">
           <Plus className="w-4 h-4 mr-2" />
           Add Item
@@ -1793,7 +1670,17 @@ function SequenceForm({ options, updateOption, removeOption, addOption }: {
                 onChange={(e) => updateOption(fullIndex, "text", e.target.value)}
                 className="flex-1"
               />
-              <Button variant="ghost" size="sm" onClick={() => removeOption(fullIndex)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  const rest = options.filter((_, i) => i !== fullIndex);
+                  const ordered = rest
+                    .filter((o) => o.correctOrder)
+                    .sort((a, b) => (a.correctOrder || 0) - (b.correctOrder || 0));
+                  setOptions(rest.map((o) => (o.correctOrder ? { ...o, correctOrder: ordered.indexOf(o) + 1 } : o)));
+                }}
+              >
                 <Trash2 className="w-4 h-4" />
               </Button>
             </div>

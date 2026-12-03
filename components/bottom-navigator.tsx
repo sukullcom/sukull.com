@@ -28,6 +28,7 @@ const MORE_ROW_KEY = "__more__";
 
 const PRIMARY_NAV: NavItem[] = [
   { href: "/learn", iconSrc: "/learn.svg", label: "Dersler" },
+  { href: "/games", iconSrc: "/games.svg", label: "Oyunlar" },
   { href: "/leaderboard", iconSrc: "/leaderboard_icon.svg", label: "Sıralama" },
   {
     href: "/private-lesson",
@@ -43,7 +44,6 @@ const DROPDOWN_NAV: NavItem[] = [
     href: "/study-buddy",
     iconSrc: "/study_buddy.svg",
   },
-  { label: "Oyunlar", href: "/games", iconSrc: "/games.svg" },
   { label: "Mağaza", href: "/shop", iconSrc: "/shop_icon.svg" },
   { label: "Hedefler", href: "/quests", iconSrc: "/quests.svg" },
 ];
@@ -181,7 +181,7 @@ export const BottomNavigator = ({ className }: BottomNavigatorProps) => {
 
   const itemShellClass = (active: boolean) =>
     cn(
-      "relative flex min-w-[3.25rem] max-w-[4.5rem] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-1 transition-none",
+      "relative flex min-w-[2.75rem] max-w-[4.5rem] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 transition-none",
       active
         ? "text-foreground font-semibold"
         : "text-muted-foreground"

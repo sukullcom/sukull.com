@@ -4,6 +4,7 @@ import { challengeOptions, challenges, userSubscriptions } from "@/db/schema";
 import { useEffect, useRef, useState, useTransition, useMemo } from "react";
 import type { SequenceChallengeHandle } from "./sequence-challenge";
 import type { MatchPairsChallengeHandle } from "./match-pairs-challenge";
+import type { DragDropChallengeHandle } from "./drag-drop-challenge";
 import { ANSWER_CORRECT, ANSWER_WRONG, READY_TO_CHECK } from "./answer-signals";
 import { Header } from "./header";
 import { QuestionBubble } from "./question-bubble";
@@ -142,6 +143,7 @@ export const Quiz = ({
   const [pending, startTransition] = useTransition();
   const sequenceListRef = useRef<SequenceChallengeHandle | null>(null);
   const matchPairsRef = useRef<MatchPairsChallengeHandle | null>(null);
+  const dragDropRef = useRef<DragDropChallengeHandle | null>(null);
 
   const [lessonId] = useState(initialLessonId);
   const [hearts, setHearts] = useState(initialHearts);
@@ -339,7 +341,7 @@ export const Quiz = ({
   };
   const title =
     type === "ASSIST"
-      ? "Doğru cevapladığına emin misin?"
+      ? "Doğru cevabı seç"
       : type === "FILL_BLANK"
         ? "Boşluğa uygun seçeneği seçin"
         : challenge.question;
@@ -388,7 +390,7 @@ export const Quiz = ({
     }
     if (status !== "none") return;
 
-    if (type === "SEQUENCE" || type === "MATCH_PAIRS") {
+    if (type === "SEQUENCE" || type === "MATCH_PAIRS" || type === "DRAG_DROP") {
       if (selectedOption !== READY_TO_CHECK) return;
     } else if (selectedOption === undefined) {
       return;
@@ -410,6 +412,12 @@ export const Quiz = ({
       const ordered = sequenceListRef.current?.getOrderedOptionIds() ?? [];
       userAnswer = { kind: "sequence", orderedOptionIds: ordered };
       isAnswerCorrect = sequenceListRef.current?.isOrderCorrect() === true;
+    } else if (type === "DRAG_DROP" && selectedOption === READY_TO_CHECK) {
+      const placements = dragDropRef.current?.getPlacements() ?? [];
+      userAnswer = { kind: "drag_drop", placements };
+      // Doğruluğa sunucu karar verir; yanlışsa `incorrect` döner ve
+      // aşağıdaki yanlış-cevap akışına düşülür.
+      isAnswerCorrect = true;
     } else if (type === "MATCH_PAIRS" && selectedOption === READY_TO_CHECK) {
       const pairs = matchPairsRef.current?.getMatchedPairs() ?? [];
       userAnswer = { kind: "match_pairs", pairs };
@@ -547,6 +555,7 @@ export const Quiz = ({
                 onPairMistake={onPairMistake}
                 sequenceListRef={sequenceListRef}
                 matchPairsRef={matchPairsRef}
+                dragDropRef={dragDropRef}
               />
             </div>
           </div>

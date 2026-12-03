@@ -44,21 +44,14 @@ import {
   getStreakRequirementMessage,
   STREAK_REQUIREMENTS,
 } from "@/utils/streak-requirements";
-import type { ProfileAnalyticsData } from "@/actions/profile-analytics";
 import {
-  BarChart3,
   Settings,
-  Trophy,
-  Target,
   Zap,
-  BookOpen,
-  TrendingUp,
   Lock,
   LogOut,
 } from "lucide-react";
 import { useSecureLogout } from "@/hooks/use-secure-logout";
 import { ProfileLearningPath } from "./profile-learning-path";
-import Link from "next/link";
 
 type ProfileProps = {
   userName: string;
@@ -84,14 +77,9 @@ type ProfileProps = {
 export default function ProfilePageClient({
   profile,
   allSchools,
-  analytics,
-  hasAnalyticsAccess,
 }: {
   profile: ProfileProps;
   allSchools: School[];
-  analytics: ProfileAnalyticsData | null;
-  /** 30 günlük Premium paket — detaylı profil analizi + sonsuz can */
-  hasAnalyticsAccess: boolean;
 }) {
   const [activeTab, setActiveTab] = useState<"analytics" | "settings">("analytics");
   const [username, setUsername] = useState(profile.userName || "Anonymous");
@@ -275,8 +263,6 @@ export default function ProfilePageClient({
     []
   );
 
-  const s = analytics?.summary;
-
   return (
     <div className="flex flex-row-reverse gap-[48px] px-3 sm:px-6">
       <div className="flex-1 pb-10">
@@ -303,18 +289,6 @@ export default function ProfilePageClient({
                 <Zap className="h-4 w-4" />
                 <span className="font-semibold">{profile.istikrar} gün</span>
               </div>
-              {s && (
-                <>
-                  <div className="flex items-center gap-1.5 text-sm text-purple-600">
-                    <Trophy className="h-4 w-4" />
-                    <span className="font-semibold">{s.totalPoints.toLocaleString("tr-TR")} puan</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-sm text-suk-brand">
-                    <Target className="h-4 w-4" />
-                    <span className="font-semibold">%{s.overallAccuracy} doğruluk</span>
-                  </div>
-                </>
-              )}
             </div>
           </div>
         </div>
@@ -329,8 +303,8 @@ export default function ProfilePageClient({
             }`}
             onClick={() => setActiveTab("analytics")}
           >
-            <BarChart3 className="h-4 w-4" />
-            Analiz
+            <Zap className="h-4 w-4" />
+            İstikrar
           </button>
           <button
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs transition-all sm:text-sm ${
@@ -348,159 +322,6 @@ export default function ProfilePageClient({
         {/* Analytics Tab */}
         {activeTab === "analytics" && (
           <div className="space-y-6">
-            {!hasAnalyticsAccess && (
-              <div className="rounded-2xl border-2 border-suk-play/30 bg-gradient-to-br from-suk-play-soft to-suk-payment-soft p-5 sm:p-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-suk-play/20 bg-card shadow-sm">
-                    <Lock className="h-7 w-7 text-suk-play" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-bold text-foreground">Detaylı analiz Premium ile</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      Konu ve kurs bazlı performans, zorluk dağılımı ve özet istatistikler Premium pakette.
-                      Ayrıca <strong className="text-foreground">sonsuz can</strong> avantajı da dahil.
-                    </p>
-                  </div>
-                  <Button variant="payment" size="lg" className="shrink-0 w-full sm:w-auto" asChild>
-                    <Link prefetch={false} href="/shop">
-                      Mağazaya git
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {/* Summary Cards */}
-            {hasAnalyticsAccess && s && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <SummaryCard icon={<BookOpen className="h-5 w-5" />} label="Başlanan Kurs" value={s.totalCoursesStarted} color="blue" />
-                <SummaryCard icon={<Trophy className="h-5 w-5" />} label="Tamamlanan" value={s.totalCoursesCompleted} color="green" />
-                <SummaryCard icon={<Target className="h-5 w-5" />} label="Çözülen Soru" value={s.totalChallengesCompleted} color="purple" />
-                <SummaryCard icon={<Zap className="h-5 w-5" />} label="Aktif Gün" value={s.daysActive} color="amber" />
-              </div>
-            )}
-
-            {/* Subject Performance */}
-            {hasAnalyticsAccess && analytics && analytics.subjectAnalytics.length > 0 && (
-              <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-                <h3 className="mb-4 flex items-center gap-2 font-bold text-foreground">
-                  <TrendingUp className="h-4 w-4 text-suk-payment" />
-                  Konu Bazlı Performans
-                </h3>
-                <div className="space-y-3">
-                  {analytics.subjectAnalytics.map((sub) => (
-                    <SubjectBar key={sub.subject} subject={sub} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Course Progress */}
-            {hasAnalyticsAccess && analytics && analytics.courseAnalytics.length > 0 && (
-              <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-                <h3 className="mb-4 flex items-center gap-2 font-bold text-foreground">
-                  <BookOpen className="h-4 w-4 text-suk-brand" />
-                  Kurs İlerlemesi
-                </h3>
-                <div className="space-y-3">
-                  {analytics.courseAnalytics.map((c) => {
-                    const pct = c.totalChallenges > 0
-                      ? Math.round((c.completedChallenges / c.totalChallenges) * 100)
-                      : 0;
-                    return (
-                      <div key={c.courseId} className="flex items-center gap-3">
-                        <Image
-                          src={c.courseImageSrc}
-                          alt={c.courseTitle}
-                          width={36}
-                          height={36}
-                          className="rounded-lg object-cover shrink-0"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="truncate pr-2 text-xs font-medium text-muted-foreground sm:text-sm">
-                              {c.courseTitle}
-                            </span>
-                            <span className="shrink-0 text-xs font-bold text-muted-foreground/90">
-                              %{pct}
-                            </span>
-                          </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-muted">
-                            <div
-                              className={`h-full rounded-full transition-all ${
-                                pct === 100 ? "bg-suk-brand-hover" : "bg-suk-brand"
-                              }`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                          <div className="flex justify-between mt-0.5">
-                            <span className="text-[10px] text-muted-foreground/80">
-                              {c.completedChallenges}/{c.totalChallenges} soru
-                            </span>
-                            <span className="text-[10px] text-muted-foreground/80">
-                              %{c.accuracy} doğruluk
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Difficulty & Type Breakdown */}
-            {hasAnalyticsAccess &&
-              analytics &&
-              (analytics.difficultyAnalytics.length > 0 || analytics.typeAnalytics.length > 0) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {analytics.difficultyAnalytics.length > 0 && (
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <h3 className="mb-3 text-sm font-bold text-foreground">Zorluk Dağılımı</h3>
-                    <div className="space-y-2">
-                      {analytics.difficultyAnalytics.map((d) => (
-                        <div key={d.difficulty} className="flex items-center justify-between text-sm">
-                          <span className="text-muted-foreground">{d.difficulty}</span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs text-muted-foreground/80">{d.total} soru</span>
-                            <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                              d.accuracy >= 80 ? "bg-suk-brand-soft text-suk-brand-soft-fg" :
-                              d.accuracy >= 50 ? "bg-suk-warning-soft text-suk-warning-soft-fg" :
-                              "bg-suk-danger-soft text-suk-danger"
-                            }`}>
-                              %{d.accuracy}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {analytics.typeAnalytics.length > 0 && (
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <h3 className="mb-3 text-sm font-bold text-foreground">Soru Türü Dağılımı</h3>
-                    <div className="space-y-2">
-                      {analytics.typeAnalytics.map((t) => (
-                        <div key={t.type} className="flex items-center justify-between text-sm">
-                          <span className="text-xs text-muted-foreground">{t.type}</span>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs text-muted-foreground/80">{t.total}</span>
-                            <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                              t.accuracy >= 80 ? "bg-suk-brand-soft text-suk-brand-soft-fg" :
-                              t.accuracy >= 50 ? "bg-suk-warning-soft text-suk-warning-soft-fg" :
-                              "bg-suk-danger-soft text-suk-danger"
-                            }`}>
-                              %{t.accuracy}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
             {/* Streak Calendar */}
             <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
               <h3 className="mb-3 flex items-center gap-2 font-bold text-foreground">
@@ -510,14 +331,6 @@ export default function ProfilePageClient({
               <StreakCalendarAdvanced startDate={profile.startDate} />
             </div>
 
-            {/* Empty state (aboneler, veri yoksa) */}
-            {hasAnalyticsAccess && (!analytics || analytics.courseAnalytics.length === 0) && (
-              <div className="rounded-xl border border-border bg-card p-8 text-center">
-                <BarChart3 className="mx-auto mb-3 h-12 w-12 text-muted-foreground/50" />
-                <p className="text-sm font-medium text-muted-foreground">Henüz analiz verisi yok</p>
-                <p className="mt-1 text-xs text-muted-foreground/80">Derslerden soru çözdükçe burada istatistiklerini göreceksin.</p>
-              </div>
-            )}
           </div>
         )}
         
@@ -717,69 +530,6 @@ export default function ProfilePageClient({
 }
 
 /* ─── Helper components ─── */
-
-function SummaryCard({ icon, label, value, color }: {
-  icon: React.ReactNode;
-  label: string;
-  value: number;
-  color: "blue" | "green" | "purple" | "amber";
-}) {
-  const colors = {
-    blue: "border-suk-payment-ring/40 bg-suk-payment-soft text-suk-payment",
-    green: "border-suk-brand/30 bg-suk-brand-soft text-suk-brand-border",
-    purple: "border-suk-play-line bg-suk-play-soft text-suk-play-soft-fg",
-    amber: "border-suk-warning-border bg-suk-warning-soft text-suk-warning-soft-fg",
-  };
-  return (
-    <div className={`rounded-xl border p-3 sm:p-4 ${colors[color]}`}>
-      <div className="flex items-center gap-2 mb-1">
-        {icon}
-        <span className="text-[10px] sm:text-xs font-medium opacity-80">{label}</span>
-      </div>
-      <p className="text-xl sm:text-2xl font-bold">{value.toLocaleString("tr-TR")}</p>
-    </div>
-  );
-}
-
-const SUBJECT_COLORS: Record<string, string> = {
-  "Matematik": "bg-suk-payment",
-  "Türkçe": "bg-suk-warning",
-  "Fen Bilimleri": "bg-suk-brand",
-  "Fizik": "bg-suk-play",
-  "Kimya": "bg-suk-brand-hover",
-  "Biyoloji": "bg-suk-info",
-  "İngilizce": "bg-suk-danger",
-  "Tarih": "bg-suk-brand-border",
-  "Coğrafya": "bg-suk-payment-hover",
-};
-
-function SubjectBar({ subject }: { subject: { subject: string; accuracy: number; completedChallenges: number; totalChallenges: number } }) {
-  const barColor = SUBJECT_COLORS[subject.subject] || "bg-muted-foreground";
-  const pct = subject.totalChallenges > 0
-    ? Math.round((subject.completedChallenges / subject.totalChallenges) * 100)
-    : 0;
-
-  return (
-    <div>
-      <div className="flex items-center justify-between mb-1">
-        <span className="text-sm font-medium text-muted-foreground">{subject.subject}</span>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-muted-foreground/80">%{pct} tamamlandı</span>
-          <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-            subject.accuracy >= 80 ? "bg-suk-brand-soft text-suk-brand-soft-fg" :
-            subject.accuracy >= 50 ? "bg-suk-warning-soft text-suk-warning-soft-fg" :
-            "bg-suk-danger-soft text-suk-danger"
-          }`}>
-            %{subject.accuracy}
-          </span>
-        </div>
-      </div>
-      <div className="h-2 overflow-hidden rounded-full bg-muted">
-        <div className={`h-full rounded-full ${barColor}`} style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
 
 function FieldGroup({ label, locked, days, lockLabel, streak = 0, children }: {
   label: string;

@@ -1,0 +1,2066 @@
+{
+ "edits": [
+  {
+   "id": 31293,
+   "question": {
+    "from": "Atom altı parçacıkların çarpışmaları esnek midir?",
+    "to": "İdeal gaz modelinde gaz moleküllerinin çarpışmaları nasıl kabul edilir?"
+   }
+  },
+  {
+   "id": 31375,
+   "question": {
+    "from": "$\\tan x = \\frac{\\sin x}{\\cos x}$ eşitliği hangi $x$ değerleri için tanımsızdır? (Birim çember)",
+    "to": "$\\tan x = \\frac{\\sin x}{\\cos x}$ hangi $x$ değerleri için tanımsızdır? ($k\\in\\mathbb{Z}$)"
+   }
+  },
+  {
+   "id": 31548,
+   "question": {
+    "from": "$P(A|B)$ ile $P(B|A)$ genelde için hangisi doğrudur?",
+    "to": "$P(A|B)$ ile $P(B|A)$ için hangisi doğrudur?"
+   }
+  }
+ ],
+ "set": [
+  [
+   31105,
+   127320,
+   "Felâtun Bey ile Rakım Efendi"
+  ],
+  [
+   31105,
+   127319,
+   "İntibah (Namık Kemal)"
+  ],
+  [
+   31105,
+   127321,
+   "Sergüzeşt (Sami Paşazade Sezai)"
+  ],
+  [
+   31105,
+   127322,
+   "Cezmi (Namık Kemal)"
+  ],
+  [
+   31192,
+   127696,
+   "$R = \\sqrt{F_1^2 + F_2^2}$"
+  ],
+  [
+   31192,
+   127695,
+   "$R = F_1 + F_2$"
+  ],
+  [
+   31192,
+   127697,
+   "$R = \\sqrt{F_1 \\cdot F_2}$"
+  ],
+  [
+   31192,
+   127698,
+   "$R = F_1^2 + F_2^2$"
+  ],
+  [
+   31195,
+   127710,
+   "Artar"
+  ],
+  [
+   31195,
+   127709,
+   "Değişmez"
+  ],
+  [
+   31195,
+   127711,
+   "Azalır"
+  ],
+  [
+   31195,
+   127712,
+   "Sıfır olur"
+  ],
+  [
+   31196,
+   127714,
+   "Yükü taşıyan ip sayısını artırarak"
+  ],
+  [
+   31196,
+   127713,
+   "Hiçbir yolla azaltılamaz"
+  ],
+  [
+   31196,
+   127715,
+   "Daha kalın bir ip kullanarak"
+  ],
+  [
+   31196,
+   127716,
+   "Makarayı daha büyük seçerek"
+  ],
+  [
+   31198,
+   127722,
+   "Makaradan iple bağlı iki kütleyle ivme ölçen düzenek"
+  ],
+  [
+   31198,
+   127721,
+   "Buhar gücüyle çalışan eski bir motor türü"
+  ],
+  [
+   31198,
+   127723,
+   "Akım ve gerilimi ölçmeye yarayan bir devre"
+  ],
+  [
+   31198,
+   127724,
+   "Gazların basıncını ölçen bir manometre"
+  ],
+  [
+   31201,
+   127734,
+   "Tepki kuvvetine ve yüzeylerin cinsine"
+  ],
+  [
+   31201,
+   127733,
+   "Temas alanına ve cismin hızına"
+  ],
+  [
+   31201,
+   127735,
+   "Yalnızca cismin kütlesine"
+  ],
+  [
+   31201,
+   127736,
+   "Yalnızca cismin hızına"
+  ],
+  [
+   31202,
+   127738,
+   "Duran yüzeyleri harekete geçirmek daha zordur"
+  ],
+  [
+   31202,
+   127737,
+   "Değildir, iki katsayı her zaman eşittir"
+  ],
+  [
+   31202,
+   127739,
+   "Kinetik sürtünme hiç ısı üretmediği için"
+  ],
+  [
+   31202,
+   127740,
+   "Hareket edince temas alanı büyüdüğü için"
+  ],
+  [
+   31209,
+   127766,
+   "Kuvvetten kazandırır, yoldan kaybettirir"
+  ],
+  [
+   31209,
+   127765,
+   "Hem kuvvetten hem yoldan kazandırır"
+  ],
+  [
+   31209,
+   127767,
+   "Sürtünmeyi tamamen ortadan kaldırır"
+  ],
+  [
+   31209,
+   127768,
+   "Yapılan işi yarı yarıya azaltır"
+  ],
+  [
+   31210,
+   127770,
+   "$\\tan\\theta = \\mu_s$"
+  ],
+  [
+   31210,
+   127769,
+   "$\\sin\\theta = \\mu_s$"
+  ],
+  [
+   31210,
+   127771,
+   "$\\theta = 45°$"
+  ],
+  [
+   31210,
+   127772,
+   "$\\cos\\theta = \\mu_s$"
+  ],
+  [
+   31211,
+   127774,
+   "Kuvvetin bir eksen etrafında döndürme etkisi"
+  ],
+  [
+   31211,
+   127773,
+   "Cismi doğrusal olarak iten kuvvet"
+  ],
+  [
+   31211,
+   127775,
+   "Yüzeyler arasındaki sürtünme kuvveti"
+  ],
+  [
+   31211,
+   127776,
+   "Cisme etki eden yer çekimi ivmesi"
+  ],
+  [
+   31214,
+   127786,
+   "Ağırlığın toplandığı kabul edilen nokta"
+  ],
+  [
+   31214,
+   127785,
+   "Cismin en ağır parçasının bulunduğu yer"
+  ],
+  [
+   31214,
+   127787,
+   "Cismin dış yüzeyinin geometrik merkezi"
+  ],
+  [
+   31214,
+   127788,
+   "Her cisimde tam ortada bulunan nokta"
+  ],
+  [
+   31217,
+   127800,
+   "Yalnız yer çekimiyle, kütleden bağımsız düşme"
+  ],
+  [
+   31217,
+   127799,
+   "Ağır cisimlerin hafiflerden hızlı düşmesi"
+  ],
+  [
+   31217,
+   127801,
+   "Rüzgârın etkisiyle eğik olarak düşme"
+  ],
+  [
+   31217,
+   127802,
+   "Cismin yatay doğrultuda fırlatılması"
+  ],
+  [
+   31220,
+   127814,
+   "Hava direnci yoksa cisimler aynı sürede düşer"
+  ],
+  [
+   31220,
+   127813,
+   "Ağır cisimler hafiflerden her zaman hızlı düşer"
+  ],
+  [
+   31220,
+   127815,
+   "Dünya'da yer çekimi kuvveti bulunmaz"
+  ],
+  [
+   31220,
+   127816,
+   "Dünya'nın kendi ekseni etrafında döndüğü"
+  ],
+  [
+   31222,
+   127822,
+   "Cisimler yavaş düşer, ağırlık 1/6 olur"
+  ],
+  [
+   31222,
+   127821,
+   "Ay'da cisimler hiç yere düşmez"
+  ],
+  [
+   31222,
+   127823,
+   "Ay'da cisimlerin kütlesi 1/6 olur"
+  ],
+  [
+   31222,
+   127824,
+   "Düşme açısından hiçbir fark yoktur"
+  ],
+  [
+   31226,
+   127838,
+   "Çıkış ve iniş süreleri eşittir"
+  ],
+  [
+   31226,
+   127837,
+   "Çıkış süresi daha uzundur"
+  ],
+  [
+   31226,
+   127839,
+   "İniş süresi daha uzundur"
+  ],
+  [
+   31226,
+   127840,
+   "Aralarında bir ilişki yoktur"
+  ],
+  [
+   31228,
+   127846,
+   "Yer çekimi sürekli aşağı yönde etki eder"
+  ],
+  [
+   31228,
+   127845,
+   "Yakıtı bittiği anda hemen geri döner"
+  ],
+  [
+   31228,
+   127847,
+   "Hava onu belli bir yükseklikte durdurur"
+  ],
+  [
+   31228,
+   127848,
+   "Dünya'nın manyetik alanı onu çeker"
+  ],
+  [
+   31232,
+   127862,
+   "Uçağın yatay hızına sahip olarak düşer"
+  ],
+  [
+   31232,
+   127861,
+   "Rüzgâr paketi her zaman ileri savurur"
+  ],
+  [
+   31232,
+   127863,
+   "Yer çekimi paketi yatay yönde çeker"
+  ],
+  [
+   31232,
+   127864,
+   "Paket bırakılınca uçak hemen durur"
+  ],
+  [
+   31239,
+   127890,
+   "Menzilleri eşittir"
+  ],
+  [
+   31239,
+   127889,
+   "60° daha uzağa gider"
+  ],
+  [
+   31239,
+   127891,
+   "30° daha uzağa gider"
+  ],
+  [
+   31239,
+   127892,
+   "Karşılaştırılamaz"
+  ],
+  [
+   31240,
+   127894,
+   "Vuruş açısı ve hızı yörüngeyi belirler"
+  ],
+  [
+   31240,
+   127893,
+   "Futbolda fizik kurallarının etkisi yoktur"
+  ],
+  [
+   31240,
+   127895,
+   "Yalnızca vuruş kuvveti önem taşır"
+  ],
+  [
+   31240,
+   127896,
+   "Top her zaman düz bir çizgide gider"
+  ],
+  [
+   31242,
+   127904,
+   "İkisi aynı anda düşer"
+  ],
+  [
+   31242,
+   127903,
+   "Bırakılan önce düşer"
+  ],
+  [
+   31242,
+   127905,
+   "Yatay atılan önce düşer"
+  ],
+  [
+   31242,
+   127906,
+   "Kütlesi büyük olan önce düşer"
+  ],
+  [
+   31243,
+   127908,
+   "Menzil ve yükseklik azalır"
+  ],
+  [
+   31243,
+   127907,
+   "Atışları hiç etkilemez"
+  ],
+  [
+   31243,
+   127909,
+   "Menzil ve hız artar"
+  ],
+  [
+   31243,
+   127910,
+   "Yalnızca yükseklik artar"
+  ],
+  [
+   31246,
+   127920,
+   "Hava direnci artıp ağırlığa eşitlenir"
+  ],
+  [
+   31246,
+   127919,
+   "Yükseldikçe yer çekimi azalır"
+  ],
+  [
+   31246,
+   127921,
+   "Havada hiç sürtünme oluşmaz"
+  ],
+  [
+   31246,
+   127922,
+   "Paraşütçünün kütlesi azalır"
+  ],
+  [
+   31247,
+   127924,
+   "Sürat sabit, hızın yönü değişir"
+  ],
+  [
+   31247,
+   127923,
+   "Evet, hız tamamen sabittir"
+  ],
+  [
+   31247,
+   127925,
+   "Hızın büyüklüğü sürekli artar"
+  ],
+  [
+   31247,
+   127926,
+   "Yön sabit, sürat değişir"
+  ],
+  [
+   31250,
+   127936,
+   "$v = \\omega \\cdot r$"
+  ],
+  [
+   31250,
+   127935,
+   "$v = \\omega / r$"
+  ],
+  [
+   31250,
+   127937,
+   "$v = \\omega + r$"
+  ],
+  [
+   31250,
+   127938,
+   "$v = \\omega^2 \\cdot r$"
+  ],
+  [
+   31253,
+   127948,
+   "Çemberin merkezine doğru"
+  ],
+  [
+   31253,
+   127947,
+   "Yörüngeye teğet yönde"
+  ],
+  [
+   31253,
+   127949,
+   "Merkezden dışarı doğru"
+  ],
+  [
+   31253,
+   127950,
+   "Her zaman yukarı doğru"
+  ],
+  [
+   31256,
+   127960,
+   "Evet, ip gerilmesi gibi kuvvetlerce sağlanır"
+  ],
+  [
+   31256,
+   127959,
+   "Hayır, yalnızca hayali bir kuvvettir"
+  ],
+  [
+   31256,
+   127961,
+   "Yalnızca çok yüksek hızlarda gerçektir"
+  ],
+  [
+   31256,
+   127962,
+   "Merkezkaç kuvvetiyle tamamen aynıdır"
+  ],
+  [
+   31257,
+   127964,
+   "Dönen tambur suyu deliklerden dışarı savurur"
+  ],
+  [
+   31257,
+   127963,
+   "Tambur ısınarak suyu buharlaştırır"
+  ],
+  [
+   31257,
+   127965,
+   "Pompa suyu dışarıya doğru emer"
+  ],
+  [
+   31257,
+   127966,
+   "Tambur çamaşırı ezerek sıkıştırır"
+  ],
+  [
+   31258,
+   127968,
+   "Teğet yönde düz devam eder"
+  ],
+  [
+   31258,
+   127967,
+   "Merkeze doğru hareket eder"
+  ],
+  [
+   31258,
+   127969,
+   "Merkezden dışarı fırlar"
+  ],
+  [
+   31258,
+   127970,
+   "Olduğu yerde hemen durur"
+  ],
+  [
+   31259,
+   127972,
+   "Sürtünme ve yol eğimi merkezcil kuvveti sağlar"
+  ],
+  [
+   31259,
+   127971,
+   "Arabanın ağırlığı onu virajda dik tutar"
+  ],
+  [
+   31259,
+   127973,
+   "Yer çekimi arabayı virajın içine çeker"
+  ],
+  [
+   31259,
+   127974,
+   "Motor gücü arabayı virajda dengeler"
+  ],
+  [
+   31260,
+   127976,
+   "Tepki kuvvetinin yatay bileşeni merkezcil kuvvete katkı verir"
+  ],
+  [
+   31260,
+   127975,
+   "Eğimli virajlar düz virajlardan daha geniş yapıldığı için"
+  ],
+  [
+   31260,
+   127977,
+   "Eğimli yolda yer çekimi araca daha zayıf etki ettiği için"
+  ],
+  [
+   31260,
+   127978,
+   "Eğim sürücünün görüş açısını genişlettiği için"
+  ],
+  [
+   31263,
+   127988,
+   "İstasyonla birlikte serbest düşerler"
+  ],
+  [
+   31263,
+   127987,
+   "Uzayda hiç yer çekimi yoktur"
+  ],
+  [
+   31263,
+   127989,
+   "Çok hızlı hareket ettikleri için"
+  ],
+  [
+   31263,
+   127990,
+   "İstasyondaki hava basıncı düşüktür"
+  ],
+  [
+   31264,
+   127992,
+   "Normalden ağır"
+  ],
+  [
+   31264,
+   127991,
+   "Normalden hafif"
+  ],
+  [
+   31264,
+   127993,
+   "Her zamanki gibi"
+  ],
+  [
+   31264,
+   127994,
+   "Tamamen ağırlıksız"
+  ],
+  [
+   31265,
+   127996,
+   "Yatay hızıyla sürekli düşer ama yere ulaşamaz"
+  ],
+  [
+   31265,
+   127995,
+   "Motorlarını sürekli çalıştırarak havada kalır"
+  ],
+  [
+   31265,
+   127997,
+   "Uydunun bulunduğu yükseklikte yer çekimi yoktur"
+  ],
+  [
+   31265,
+   127998,
+   "Atmosferdeki hava akımları onu taşır"
+  ],
+  [
+   31267,
+   128004,
+   "Periyodu 24 saattir, yerden sabit görünür"
+  ],
+  [
+   31267,
+   128003,
+   "Uzayda hiç hareket etmeden duran uydudur"
+  ],
+  [
+   31267,
+   128005,
+   "Dünya'nın çevresini 1 saatte dolaşır"
+  ],
+  [
+   31267,
+   128006,
+   "Yalnızca kutupların üzerinden geçer"
+  ],
+  [
+   31270,
+   128016,
+   "Yatay hızıyla sürekli düşer ama ıskalar"
+  ],
+  [
+   31270,
+   128015,
+   "Ay'ın kendi itici gücü vardır"
+  ],
+  [
+   31270,
+   128017,
+   "Dünya Ay'ı kendinden uzağa iter"
+  ],
+  [
+   31270,
+   128018,
+   "Güneş Ay'ı Dünya'dan uzağa çeker"
+  ],
+  [
+   31273,
+   128030,
+   "Eylemsizlik momenti azalır, açısal hız artar"
+  ],
+  [
+   31273,
+   128029,
+   "Kolları toplayınca rüzgâr direnci tamamen biter"
+  ],
+  [
+   31273,
+   128031,
+   "Sporcu buza daha fazla kuvvet uygulamaya başlar"
+  ],
+  [
+   31273,
+   128032,
+   "Buz, sporcu döndükçe daha kaygan hâle gelir"
+  ],
+  [
+   31274,
+   128034,
+   "Cismin dönmeye karşı direnci"
+  ],
+  [
+   31274,
+   128033,
+   "Cismin toplam ağırlığı"
+  ],
+  [
+   31274,
+   128035,
+   "Cismin açısal hızı"
+  ],
+  [
+   31274,
+   128036,
+   "Cisme etki eden merkezcil kuvvet"
+  ],
+  [
+   31275,
+   128038,
+   "Yuvarlanma sürtünmesi kaymadan çok küçüktür"
+  ],
+  [
+   31275,
+   128037,
+   "Yer çekimi tekerleği ileri doğru iter"
+  ],
+  [
+   31275,
+   128039,
+   "Tekerlek ağırlığı yere eşit dağıtır"
+  ],
+  [
+   31275,
+   128040,
+   "Yuvarlak şekil hava direncini yok eder"
+  ],
+  [
+   31276,
+   128042,
+   "Yönünü koruyan dönen cihaz; navigasyonda kullanılır"
+  ],
+  [
+   31276,
+   128041,
+   "Aracın hızını ölçen cihaz; sürat göstergesinde kullanılır"
+  ],
+  [
+   31276,
+   128043,
+   "Havanın basıncını ölçen cihaz; uçaklarda kullanılır"
+  ],
+  [
+   31276,
+   128044,
+   "Ortam sıcaklığını ölçen cihaz; motorlarda kullanılır"
+  ],
+  [
+   31280,
+   128058,
+   "Durma süresini uzatıp kuvveti azaltır"
+  ],
+  [
+   31280,
+   128057,
+   "Çarpışmanın olmasını tamamen engeller"
+  ],
+  [
+   31280,
+   128059,
+   "Kişiyi çarpışma anında ileri iter"
+  ],
+  [
+   31280,
+   128060,
+   "Kişinin momentumunu artırarak korur"
+  ],
+  [
+   31281,
+   128062,
+   "Sert zemin durma süresini kısaltır, kuvvet artar"
+  ],
+  [
+   31281,
+   128061,
+   "Sert zeminin kütlesi yumuşak zeminden büyüktür"
+  ],
+  [
+   31281,
+   128063,
+   "Sert zemin üzerinde yer çekimi daha büyüktür"
+  ],
+  [
+   31281,
+   128064,
+   "Yumuşak yüzey yumurtanın kabuğunu sertleştirir"
+  ],
+  [
+   31283,
+   128070,
+   "Dış kuvvet yoksa toplam momentum korunur"
+  ],
+  [
+   31283,
+   128069,
+   "Sistemin momentumu zamanla hep artar"
+  ],
+  [
+   31283,
+   128071,
+   "Sistemin momentumu zamanla hep azalır"
+  ],
+  [
+   31283,
+   128072,
+   "Momentum yalnızca uzay boşluğunda korunur"
+  ],
+  [
+   31284,
+   128074,
+   "Gazı geri fırlatır, tepkiyle ileri gider"
+  ],
+  [
+   31284,
+   128073,
+   "Arkasındaki havayı iterek ilerler"
+  ],
+  [
+   31284,
+   128075,
+   "Güçlü bir manyetik alanla ilerler"
+  ],
+  [
+   31284,
+   128076,
+   "Gezegenlerin çekimiyle ilerler"
+  ],
+  [
+   31285,
+   128078,
+   "Hızlı parça 0,75 kg, yavaş parça 1,25 kg"
+  ],
+  [
+   31285,
+   128077,
+   "İki parça da 1 kg, kütleleri eşittir"
+  ],
+  [
+   31285,
+   128079,
+   "Hızlı parça 1,25 kg, yavaş parça 0,75 kg"
+  ],
+  [
+   31285,
+   128080,
+   "Verilenlerle kütleler belirlenemez"
+  ],
+  [
+   31288,
+   128090,
+   "Dış net kuvvet sıfır olduğunda"
+  ],
+  [
+   31288,
+   128089,
+   "Her koşulda istisnasız geçerlidir"
+  ],
+  [
+   31288,
+   128091,
+   "Yalnızca cisimler yapıştığında"
+  ],
+  [
+   31288,
+   128092,
+   "Yalnızca uzay boşluğunda"
+  ],
+  [
+   31290,
+   128098,
+   "Yaklaşık esnek çarpışma"
+  ],
+  [
+   31290,
+   128097,
+   "Tam esnek olmayan çarpışma"
+  ],
+  [
+   31290,
+   128099,
+   "Bir patlama olayı"
+  ],
+  [
+   31290,
+   128100,
+   "Momentumun korunmadığı çarpışma"
+  ],
+  [
+   31291,
+   128102,
+   "Gelen durur, duran aynı hızla gider"
+  ],
+  [
+   31291,
+   128101,
+   "İki cisim de çarpışınca durur"
+  ],
+  [
+   31291,
+   128103,
+   "İki cisim de geriye doğru gider"
+  ],
+  [
+   31291,
+   128104,
+   "Yapışıp yarı hızla birlikte giderler"
+  ],
+  [
+   31292,
+   128106,
+   "Momentum ve kinetik enerji korunumu"
+  ],
+  [
+   31292,
+   128105,
+   "Yalnızca yer çekimi kuvveti"
+  ],
+  [
+   31292,
+   128107,
+   "Yalnızca ısı enerjisi korunumu"
+  ],
+  [
+   31292,
+   128108,
+   "Toplar arası manyetik kuvvet"
+  ],
+  [
+   31293,
+   128110,
+   "Esnek çarpışma olarak"
+  ],
+  [
+   31293,
+   128109,
+   "Tam esnek olmayan çarpışma olarak"
+  ],
+  [
+   31293,
+   128111,
+   "Hiç çarpışmadıkları varsayılır"
+  ],
+  [
+   31293,
+   128112,
+   "Momentumun korunmadığı çarpışma olarak"
+  ],
+  [
+   31295,
+   128118,
+   "Cisimler yapışır; momentum korunur, kinetik enerji azalır"
+  ],
+  [
+   31295,
+   128117,
+   "İki cisim de çarpıştıkları anda tamamen durur"
+  ],
+  [
+   31295,
+   128119,
+   "Cisimler yapışır; kinetik enerji artar, momentum azalır"
+  ],
+  [
+   31295,
+   128120,
+   "Cisimler ayrılır; momentum da kinetik enerji de korunur"
+  ],
+  [
+   31298,
+   128132,
+   "Ezilme süreyi uzatır, kuvveti azaltır"
+  ],
+  [
+   31298,
+   128131,
+   "Ön kısımdaki bir tasarım hatası yüzünden"
+  ],
+  [
+   31298,
+   128133,
+   "Araba daha ucuza üretilsin diye"
+  ],
+  [
+   31298,
+   128134,
+   "Yalnızca motoru korumak için"
+  ],
+  [
+   31299,
+   128136,
+   "Merminin hızını ölçen düzenek"
+  ],
+  [
+   31299,
+   128135,
+   "Çocuklar için bir salıncak türü"
+  ],
+  [
+   31299,
+   128137,
+   "Duvar saatindeki sarkaç mekanizması"
+  ],
+  [
+   31299,
+   128138,
+   "Cisimleri tartan bir terazi"
+  ],
+  [
+   31300,
+   128140,
+   "Isı, ses ve şekil değişimine"
+  ],
+  [
+   31300,
+   128139,
+   "Hiçbir şeye dönüşmez, yok olur"
+  ],
+  [
+   31300,
+   128141,
+   "Tamamen potansiyel enerjiye"
+  ],
+  [
+   31300,
+   128142,
+   "Cisimlerin momentumuna"
+  ],
+  [
+   31302,
+   128147,
+   "itme"
+  ],
+  [
+   31302,
+   128148,
+   "iş"
+  ],
+  [
+   31302,
+   128149,
+   "güç"
+  ],
+  [
+   31302,
+   128150,
+   "enerji"
+  ],
+  [
+   31304,
+   128156,
+   "Evet, toplam momentum korunur"
+  ],
+  [
+   31304,
+   128155,
+   "Hayır, patlama momentumu bozar"
+  ],
+  [
+   31304,
+   128157,
+   "Yalnızca büyük patlamalarda korunur"
+  ],
+  [
+   31304,
+   128158,
+   "Hayır, kinetik enerjiyle birlikte azalır"
+  ],
+  [
+   31305,
+   128160,
+   "Çarpışma sonrası verilerden önceki hızlar bulunur"
+  ],
+  [
+   31305,
+   128159,
+   "Trafik kazası analizinde hiç kullanılmaz"
+  ],
+  [
+   31305,
+   128161,
+   "Yalnızca araçtaki hasarı tespit etmeye yarar"
+  ],
+  [
+   31305,
+   128162,
+   "Yalnızca sigorta ücretini hesaplamaya yarar"
+  ],
+  [
+   31306,
+   128164,
+   "Gazı hızla geri atarak ileri itme sağlar"
+  ],
+  [
+   31306,
+   128163,
+   "Önündeki havayı iterek uçağı yavaşlatır"
+  ],
+  [
+   31306,
+   128165,
+   "Yalnızca pervane dönüşüyle uçağı çeker"
+  ],
+  [
+   31306,
+   128166,
+   "Manyetik kuvvetle uçağı ileri çeker"
+  ],
+  [
+   31307,
+   128168,
+   "$F = k\\frac{q_1 q_2}{r^2}$"
+  ],
+  [
+   31307,
+   128167,
+   "$F = k\\frac{q_1 q_2}{r}$"
+  ],
+  [
+   31307,
+   128169,
+   "$F = k\\,q_1 q_2\\, r^2$"
+  ],
+  [
+   31307,
+   128170,
+   "$F = k\\frac{q_1 + q_2}{r^2}$"
+  ],
+  [
+   31309,
+   128176,
+   "4'te birine düşer"
+  ],
+  [
+   31309,
+   128175,
+   "Yarıya düşer"
+  ],
+  [
+   31309,
+   128177,
+   "Hiç değişmez"
+  ],
+  [
+   31309,
+   128178,
+   "4 katına çıkar"
+  ],
+  [
+   31311,
+   128184,
+   "İkisi de uzaklığın karesiyle ters orantılı"
+  ],
+  [
+   31311,
+   128183,
+   "İki yasa arasında hiçbir benzerlik yoktur"
+  ],
+  [
+   31311,
+   128185,
+   "İkisi de yalnızca çekme kuvveti oluşturur"
+  ],
+  [
+   31311,
+   128186,
+   "İkisi de uzaklıkla doğru orantılıdır"
+  ],
+  [
+   31313,
+   128192,
+   "Yükün çevresinde kuvvet etkisi oluşturduğu bölge"
+  ],
+  [
+   31313,
+   128191,
+   "Bir iletkenden birim alanda geçen akım miktarı"
+  ],
+  [
+   31313,
+   128193,
+   "Mıknatısın çevresinde oluşturduğu kuvvet bölgesi"
+  ],
+  [
+   31313,
+   128194,
+   "Kütlelerin çevresinde oluşturduğu çekim bölgesi"
+  ],
+  [
+   31315,
+   128202,
+   "Düzgündür, her noktada aynıdır"
+  ],
+  [
+   31315,
+   128201,
+   "Plakalar arasında dairesel çizgilidir"
+  ],
+  [
+   31315,
+   128203,
+   "Yalnızca plakaların ortasında vardır"
+  ],
+  [
+   31315,
+   128204,
+   "Düzensiz ve rastgele dağılır"
+  ],
+  [
+   31316,
+   128206,
+   "Pozitiften çıkar, negatife girer, kesişmez"
+  ],
+  [
+   31316,
+   128205,
+   "Negatiften çıkar, pozitife girer, kesişmez"
+  ],
+  [
+   31316,
+   128207,
+   "Her yöne rastgele çizilir, kesişebilir"
+  ],
+  [
+   31316,
+   128208,
+   "Pozitiften çıkar, negatife girer, kesişir"
+  ],
+  [
+   31318,
+   128214,
+   "Serbest elektronlar dış alanı dengeler"
+  ],
+  [
+   31318,
+   128213,
+   "İletkenler hiçbir zaman yük taşımaz"
+  ],
+  [
+   31318,
+   128215,
+   "İletkenlerin içi manyetik olduğu için"
+  ],
+  [
+   31318,
+   128216,
+   "Aslında iletkenin içinde alan en büyüktür"
+  ],
+  [
+   31319,
+   128218,
+   "Birim yük başına potansiyel enerji (volt)"
+  ],
+  [
+   31319,
+   128217,
+   "Birim zamanda geçen yük miktarı (amper)"
+  ],
+  [
+   31319,
+   128219,
+   "Birim yüke etki eden kuvvet (N/C)"
+  ],
+  [
+   31319,
+   128220,
+   "Akıma karşı gösterilen zorluk (ohm)"
+  ],
+  [
+   31321,
+   128226,
+   "Aynı potansiyelli noktalar; alan çizgilerine diktir"
+  ],
+  [
+   31321,
+   128225,
+   "Elektrik kuvvetinin eşit olduğu noktalar; paraleldir"
+  ],
+  [
+   31321,
+   128227,
+   "Sıcaklığın eşit olduğu noktalar; alan çizgisidir"
+  ],
+  [
+   31321,
+   128228,
+   "Manyetik alan çizgilerinin oluşturduğu yüzeylerdir"
+  ],
+  [
+   31322,
+   128230,
+   "Sivri uçlarda elektrik alan yoğunlaşır"
+  ],
+  [
+   31322,
+   128229,
+   "Yer çekimi yıldırımı yükseğe çeker"
+  ],
+  [
+   31322,
+   128231,
+   "Metal binalar yıldırımı manyetik çeker"
+  ],
+  [
+   31322,
+   128232,
+   "Yıldırım tamamen rastgele düşer"
+  ],
+  [
+   31324,
+   128238,
+   "Metal kafesin içinde elektrik alan sıfır olur"
+  ],
+  [
+   31324,
+   128237,
+   "Kafes yalnızca manyetik alanı engeller"
+  ],
+  [
+   31324,
+   128239,
+   "Kafes içinde yer çekimini ortadan kaldırır"
+  ],
+  [
+   31324,
+   128240,
+   "Kafes dışarıdan gelen ışığı engeller"
+  ],
+  [
+   31325,
+   128242,
+   "İki plaka arasında yük ve enerji depolar"
+  ],
+  [
+   31325,
+   128241,
+   "Devrede sürekli akım üretir"
+  ],
+  [
+   31325,
+   128243,
+   "Devrenin direncini artırır"
+  ],
+  [
+   31325,
+   128244,
+   "Devrede kalıcı manyetik alan oluşturur"
+  ],
+  [
+   31327,
+   128252,
+   "$\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}$"
+  ],
+  [
+   31327,
+   128251,
+   "$\\frac{1}{C} = \\frac{1}{C_1 + C_2}$"
+  ],
+  [
+   31327,
+   128253,
+   "$C = \\frac{1}{C_1} + \\frac{1}{C_2}$"
+  ],
+  [
+   31327,
+   128254,
+   "$\\frac{1}{C} = C_1 + C_2$"
+  ],
+  [
+   31329,
+   128260,
+   "$U = \\frac{1}{2}CV^2$"
+  ],
+  [
+   31329,
+   128259,
+   "$U = CV$"
+  ],
+  [
+   31329,
+   128261,
+   "$U = \\frac{1}{2}C^2V$"
+  ],
+  [
+   31329,
+   128262,
+   "$U = CV^2$"
+  ],
+  [
+   31331,
+   128268,
+   "Metal kürede yüksek statik gerilim biriktirir"
+  ],
+  [
+   31331,
+   128267,
+   "Şehir şebekesi için sürekli akım üretir"
+  ],
+  [
+   31331,
+   128269,
+   "Kalıcı mıknatıslar için manyetik alan üretir"
+  ],
+  [
+   31331,
+   128270,
+   "Laboratuvarı ısıtmak için ısı enerjisi üretir"
+  ],
+  [
+   31332,
+   128272,
+   "Yüklü tambur toner tozunu çekip kâğıda aktarır"
+  ],
+  [
+   31332,
+   128271,
+   "Kâğıda sıvı mürekkebi ince damlalarla püskürtür"
+  ],
+  [
+   31332,
+   128273,
+   "Isıya duyarlı kâğıdı ısıtarak kararmasını sağlar"
+  ],
+  [
+   31332,
+   128274,
+   "Harfleri metal kalıplarla kâğıda vurarak basar"
+  ],
+  [
+   31333,
+   128276,
+   "Yüklü boya nesneye çekilir, az boya boşa gider"
+  ],
+  [
+   31333,
+   128275,
+   "Bu yöntemde çok daha ucuz boya kullanılır"
+  ],
+  [
+   31333,
+   128277,
+   "Boyayı fırça olmadan elle sürmek mümkündür"
+  ],
+  [
+   31333,
+   128278,
+   "Boya yüklendiğinde kuruması hızlanır"
+  ],
+  [
+   31335,
+   128284,
+   "Kıvılcım benzin buharını tutuşturabilir"
+  ],
+  [
+   31335,
+   128283,
+   "Statik elektrik hiçbir tehlike oluşturmaz"
+  ],
+  [
+   31335,
+   128285,
+   "Statik yük benzin pompasını bozar"
+  ],
+  [
+   31335,
+   128286,
+   "Statik yük aracın boyasına zarar verir"
+  ],
+  [
+   31337,
+   128292,
+   "Kuvvet doğrultusunda yer değiştirme olunca"
+  ],
+  [
+   31337,
+   128291,
+   "Cisme her kuvvet uygulandığında"
+  ],
+  [
+   31337,
+   128293,
+   "Cisim hareketsiz durduğunda"
+  ],
+  [
+   31337,
+   128294,
+   "Yalnızca yatay hareket edildiğinde"
+  ],
+  [
+   31338,
+   128296,
+   "Net iş, kinetik enerji değişimine eşittir"
+  ],
+  [
+   31338,
+   128295,
+   "Net iş, potansiyel enerjiye eşittir"
+  ],
+  [
+   31338,
+   128297,
+   "Net iş, kütle ile hızın çarpımıdır"
+  ],
+  [
+   31338,
+   128298,
+   "Net iş, güç ile yolun çarpımıdır"
+  ],
+  [
+   31340,
+   128304,
+   "Kuvvet hareket yönüne zıt olduğu için"
+  ],
+  [
+   31340,
+   128303,
+   "Sürtünme kuvveti çok zayıf olduğu için"
+  ],
+  [
+   31340,
+   128305,
+   "Alınan yol çok kısa olduğu için"
+  ],
+  [
+   31340,
+   128306,
+   "Aslında sürtünmenin işi pozitiftir"
+  ],
+  [
+   31342,
+   128312,
+   "Hayır, harekete dik olduğu için"
+  ],
+  [
+   31342,
+   128311,
+   "Evet, cismi sürekli hızlandırır"
+  ],
+  [
+   31342,
+   128313,
+   "Yalnızca bazı noktalarda yapar"
+  ],
+  [
+   31342,
+   128314,
+   "Evet, sürekli negatif iş yapar"
+  ],
+  [
+   31348,
+   128336,
+   "Potansiyel enerji en büyük, kinetik en küçük"
+  ],
+  [
+   31348,
+   128335,
+   "Motor treni bilerek yavaşlatır"
+  ],
+  [
+   31348,
+   128337,
+   "Yükseldikçe hava direnci aniden artar"
+  ],
+  [
+   31348,
+   128338,
+   "Yükseldikçe yer çekimi kaybolur"
+  ],
+  [
+   31349,
+   128340,
+   "Sürtünme yoksa, yalnız korunumlu kuvvetlerle"
+  ],
+  [
+   31349,
+   128339,
+   "Her koşulda istisnasız geçerlidir"
+  ],
+  [
+   31349,
+   128341,
+   "Yalnızca yatay hareketlerde geçerlidir"
+  ],
+  [
+   31349,
+   128342,
+   "Hiçbir durumda geçerli değildir"
+  ],
+  [
+   31352,
+   128352,
+   "En üstte potansiyel, en altta kinetik en büyük"
+  ],
+  [
+   31352,
+   128351,
+   "Sarkacın hiçbir noktada enerjisi yoktur"
+  ],
+  [
+   31352,
+   128353,
+   "Enerjinin tamamı hep potansiyel kalır"
+  ],
+  [
+   31352,
+   128354,
+   "En üstte kinetik, en altta potansiyel en büyük"
+  ],
+  [
+   31354,
+   128360,
+   "Enerji yoktan var olmaz, her dönüşümde kayıp olur"
+  ],
+  [
+   31354,
+   128359,
+   "Bugünkü teknoloji henüz yeterli olmadığı için"
+  ],
+  [
+   31354,
+   128361,
+   "Gerekli malzeme henüz bulunamadığı için"
+  ],
+  [
+   31354,
+   128362,
+   "Aslında mümkündür, yalnızca çok pahalıdır"
+  ],
+  [
+   31355,
+   128364,
+   "Birim zamanda yapılan iş"
+  ],
+  [
+   31355,
+   128363,
+   "Kuvvet ile yolun çarpımı"
+  ],
+  [
+   31355,
+   128365,
+   "Kütle ile ivmenin çarpımı"
+  ],
+  [
+   31355,
+   128366,
+   "Enerji ile sürenin çarpımı"
+  ],
+  [
+   31359,
+   128380,
+   "Yararlı enerjinin toplam enerjiye oranı"
+  ],
+  [
+   31359,
+   128379,
+   "Gücün süreyle çarpımı"
+  ],
+  [
+   31359,
+   128381,
+   "Hızın kuvvete oranı"
+  ],
+  [
+   31359,
+   128382,
+   "Her makinede %100 olan oran"
+  ],
+  [
+   31360,
+   128384,
+   "Enerjinin daha azı ısıya dönüşür"
+  ],
+  [
+   31360,
+   128383,
+   "Daha ucuza üretildikleri için"
+  ],
+  [
+   31360,
+   128385,
+   "Her zaman daha güçlü oldukları için"
+  ],
+  [
+   31360,
+   128386,
+   "Daha hafif oldukları için"
+  ],
+  [
+   31363,
+   128398,
+   "Sürtünmeyle ısıya dönüşür"
+  ],
+  [
+   31363,
+   128397,
+   "Hiçbir şeye dönüşmeden yok olur"
+  ],
+  [
+   31363,
+   128399,
+   "Tamamen potansiyel enerjiye dönüşür"
+  ],
+  [
+   31363,
+   128400,
+   "Tamamen ses enerjisine dönüşür"
+  ],
+  [
+   31364,
+   128402,
+   "Rüzgâr tamamen durdurulamaz"
+  ],
+  [
+   31364,
+   128401,
+   "Kanat malzemesi kalitesiz olduğu için"
+  ],
+  [
+   31364,
+   128403,
+   "Rüzgâr hiçbir zaman yeterince esmez"
+  ],
+  [
+   31364,
+   128404,
+   "Türbin teknolojisi henüz gelişmediği için"
+  ],
+  [
+   31366,
+   128410,
+   "Daha az tüketim, emisyon ve maliyet sağlar"
+  ],
+  [
+   31366,
+   128409,
+   "Yalnızca ekonomik açıdan önem taşır"
+  ],
+  [
+   31366,
+   128411,
+   "Yalnızca çevresel açıdan önem taşır"
+  ],
+  [
+   31366,
+   128412,
+   "İki açıdan da önemli değildir"
+  ],
+  [
+   31375,
+   128449,
+   "$x = \\frac{\\pi}{2} + k\\pi$"
+  ],
+  [
+   31375,
+   128450,
+   "$x = k\\pi$"
+  ],
+  [
+   31375,
+   128451,
+   "$x = \\frac{\\pi}{4} + k\\pi$"
+  ],
+  [
+   31375,
+   128452,
+   "$x = \\pi + 2k\\pi$"
+  ],
+  [
+   31470,
+   128893,
+   "$(-\\infty,-2]\\cup[2,\\infty)$"
+  ],
+  [
+   31470,
+   128894,
+   "$[-2,2]$"
+  ],
+  [
+   31470,
+   128895,
+   "$(-\\infty,-2)\\cup(2,\\infty)$"
+  ],
+  [
+   31470,
+   128896,
+   "$(-\\infty,-2]\\cup[0,\\infty)$"
+  ],
+  [
+   31548,
+   129217,
+   "Eşit olmak zorunda değildir"
+  ],
+  [
+   31548,
+   129218,
+   "Her zaman birbirine eşittir"
+  ],
+  [
+   31548,
+   129219,
+   "Toplamları her zaman 1'dir"
+  ],
+  [
+   31548,
+   129220,
+   "İkisi de her zaman 0'dır"
+  ],
+  [
+   31560,
+   129265,
+   "Olayın gözlenme sayısı / deneme sayısı"
+  ],
+  [
+   31560,
+   129266,
+   "Deneme sayısı / olayın gözlenme sayısı"
+  ],
+  [
+   31560,
+   129267,
+   "Uygun sonuç sayısı / tüm sonuç sayısı"
+  ],
+  [
+   31560,
+   129268,
+   "Her durumda $1/2$ kabul edilen oran"
+  ],
+  [
+   31567,
+   129293,
+   "Uygun sonuç sayısı / tüm sonuç sayısı"
+  ],
+  [
+   31567,
+   129294,
+   "Uygun sonuç sayısı × tüm sonuç sayısı"
+  ],
+  [
+   31567,
+   129295,
+   "Tüm sonuç sayısı / uygun sonuç sayısı"
+  ],
+  [
+   31567,
+   129296,
+   "Her durumda $1/2$ olarak alınır"
+  ]
+ ],
+ "add": [
+  {
+   "lessonId": 3772,
+   "type": "DRAG_DROP",
+   "question": "Özellikleri çarpışma türüne göre sınıflandır.",
+   "zones": [
+    {
+     "label": "Esnek"
+    },
+    {
+     "label": "Tam esnek olmayan"
+    }
+   ],
+   "items": [
+    {
+     "text": "Kinetik enerji korunur",
+     "zone": 0
+    },
+    {
+     "text": "Cisimler yapışıp birlikte hareket eder",
+     "zone": 1
+    },
+    {
+     "text": "Bilardo toplarının çarpışması",
+     "zone": 0
+    },
+    {
+     "text": "Kinetik enerjinin bir kısmı ısıya dönüşür",
+     "zone": 1
+    },
+    {
+     "text": "Newton beşiğindeki toplar",
+     "zone": 0
+    },
+    {
+     "text": "Hamur topunun duvara yapışması",
+     "zone": 1
+    }
+   ]
+  },
+  {
+   "lessonId": 3780,
+   "type": "DRAG_DROP",
+   "question": "Durumları baskın enerji türüne göre sınıflandır.",
+   "zones": [
+    {
+     "label": "Kinetik enerji"
+    },
+    {
+     "label": "Potansiyel enerji"
+    }
+   ],
+   "items": [
+    {
+     "text": "Yolda giden otomobil",
+     "zone": 0
+    },
+    {
+     "text": "Barajda biriken su",
+     "zone": 1
+    },
+    {
+     "text": "Uçan bir kuş",
+     "zone": 0
+    },
+    {
+     "text": "Sıkıştırılmış yay",
+     "zone": 1
+    },
+    {
+     "text": "Yuvarlanan top",
+     "zone": 0
+    },
+    {
+     "text": "Gerilmiş okçu yayı",
+     "zone": 1
+    }
+   ]
+  },
+  {
+   "lessonId": 3785,
+   "type": "DRAG_DROP",
+   "question": "Trigonometrik değerleri işaretine göre sınıflandır.",
+   "explanation": "I. bölgede hepsi, II. bölgede sinüs, III. bölgede tanjant, IV. bölgede kosinüs pozitiftir.",
+   "zones": [
+    {
+     "label": "Pozitif"
+    },
+    {
+     "label": "Negatif"
+    }
+   ],
+   "items": [
+    {
+     "text": "$\\sin 150°$",
+     "zone": 0
+    },
+    {
+     "text": "$\\cos 120°$",
+     "zone": 1
+    },
+    {
+     "text": "$\\tan 210°$",
+     "zone": 0
+    },
+    {
+     "text": "$\\sin 300°$",
+     "zone": 1
+    },
+    {
+     "text": "$\\cos 330°$",
+     "zone": 0
+    },
+    {
+     "text": "$\\tan 135°$",
+     "zone": 1
+    }
+   ]
+  },
+  {
+   "lessonId": 3815,
+   "type": "DRAG_DROP",
+   "question": "Olay çiftlerini bağımlı ve bağımsız olarak sınıflandır.",
+   "zones": [
+    {
+     "label": "Bağımsız"
+    },
+    {
+     "label": "Bağımlı"
+    }
+   ],
+   "items": [
+    {
+     "text": "Bir zarın iki kez atılması",
+     "zone": 0
+    },
+    {
+     "text": "Torbadan geri koymadan iki top çekmek",
+     "zone": 1
+    },
+    {
+     "text": "Para atıp sonra zar atmak",
+     "zone": 0
+    },
+    {
+     "text": "Desteden geri koymadan iki kart çekmek",
+     "zone": 1
+    },
+    {
+     "text": "Torbadan geri koyarak iki top çekmek",
+     "zone": 0
+    },
+    {
+     "text": "Sınıftan sırayla iki başkan seçmek",
+     "zone": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 /**
  * Express payment service origin (no trailing slash).
  *
- * Must stay in sync with browser checkout (`credit-purchase`, `subscription-purchase`):
+ * Must stay in sync with the payment-server allow-list:
  * production fallback when env is unset, so server-side 3DS finalize does not
  * default to localhost while the client used the real payment host (would yield
  * HTML 404 if localhost is wrong, or JSON 404 if URL points at the Next app).

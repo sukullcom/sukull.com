@@ -384,10 +384,19 @@ export async function addPointsToUser(
     );
   }
 
-  const currentUserProgress = await db.query.userProgress.findFirst({
+  const progressColumns = { points: true, schoolId: true, previousTotalPoints: true, userId: true } as const;
+  let currentUserProgress = await db.query.userProgress.findFirst({
     where: eq(userProgress.userId, userId),
-    columns: { points: true, schoolId: true, previousTotalPoints: true, userId: true },
+    columns: progressColumns,
   });
+  if (!currentUserProgress) {
+    // Kurs seçmeden oyun oynayan kullanıcı: varsayılanlarla ilerleme kaydı aç.
+    await db.insert(userProgress).values({ userId }).onConflictDoNothing();
+    currentUserProgress = await db.query.userProgress.findFirst({
+      where: eq(userProgress.userId, userId),
+      columns: progressColumns,
+    });
+  }
   if (!currentUserProgress) throw new Error("İlerleme bilgisi bulunamadı.");
 
   const { total: adjustedPoints } = applyTimeBonus(effectivePoints);

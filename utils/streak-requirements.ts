@@ -3,7 +3,7 @@
 export const STREAK_REQUIREMENTS = {
   USERNAME_CHANGE: 3,
   DAILY_GOAL_CHANGE: 7,
-  STUDY_BUDDY_FEATURES: 7,
+  STUDY_BUDDY_FEATURES: 0, // çalışma arkadaşı herkese baştan açık
   AVATAR_CHANGE: 14,
   SCHOOL_SELECTION: 0, // okul dilediğin an (istikrar yok)
   PROFILE_EDITING: 14,
@@ -141,11 +141,6 @@ export function getAllStreakRules(): Array<{
       feature: "Günlük Hedef Belirleme",
       requirement: STREAK_REQUIREMENTS.DAILY_GOAL_CHANGE,
       description: "Günlük puan hedefinizi belirleme/değiştirme"
-    },
-    {
-      feature: "Çalışma Arkadaşı",
-      requirement: STREAK_REQUIREMENTS.STUDY_BUDDY_FEATURES,
-      description: "Gönderi oluşturma ve mesaj gönderme"
     },
     {
       feature: "Avatar Değiştirme",

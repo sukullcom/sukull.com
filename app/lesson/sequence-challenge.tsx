@@ -36,6 +36,24 @@ type SequenceItem = {
   currentPosition: number;
 };
 
+/**
+ * Fisher–Yates; sonuç zaten doğru sıradaysa yeniden karıştırır. Eski
+ * `sort(() => Math.random() - 0.5)` 3 öğede ~%17 ihtimalle soruyu çözülmüş
+ * hâlde gösteriyordu.
+ */
+function shuffleNotSolved<T extends { correctOrder: number }>(items: T[]): T[] {
+  if (items.length < 2) return [...items];
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const a = [...items];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    if (!a.every((item, idx) => idx === 0 || a[idx - 1].correctOrder <= item.correctOrder)) return a;
+  }
+  return [...items].reverse();
+}
+
 export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Props>(
   function SequenceChallenge(
     { options, onSelect, status, selectedOption, disabled, questionImageSrc },
@@ -72,7 +90,7 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
       });
 
       sequenceItems.sort((a, b) => a.correctOrder - b.correctOrder);
-      const shuffled = [...sequenceItems].sort(() => Math.random() - 0.5);
+      const shuffled = shuffleNotSolved(sequenceItems);
       const shuffledWithPositions = shuffled.map((item, index) => ({
         ...item,
         currentPosition: index,
@@ -84,7 +102,7 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
 
     useEffect(() => {
       if (status === "none" && selectedOption === undefined) {
-        const shuffled = [...items].sort(() => Math.random() - 0.5);
+        const shuffled = shuffleNotSolved(items);
         const shuffledWithPositions = shuffled.map((item, index) => ({
           ...item,
           currentPosition: index,
@@ -170,12 +188,12 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
           {renderQuestionImage()}
           <div className="text-center">
             <h3 className="text-lg font-medium text-foreground mb-2">Öğeleri doğru sıraya koy</h3>
-            <p className="text-sm text-muted-foreground">Sürekle-bırak veya okları kullan, sonra alttan Kontrol et</p>
+            <p className="text-sm text-muted-foreground">Okları kullan ya da tutup sürükle, sonra alttan Kontrol et</p>
           </div>
 
           <Droppable droppableId="sequence">
             {(provided) => (
-              <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-4">
+              <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-3 sm:space-y-4">
                 {orderedItems.map((item, index) => {
                   const itemStatus = getItemStatus(item, index);
                   return (
@@ -190,7 +208,7 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                           ref={provided.innerRef}
                           {...provided.draggableProps}
                           className={cn(
-                            "flex items-center p-5 lg:p-6 rounded-2xl border-2 border-b-[5px] transition-all select-none",
+                            "flex items-center gap-2 sm:gap-3 p-2.5 sm:p-5 lg:p-6 rounded-2xl border-2 border-b-[5px] transition-all select-none",
                             "bg-card shadow-sm active:translate-y-[2px] active:border-b-[3px]",
                             snapshot.isDragging && "shadow-xl rotate-1 scale-[1.02]",
                             itemStatus === "correct" && "border-suk-brand border-b-suk-brand-border bg-suk-brand-soft",
@@ -202,8 +220,7 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                           <div
                             {...provided.dragHandleProps}
                             className={cn(
-                              "mr-4 cursor-grab active:cursor-grabbing",
-                              "flex flex-col space-y-1",
+                              "flex h-11 w-6 shrink-0 cursor-grab touch-none flex-col items-center justify-center space-y-1 active:cursor-grabbing",
                               disabled && "cursor-not-allowed",
                             )}
                           >
@@ -212,10 +229,10 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                             <div className="w-1 h-1 bg-muted-foreground/50 rounded-full" />
                           </div>
 
-                          <div className="mr-4 flex-shrink-0">
+                          <div className="flex-shrink-0">
                             <div
                               className={cn(
-                                "w-10 h-10 rounded-full flex items-center justify-center",
+                                "w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center",
                                 "text-base font-bold",
                                 itemStatus === "correct" && "bg-green-100 text-green-700",
                                 itemStatus === "wrong" && "bg-rose-100 text-rose-700",
@@ -226,9 +243,9 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                             </div>
                           </div>
 
-                          <div className="flex-1 flex items-center">
+                          <div className="flex min-w-0 flex-1 items-center">
                             {item.imageSrc && (
-                              <div className="relative w-28 h-28 mr-4 flex-shrink-0">
+                              <div className="relative mr-3 h-16 w-16 flex-shrink-0 sm:h-28 sm:w-28">
                                 <Image
                                   src={item.imageSrc}
                                   alt={item.text || "Sequence item"}
@@ -239,20 +256,20 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                               </div>
                             )}
                             {item.text && (
-                              <div className="font-medium text-foreground text-base">
+                              <div className="break-words font-medium text-foreground text-[15px] sm:text-base">
                                 <MathRenderer>{item.text}</MathRenderer>
                               </div>
                             )}
                           </div>
 
-                          <div className="flex flex-col space-y-1 ml-4">
+                          <div className="flex shrink-0 flex-col gap-1.5">
                             <button
                               type="button"
                               onClick={() => handleMoveUp(index)}
                               disabled={disabled || index === 0}
                               className={cn(
-                                "w-8 h-8 rounded border text-sm font-bold",
-                                "hover:bg-muted disabled:opacity-30",
+                                "h-10 w-10 rounded-xl border-2 text-base font-bold",
+                                "hover:bg-muted active:bg-muted disabled:opacity-30",
                                 "disabled:cursor-not-allowed",
                               )}
                             >
@@ -263,8 +280,8 @@ export const SequenceChallenge = forwardRef<SequenceChallengeHandle | null, Prop
                               onClick={() => handleMoveDown(index)}
                               disabled={disabled || index === orderedItems.length - 1}
                               className={cn(
-                                "w-8 h-8 rounded border text-sm font-bold",
-                                "hover:bg-muted disabled:opacity-30",
+                                "h-10 w-10 rounded-xl border-2 text-base font-bold",
+                                "hover:bg-muted active:bg-muted disabled:opacity-30",
                                 "disabled:cursor-not-allowed",
                               )}
                             >

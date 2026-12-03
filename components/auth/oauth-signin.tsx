@@ -19,7 +19,7 @@ interface Props {
 function OAuthButtons({ isLoading, onLoadingChange, redirectUrl, termsAccepted = true }: Props) {
   const [internalLoading, setInternalLoading] = useState(false);
   const [providerLoading, setProviderLoading] = useState<boolean>(false);
-  const nextUrl = safeNextPath(redirectUrl, "/");
+  const nextUrl = safeNextPath(redirectUrl, "/learn");
   const loading = isLoading ?? internalLoading;
   const setLoading = onLoadingChange ?? setInternalLoading;
 

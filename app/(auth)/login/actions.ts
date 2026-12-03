@@ -37,7 +37,7 @@ export async function login(formData: FormData) {
 
   const email = formData.get('email') as string
   const password = formData.get('password') as string
-  const next = safeNextPath(formData.get('next') as string | null, '/')
+  const next = safeNextPath(formData.get('next') as string | null, '/learn')
 
   const h = await headers()
   const ip = getClientIpFromHeaders(h)

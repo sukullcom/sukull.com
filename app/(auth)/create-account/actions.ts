@@ -40,6 +40,10 @@ export type SignUpWithEmailResult =
  * E-posta + şifre kaydı: doğrulama maili yok. Admin `createUser`
  * (`email_confirm: true`) hesabı hemen aktif eder; ardından
  * `signInWithPassword` oturum çerezlerini yazar.
+ *
+ * Kullanıcı adı isteğe bağlıdır; boşsa e-postanın @ öncesinden üretilir ve
+ * profilden değiştirilebilir. Yasal metinler kayıt butonunun altında
+ * bildirilir; butona basmak kabul anlamına gelir (`legalAccepted=1`).
  */
 export async function signUpWithEmail(
   formData: FormData,
@@ -57,17 +61,12 @@ export async function signUpWithEmail(
     };
   }
 
-  if (!usernameRaw) {
-    return { ok: false, error: "Lütfen bir kullanıcı adı giriniz." };
-  }
-  if (usernameRaw.length > MAX_USERNAME_LEN) {
-    return { ok: false, error: "Kullanıcı adı çok uzun." };
-  }
-
   const emailLower = emailRaw.toLowerCase();
-  if (!emailRaw || !emailLower.includes("@")) {
+  if (!emailRaw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLower)) {
     return { ok: false, error: "Lütfen geçerli bir e-posta adresi giriniz." };
   }
+
+  const usernameFinal = (usernameRaw || usernameFromEmail(emailRaw)).slice(0, MAX_USERNAME_LEN);
 
   if (password.length < MIN_PASSWORD_LEN) {
     return {
@@ -137,7 +136,7 @@ export async function signUpWithEmail(
       String(formData.get("referralCode") ?? ""),
     );
     const userMetadata = {
-      username: usernameRaw,
+      username: usernameFinal,
       ...(referralMeta ? { referral_code: referralMeta } : {}),
     };
 
@@ -156,7 +155,7 @@ export async function signUpWithEmail(
           supabase,
           email: emailRaw,
           password,
-          username: usernameRaw,
+          username: usernameFinal,
           phone: phoneStored,
           contactChannel,
         });
@@ -194,7 +193,7 @@ export async function signUpWithEmail(
     }
 
     try {
-      await ensurePublicUserFromAuth(data.user, usernameRaw);
+      await ensurePublicUserFromAuth(data.user, usernameFinal);
       await persistMarketplaceContact(data.user.id, phoneStored, contactChannel);
     } catch (e) {
       log.error({
@@ -273,6 +272,12 @@ async function signInExistingUnconfirmedAccount({
     });
     return "not-signed-in";
   }
+}
+
+/** `ayse.yilmaz42@…` → `ayse.yilmaz42`; boş kalırsa `Öğrenci`. */
+function usernameFromEmail(email: string): string {
+  const local = email.split("@")[0]?.replace(/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü._-]/g, "").trim();
+  return local || "Öğrenci";
 }
 
 function normalizeMarketplacePhone(v: string): string {

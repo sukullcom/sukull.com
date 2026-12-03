@@ -6,7 +6,7 @@ export default function ForgotPasswordPage() {
       <p className="text-sm font-bold uppercase tracking-wide text-suk-brand">Sukull</p>
       <h1 className="mt-2 text-3xl font-extrabold text-foreground">Şifremi unuttum</h1>
       <p className="mb-6 mt-2 text-sm leading-relaxed text-muted-foreground">
-        E-posta adresine sıfırlama bağlantısı gider. Hesap ücretsiz; Sukull ücret almaz.
+        E-posta adresine şifre sıfırlama bağlantısı göndereceğiz.
       </p>
       <div className="w-full rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
         <ForgotPasswordForm />

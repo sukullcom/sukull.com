@@ -30,7 +30,6 @@ import {
   Edit,
   AlertCircle,
   X,
-  Lock,
   Sparkles,
   CircleCheck,
   Calendar,
@@ -1226,20 +1225,6 @@ export default function StudyBuddyPage() {
               </p>
             </div>
           </div>
-
-          {!userAchievements.studyBuddyUnlocked && userStreak < 7 && (
-            <Card className="border-amber-200 bg-amber-50">
-              <CardContent className="p-4 flex items-center gap-3">
-                <Lock className="h-5 w-5 text-amber-600 shrink-0" />
-                <div className="text-sm">
-                  <span className="font-medium text-amber-800">Gönderi ve mesaj göndermek için </span>
-                  <span className="font-bold text-amber-900">7 gün istikrar</span>
-                  <span className="font-medium text-amber-800"> gerekiyor. </span>
-                  <span className="text-amber-700">({userStreak}/7 gün)</span>
-                </div>
-              </CardContent>
-            </Card>
-          )}
 
           {/* Tab Navigation */}
           <div className="flex border-2 border-border rounded-2xl p-1 gap-1">

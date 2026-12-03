@@ -8,28 +8,23 @@ import Image from "next/image";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { InfinityIcon, ShieldCheck } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import SubscriptionPurchase from "@/components/subscription-purchase";
 import { InstallAppCard } from "@/components/install-app-card";
 
 type Props = {
   hearts: number;
   points: number;
-  hasActiveSubscription: boolean;
   hasInfiniteHearts: boolean;
-  subscriptionExpiresAt: Date | null;
   streakFreezeCount: number;
 };
 
+/** Mağaza yalnızca puanla çalışır; gerçek para ile satış yok. */
 export const Items = ({
   hearts,
   points,
   hasInfiniteHearts,
-  subscriptionExpiresAt,
   streakFreezeCount,
 }: Props) => {
   const [pending, startTransition] = useTransition();
-  const [showSubscriptionDialog, setShowSubscriptionDialog] = useState(false);
   const [localFreezeCount, setLocalFreezeCount] = useState(streakFreezeCount);
   const [localPoints, setLocalPoints] = useState(points);
   const [localHearts, setLocalHearts] = useState(hearts);
@@ -124,51 +119,9 @@ export const Items = ({
         </Button>
       </div>
 
-      {/* Infinite Hearts Subscription */}
-      <div className="flex items-center w-full p-4 gap-x-4 border-t-2">
-        <div className="relative">
-          <Image src="/heart.svg" alt="Can" height={60} width={60} />
-          <InfinityIcon className="absolute -top-1 -right-1 h-6 w-6 text-suk-danger bg-card rounded-full p-1" />
-        </div>
-        <div className="flex-1">
-          <p className="text-foreground text-base lg:text-xl font-bold">
-            Premium (Sonsuz can + analiz)
-          </p>
-          <p className="text-muted-foreground text-sm">
-            {hasInfiniteHearts ? (
-              subscriptionExpiresAt ? (
-                `Aktif — ${new Date(subscriptionExpiresAt).toLocaleDateString("tr-TR")} tarihine kadar`
-              ) : (
-                "Aktif"
-              )
-            ) : (
-              "100₺/ay: sınırsız can ve profilde detaylı analiz (konu, zorluk, özet)"
-            )}
-          </p>
-        </div>
-        <Button
-          onClick={() => !hasInfiniteHearts && setShowSubscriptionDialog(true)}
-          disabled={false}
-          variant={hasInfiniteHearts ? "muted" : "payment"}
-        >
-          {hasInfiniteHearts ? "Aktif" : "100₺/ay"}
-        </Button>
-      </div>
-
       {/* PWA install — yüklüyse "Yüklendi", yüklenebilirse "Yükle" butonu. */}
       <InstallAppCard />
 
-      <Dialog open={showSubscriptionDialog} onOpenChange={setShowSubscriptionDialog}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-card border border-border shadow-xl">
-          <DialogHeader>
-            <DialogTitle>Premium abonelik (sonsuz can + analiz)</DialogTitle>
-          </DialogHeader>
-          <SubscriptionPurchase
-            onSuccess={() => setShowSubscriptionDialog(false)}
-            onCancel={() => setShowSubscriptionDialog(false)}
-          />
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };

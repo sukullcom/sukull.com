@@ -1,0 +1,38 @@
+{
+  "edits": [
+    {"id":37823,"question":{"from":"Kureyş Suresi'nde Allah'tan ne istenmektedir?","to":"Kureyş Suresi'nde Kureyşlilere hangi nimetler hatırlatılır?"}}
+  ],
+  "set": [
+    [37676,155963,"Takdir edilenin zamanı gelince gerçekleşmesi"],[37676,155964,"İnsanın her işte tek başına karar vermesi"],[37676,155965,"Yalnızca doğal afetlerin meydana gelmesi"],[37676,155966,"Geçmişteki olayların aynen tekrar yaşanması"],
+    [37682,155991,"Küllî irade Allah'ın, cüz'î irade insanın seçme gücüdür"],[37682,155992,"İki kavram tamamen aynı anlama gelir, fark yoktur"],[37682,155993,"Küllî irade insanın, cüz'î irade Allah'ın iradesidir"],[37682,155994,"Cüz'î irade yalnızca peygamberlere verilmiştir"],
+    [37688,156019,"Canlılara verilen maddi ve manevi her nimet"],[37688,156020,"Yalnızca para ve mal varlığı"],[37688,156021,"Yalnızca yenilen ve içilen şeyler"],[37688,156022,"Yalnızca maaş olarak alınan gelir"],
+    [37694,156047,"Allah'ın peygamberini mucizeyle desteklediğini"],[37694,156048,"Hz. Musa'nın usta bir büyücü olduğunu"],[37694,156049,"Yılanların kutsal hayvanlar sayıldığını"],[37694,156050,"Asanın kendi başına sihirli bir nesne olduğunu"],
+    [37697,156059,"On Emir"],[37697,156060,"Beş Şart"],[37697,156061,"Yedi Ayet"],[37697,156062,"Üç Öğüt"],
+    [37700,156075,"Allah'ın birliğini, ilmini ve hâkimiyetini"],[37700,156076,"Yalnızca namaz kılmanın önemini"],[37700,156077,"Cennet ve cehennemin ayrıntılı tasvirini"],[37700,156078,"Peygamberlerin hayatlarının özetini"],
+    [37712,156131,"Zekâtın farz olması için gereken en az mal"],[37712,156132,"Zekât olarak verilecek toplam miktar"],[37712,156133,"Bir yılda kazanılan toplam gelir"],[37712,156134,"Yalnızca sahip olunan altın miktarı"],
+    [37715,156144,"Kişinin anne-babası ve çocukları"],[37715,156143,"Geçinemeyen fakirler"],[37715,156145,"Borcunu ödeyemeyen borçlular"],[37715,156146,"Yolda kalmış yolcular"],
+    [37718,156159,"Güler yüz gibi küçük iyilikler de sadakadır"],[37718,156160,"Yalnızca zenginler sadaka verebilir"],[37718,156161,"Gülümsemek bütün ibadetlerden üstündür"],[37718,156162,"Herkesin her gün para vermesi zorunludur"],
+    [37724,156187,"Zengin-fakir uçurumunu azaltıp dayanışmayı güçlendirir"],[37724,156188,"Yalnızca zenginlerin vicdanını rahatlatmaya yarar"],[37724,156189,"Devletin vergi toplamasının yerini tamamen alır"],[37724,156190,"Fakirleri çalışmaktan uzaklaştırıp tembelleştirir"],
+    [37730,156215,"Gösteriş için ibadet edenler şiddetle uyarılır"],[37730,156216,"Namaz kılmanın yetersiz olduğu söylenir"],[37730,156217,"Namazın farz olmadığı açıkça belirtilir"],[37730,156218,"Yalnızca zenginlerin namaz kılması istenir"],
+    [37733,156231,"Komşuya verilen küçük yardım ve ödünç eşya"],[37733,156232,"Yalnızca ihtiyaç sahibine verilen para"],[37733,156233,"Büyük vakıf ve hayır kurumları"],[37733,156234,"Yalnızca bayramda dağıtılan yiyecek"],
+    [37745,156285,"İnsanları ırklarına göre ayırmak"],[37745,156283,"İnsanı doğru yola yöneltmek"],[37745,156284,"Ahlaki olgunlaşmayı sağlamak"],[37745,156286,"Allah'ın rızasını kazandırmak"],
+    [37754,156327,"Sabrı, dürüstlüğü ve rüya yorumlama yeteneği"],[37754,156328,"Mısır'ın en zengin ailesinden gelmesi"],[37754,156329,"Mısır kralıyla yakın akraba olması"],[37754,156330,"Savaşlarda gösterdiği büyük başarılar"],
+    [37760,156355,"İman, salih amel, hakkı ve sabrı tavsiye"],[37760,156356,"Yalnızca gece gündüz çok ibadet etmek"],[37760,156357,"Zengin olup çok mal biriktirmek"],[37760,156358,"Yalnızca kitap okuyup bilgi edinmek"],
+    [37766,156383,"Herkesin güvendiği el-Emin biri olması"],[37766,156384,"En güçlü kabilenin lideri olması"],[37766,156385,"Kâbe'nin tek sahibi olması"],[37766,156386,"Kabileleri silah zoruyla ikna etmesi"],
+    [37775,156423,"Merhamet eden, merhameti hak eder"],[37775,156424,"Merhametsiz insanlar hiç değişemez"],[37775,156425,"Yalnızca güçlüler merhamet gösterebilir"],[37775,156426,"Merhamet yalnızca aileye gösterilir"],
+    [37777,156435,"Bilenlere danışıp ortak karar vermek"],[37777,156436,"Liderin tek başına karar vermesi"],[37777,156437,"Kura çekerek karar vermek"],[37777,156438,"Kararları sürekli ertelemek"],
+    [37778,156439,"Doğru fikre değer verip stratejiyi danışarak belirledi"],[37778,156440,"Savaşı tek başına planladı ve kimseye danışmadı"],[37778,156441,"Yalnızca en yakın arkadaşlarının fikrini aldı"],[37778,156442,"Danıştı ama çıkan sonucu hiç dikkate almadı"],
+    [37781,156455,"İstişare sonucuna saygı gösterdiğini"],[37781,156456,"Kendi fikrinden hiç emin olmadığını"],[37781,156457,"Gençlerin tepkisinden çekindiğini"],[37781,156458,"Savaş stratejisiyle ilgilenmediğini"],
+    [37783,156463,"Endişelendi ama Allah'ın desteğiyle görevi üstlendi"],[37783,156464,"Hiç endişe duymadan aynı gün herkese duyurdu"],[37783,156465,"Gelen vahyi reddedip Mekke'den uzaklaştı"],[37783,156466,"Yıllarca hiç kimseyle konuşmadan yaşadı"],
+    [37784,156467,"Mal ve liderlik tekliflerini reddetti"],[37784,156468,"Teklifleri kabul edip tebliği bıraktı"],[37784,156469,"Baskılardan kaçıp tebliği durdurdu"],[37784,156470,"Kimseye görünmeden yalnızca dua etti"],
+    [37789,156491,"İnsanlar eşittir, üstünlük yalnızca takvadadır"],[37789,156492,"Araplar diğer milletlerden üstündür"],[37789,156493,"Zenginler toplumda daha değerlidir"],[37789,156494,"Yalnızca erkeklerin hakları vardır"],
+    [37790,156495,"İnsan özgürlüğüne ve onuruna verilen değeri"],[37790,156496,"Yalnızca ekonomik nedenlerle köleleri azaltmayı"],[37790,156497,"Yalnızca Müslüman kölelerin özgür kalmasını"],[37790,156498,"Bunun yalnızca zenginlerin görevi olduğunu"],
+    [37823,156651,"Açlıktan doyurulma ve korkudan güvende olma"],[37823,156652,"Düşmanlara karşı savaşta zafer kazanma"],[37823,156653,"Kervanlarla yapılan ticaretin yasaklanması"],[37823,156654,"Kuraklıkta bol yağmur yağdırılması"],
+    [37844,156747,"Kaynakların bilinçli kullanılmasını sağlar"],[37844,156748,"Yalnızca para biriktirme amacı taşır"],[37844,156749,"Çevreyle hiçbir doğrudan ilgisi yoktur"],[37844,156750,"Yalnızca yiyecek israfını kapsar"],
+    [37850,156775,"Farklı toplulukların barış içinde yaşamasını sağladı"],[37850,156776,"Yalnızca Müslümanların haklarını düzenledi"],[37850,156777,"Yalnızca kervan ticaretini düzenleyen bir anlaşmadır"],[37850,156778,"Yalnızca savaş için yapılmış askerî bir ittifaktır"]
+  ],
+  "add": [
+    {"lessonId":4874,"type":"DRAG_DROP","question":"Kavramları zekât ve sadaka olarak sınıflandır.","zones":[{"label":"Zekât"},{"label":"Sadaka"}],"items":[{"text":"Nisap miktarı mala sahip olana farzdır","zone":0},{"text":"Güler yüz göstermek","zone":1},{"text":"Malın kırkta biri verilir","zone":0},{"text":"Yoldaki taşı kaldırmak","zone":1},{"text":"Üzerinden bir yıl geçmiş mal için verilir","zone":0},{"text":"Her zaman ve herkes verebilir","zone":1}]},
+    {"lessonId":4868,"type":"DRAG_DROP","question":"Kader ile ilgili kavramları anlamlarıyla eşleştir.","zones":[{"label":"Kader"},{"label":"Kaza"},{"label":"Tevekkül"}],"items":[{"text":"Allah'ın her şeyi ezelde bilip takdir etmesi","zone":0},{"text":"Takdir edilenin zamanı gelince gerçekleşmesi","zone":1},{"text":"Elinden geleni yapıp sonucu Allah'a bırakmak","zone":2}]}
+  ]
+}

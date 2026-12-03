@@ -11,3 +11,22 @@ export function isPublicExamplePath(pathname: string): boolean {
 export function isPublicShareImage(pathname: string): boolean {
   return pathname.includes("opengraph-image") || pathname.includes("twitter-image");
 }
+
+/**
+ * Hizmet pazarı kapatıldı (Sukull tekrar eğitim platformu). Bu sayfalar ana
+ * sayfaya yönlenir; kod yerinde durur. `/bildirim/iptal` e-postalardaki
+ * abonelikten çıkma bağlantısı olduğu için açık kalır.
+ */
+const RETIRED_MARKETPLACE_PREFIXES = [
+  "/hizmet",
+  "/hizmet-ver",
+  "/hizmet-veren",
+  "/talep",
+  "/islerim",
+  "/ayarlar",
+  "/ornek",
+] as const;
+
+export function isRetiredMarketplacePath(pathname: string): boolean {
+  return RETIRED_MARKETPLACE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
+}

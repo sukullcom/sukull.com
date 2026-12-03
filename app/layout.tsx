@@ -25,11 +25,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://sukull.com"),
   title: {
-    default: "Sukull — Ücretsiz hizmet ilanı",
+    default: "Sukull — Öğrenmeyi Eğlenceli Hale Getiren Platform",
     template: "%s | Sukull",
   },
   description:
-    "İhtiyacın olan hizmeti seç, ücretsiz ilan aç, teklifleri karşılaştır. Sukull komisyon almaz.",
+    "Derslerini tamamla, beyin oyunlarıyla pratik yap, okulunla yarış ve özel derslerle ilerle. Sukull ücretsiz bir öğrenme platformudur.",
   // Statik maskot PNG (`public/icons/`, `?v=` ile önbellek kırma).
   // `app/icon.png` → Next `/icon`; `app/apple-icon.png` → `/apple-icon`.
   icons: {
@@ -45,15 +45,15 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "https://sukull.com",
     siteName: "Sukull",
-    title: "Sukull — Ücretsiz hizmet ilanı",
+    title: "Sukull — Öğrenmeyi Eğlenceli Hale Getiren Platform",
     description:
-      "İhtiyacın olan hizmeti seç, ücretsiz ilan aç, teklifleri karşılaştır. Komisyon yok.",
+      "Derslerini tamamla, beyin oyunlarıyla pratik yap, okulunla yarış ve özel derslerle ilerle. Sukull ücretsiz bir öğrenme platformudur.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sukull — Ücretsiz hizmet ilanı",
+    title: "Sukull — Öğrenmeyi Eğlenceli Hale Getiren Platform",
     description:
-      "İhtiyacın olan hizmeti seç, ücretsiz ilan aç, teklifleri karşılaştır. Komisyon yok.",
+      "Derslerini tamamla, beyin oyunlarıyla pratik yap, okulunla yarış ve özel derslerle ilerle. Sukull ücretsiz bir öğrenme platformudur.",
   },
   robots: {
     index: true,

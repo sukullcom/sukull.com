@@ -1,0 +1,188 @@
+{
+  "edits": [
+    {"id":28396,"options":[
+      {"id":115305,"from":"Bitkileri yerler","to":"Bitki köklerini yiyerek toprağı korur"},
+      {"id":115306,"from":"Toprağı havalandırır ve verimli kılar","to":"Toprağı havalandırır, verimini artırır"},
+      {"id":115307,"from":"Diğer hayvanları avlar","to":"Zararlı böcekleri avlayıp azaltır"},
+      {"id":115308,"from":"Suyu kirletir","to":"Toprağın suyunu emip kurutur"}]},
+    {"id":28400,"options":[
+      {"id":115323,"from":"Sadece cismi hareket ettirebilir","to":"Yalnızca duran cismi harekete geçirir"},
+      {"id":115324,"from":"Cismi hareket ettirme, durdurma, yön ve şeklini değiştirme","to":"Hızını, yönünü ve şeklini değiştirebilir"},
+      {"id":115325,"from":"Sadece cismi durdurabilir","to":"Yalnızca hareketli cismi durdurabilir"},
+      {"id":115326,"from":"Sadece cismin rengini değiştirebilir","to":"Cismin kütlesini artırıp azaltabilir"}]},
+    {"id":28403,"options":[
+      {"id":115335,"from":"Cisimleri hızlandıran kuvvet","to":"Hareket yönünde cismi hızlandıran kuvvet"},
+      {"id":115336,"from":"Harekete karşı oluşan, hareketi zorlaştıran kuvvet","to":"Harekete zıt yönde etki eden kuvvet"},
+      {"id":115337,"from":"Cisimleri havaya kaldıran kuvvet","to":"Cisimleri yere doğru çeken kuvvet"},
+      {"id":115338,"from":"Sadece sıvılarda oluşan kuvvet","to":"Yalnızca pürüzsüz yüzeylerde oluşan kuvvet"}]},
+    {"id":28406,"options":[
+      {"id":115349,"from":"Güzel görünsün diye","to":"Lastiğin daha az aşınması için"},
+      {"id":115350,"from":"Yol ile sürtünmeyi artırarak tutunmayı sağlamak için","to":"Sürtünmeyi artırıp yola tutunmak için"},
+      {"id":115351,"from":"Lastiğin hafif olması için","to":"Sürtünmeyi azaltıp hızı artırmak için"},
+      {"id":115352,"from":"Hava direncini azaltmak için","to":"Hava direncini azaltıp yakıt için"}]},
+    {"id":28418,"options":[
+      {"id":115397,"from":"Güneş enerjisiyle çalışır","to":"İğnesi Güneş'in konumuna göre döner"},
+      {"id":115398,"from":"Mıknatıslı iğne Dünya'nın manyetik alanıyla yönlenir","to":"Mıknatıslı iğnesi Dünya'nın manyetik alanıyla yönlenir"},
+      {"id":115399,"from":"Pille çalışır","to":"İçindeki pil iğneyi kuzeye çevirir"},
+      {"id":115400,"from":"GPS sinyalleriyle çalışır","to":"Uydulardan gelen sinyallerle yönlenir"}]},
+    {"id":28419,"options":[
+      {"id":115401,"from":"Mıknatıslık özelliğini kaybeder","to":"Her iki parça da mıknatıslığını kaybeder"},
+      {"id":115402,"from":"Her parça kendi kuzey ve güney kutbuna sahip yeni bir mıknatıs olur","to":"Her parça N ve S kutbu olan bir mıknatıs olur"},
+      {"id":115403,"from":"Sadece bir parça mıknatıs olur","to":"Bir parça yalnız N, diğeri yalnız S kutbu olur"},
+      {"id":115404,"from":"Kutuplar kaybolur","to":"Yalnızca büyük parça mıknatıs kalır"}]},
+    {"id":28423,"options":[
+      {"id":115419,"from":"Her zaman durur","to":"Hareket ediyorsa yavaşlayıp durur"},
+      {"id":115420,"from":"Dengededir: duruyorsa durur, hareket ediyorsa sabit hızla devam eder","to":"Duruyorsa durur, hareketliyse sabit hızla gider"},
+      {"id":115421,"from":"Hızlanır","to":"Duruyorsa da hareket ediyorsa da hızlanır"},
+      {"id":115422,"from":"Havaya kalkar","to":"Kuvvet yönünün tersine hareket eder"}]},
+    {"id":28436,"options":[
+      {"id":115477,"from":"Bardaktan su sızıyor","to":"Bardağın içindeki su camdan dışarı sızar"},
+      {"id":115478,"from":"Havadaki su buharının yoğuşması (gazdan sıvıya geçiş)","to":"Havadaki su buharı soğuk yüzeyde yoğuşur"},
+      {"id":115479,"from":"Bardağın terlemesi","to":"Bardaktaki su buharlaşıp dışa çıkar"},
+      {"id":115480,"from":"Dışarıdan su damlatılmış","to":"Soğuk cam havadaki oksijeni sıvılaştırır"}]},
+    {"id":28452,"options":[
+      {"id":115545,"from":"Soğuk su kullanmak","to":"Buzlu su kullanıp hiç karıştırmamak"},
+      {"id":115546,"from":"Sıcaklığı artırmak, karıştırmak, toz haline getirmek","to":"Suyu ısıtmak ve karıştırmak"},
+      {"id":115547,"from":"Daha az su kullanmak","to":"Kesme şeker kullanmak ve beklemek"},
+      {"id":115548,"from":"Bekletmek ama karıştırmamak","to":"Kabın ağzını kapatıp bekletmek"}]},
+    {"id":28466,"options":[
+      {"id":115603,"from":"Evet, koyu gölge oluşturur","to":"Evet, opak cisimler kadar koyu gölge oluşturur"},
+      {"id":115604,"from":"Hayır, ışığı geçirdiği için gölge oluşturmaz","to":"Hayır, ışığın tamamına yakınını geçirir"},
+      {"id":115605,"from":"Sadece gece gölge oluşturur","to":"Yalnızca güçlü ışıkta gölge oluşturur"},
+      {"id":115606,"from":"Renkli gölge oluşturur","to":"Evet, ama gölgesi her zaman renklidir"}]},
+    {"id":28473,"options":[
+      {"id":115631,"from":"Siyah kumaş","to":"Mat siyah kumaş"},
+      {"id":115632,"from":"Ayna (parlak ve düz yüzey)","to":"Düz ayna"},
+      {"id":115633,"from":"Tahta","to":"Cilasız tahta"},
+      {"id":115634,"from":"Kumlu zemin","to":"Pürüzlü taş"}]},
+    {"id":28479,"options":[
+      {"id":115657,"from":"Görüntüyü büyütmek için","to":"Işığı dağıtıp geniş alanı aydınlatmak için"},
+      {"id":115658,"from":"Işığı toplayıp paralel ışın demeti oluşturmak için","to":"Işığı paralel bir demet halinde göndermek için"},
+      {"id":115659,"from":"Daha ucuz olduğu için","to":"Lambanın ısınmasını önlemek için"},
+      {"id":115660,"from":"Renkleri değiştirmek için","to":"Işığı renklerine ayırmak için"}]},
+    {"id":28480,"options":[
+      {"id":115661,"from":"Makyaj aynası","to":"Makyaj ve tıraş aynası"},
+      {"id":115662,"from":"Araba far lambası","to":"Araba farı ve el feneri"},
+      {"id":115663,"from":"Araç dikiz aynası ve kavşak aynası","to":"Kavşak ve market güvenlik aynası"},
+      {"id":115664,"from":"Teleskop","to":"Teleskop ve güneş ocağı"}]},
+    {"id":28482,"options":[
+      {"id":115669,"from":"Bulutlar boyanır","to":"Güneş ışığı bulutlarda soğurulur"},
+      {"id":115670,"from":"Güneş ışığının yağmur damlalarında kırılıp renklerine ayrışması","to":"Işık yağmur damlalarında renklerine ayrışır"},
+      {"id":115671,"from":"Ay'ın yansıması","to":"Ay ışığı bulutlardan yansır"},
+      {"id":115672,"from":"Rüzgâr etkisi","to":"Gökyüzü yağmurdan sonra renk değiştirir"}]},
+    {"id":28490,"options":[
+      {"id":115703,"from":"Sadece balıklar için gereklidir","to":"Yalnızca içme suyu olarak gereklidir"},
+      {"id":115704,"from":"Tüm canlılar için yaşamsal, tarım-sanayi-enerji için gerekli","to":"Tüm canlılar ve tarım, sanayi için gerekli"},
+      {"id":115705,"from":"Sadece enerji üretimi için kullanılır","to":"Yalnızca enerji üretiminde kullanılır"},
+      {"id":115706,"from":"Sınırsız bir kaynaktır","to":"Hiç tükenmeyen sınırsız bir kaynaktır"}]},
+    {"id":28491,"options":[
+      {"id":115707,"from":"Aşırı gübre kullanımı","to":"Tarlalarda aşırı gübre kullanılması"},
+      {"id":115708,"from":"Ormanların tahrip edilmesi ve bitki örtüsü kaybı","to":"Bitki örtüsünün yok edilmesi"},
+      {"id":115709,"from":"Çok fazla yağmur yağması","to":"Toprağın çok fazla sulanması"},
+      {"id":115710,"from":"Güneş ışınları","to":"Güneş ışınlarının toprağı ısıtması"}]},
+    {"id":28492,"options":[
+      {"id":115711,"from":"Daha fazla enerji tüketmek","to":"Atıkları tek bir çöp kutusunda toplamak"},
+      {"id":115712,"from":"Su ve elektrik tasarrufu yapmak, geri dönüşüme katkıda bulunmak","to":"Tasarruf etmek ve geri dönüşüme katılmak"},
+      {"id":115713,"from":"Plastiği çöpe atmak","to":"Tek kullanımlık ürünleri tercih etmek"},
+      {"id":115714,"from":"Hiçbir şey yapamayız","to":"Bu iş yalnızca devletin görevidir"}]},
+    {"id":28497,"options":[
+      {"id":115733,"from":"Yağmur suyu","to":"Yağmur suyunun göllere karışması"},
+      {"id":115734,"from":"Fabrika atıklarının arıtılmadan suya bırakılması","to":"Fabrika atıklarının arıtılmadan dökülmesi"},
+      {"id":115735,"from":"Balıkların yaşaması","to":"Su bitkilerinin fotosentez yapması"},
+      {"id":115736,"from":"Su arıtma tesisi kurmak","to":"Şehirlere arıtma tesisi kurulması"}]},
+    {"id":28498,"options":[
+      {"id":115737,"from":"Ağaçların kesilmesi","to":"Ormanların kesilip azalması"},
+      {"id":115738,"from":"CFC gibi zararlı kimyasalların atmosfere salınması","to":"CFC gibi kimyasalların salınması"},
+      {"id":115739,"from":"Fazla oksijen üretilmesi","to":"Bitkilerin fazla oksijen üretmesi"},
+      {"id":115740,"from":"Güneş'in büyümesi","to":"Güneş ışınlarının artması"}]},
+    {"id":28502,"options":[
+      {"id":115755,"from":"Plastik atıkların eritilmesi","to":"Plastik atıkların eritilip şekillendirilmesi"},
+      {"id":115756,"from":"Organik atıkların doğal olarak gübreye dönüştürülmesi","to":"Organik atıkların gübreye dönüştürülmesi"},
+      {"id":115757,"from":"Camın kırılması","to":"Cam atıkların kırılıp yeniden eritilmesi"},
+      {"id":115758,"from":"Atıkların yakılması","to":"Atıkların yakılarak enerji elde edilmesi"}]},
+    {"id":28504,"options":[
+      {"id":115763,"from":"Sadece ekonomik büyüme","to":"Kaynakları ne olursa olsun ekonomik büyüme için kullanmak"},
+      {"id":115764,"from":"Bugünkü ihtiyaçları karşılarken gelecek nesillerin ihtiyaçlarını tehlikeye atmamak","to":"Bugünkü ihtiyaçları gelecek nesilleri düşünerek karşılamak"},
+      {"id":115765,"from":"Doğal kaynakları hızla tüketmek","to":"Doğal kaynakları bitmeden önce hızla tüketip değerlendirmek"},
+      {"id":115766,"from":"Sadece çevreyi korumak, kalkınmayı durdurmak","to":"Çevreyi korumak için tüm üretimi tamamen durdurmak"}]},
+    {"id":28505,"options":[
+      {"id":115767,"from":"Sadece hayvanların yaşadığı yer","to":"Yalnızca hayvanların birlikte yaşadığı alan"},
+      {"id":115768,"from":"Canlıların birbirleriyle ve cansız çevreleriyle etkileşim içinde olduğu yaşam alanı","to":"Canlıların birbiriyle ve cansız çevreyle etkileştiği alan"},
+      {"id":115769,"from":"Sadece bitkilerin bulunduğu alan","to":"Yalnızca bitkilerin ve toprağın bulunduğu alan"},
+      {"id":115770,"from":"İnsanların yaşadığı şehir","to":"Aynı türden canlıların oluşturduğu topluluk"}]},
+    {"id":28512,"options":[
+      {"id":115799,"from":"Ayakkabının zeminde bıraktığı iz","to":"Ormanlarda depolanan toplam karbon miktarı"},
+      {"id":115800,"from":"Faaliyetler sonucu atmosfere salınan toplam sera gazı miktarı","to":"Faaliyetlerimizle atmosfere saldığımız sera gazı"},
+      {"id":115801,"from":"Karbon kâğıdının bıraktığı leke","to":"Fabrika bacalarındaki kömür tozu miktarı"},
+      {"id":115802,"from":"Ormandaki karbon miktarı","to":"Bir kişinin bir günde ürettiği çöp miktarı"}]},
+    {"id":28513,"options":[
+      {"id":115803,"from":"Sadece gölge yapmak için","to":"Yalnızca gölge yapıp havayı serinletirler"},
+      {"id":115804,"from":"CO₂ alıp O₂ üretir, toprağı tutar, canlılara yaşam alanı sağlar","to":"CO₂ alıp O₂ üretir, toprağı tutar, yuva olur"},
+      {"id":115805,"from":"Sadece meyve vermek için","to":"O₂ alıp CO₂ vererek havayı temizlerler"},
+      {"id":115806,"from":"Sadece mobilya yapmak için","to":"Yalnızca kereste ve yakacak sağlarlar"}]},
+    {"id":28514,"options":[
+      {"id":115807,"from":"Her yere arabayla gitmek","to":"Kısa yollarda bile özel araç kullanmak"},
+      {"id":115808,"from":"Bisiklet, yürüme ve toplu taşıma kullanmak","to":"Bisiklet, yürüyüş ve toplu taşıma"},
+      {"id":115809,"from":"Her yere uçakla gitmek","to":"Şehir içinde taksiyi tercih etmek"},
+      {"id":115810,"from":"Motorlu tekne kullanmak","to":"Her yolculukta tek başına araç kullanmak"}]},
+    {"id":28517,"options":[
+      {"id":115819,"from":"Sadece pil ve ampul","to":"Pil, ampul ve mıknatıs"},
+      {"id":115820,"from":"Pil, iletken tel, anahtar ve ampul","to":"Pil, kablo, anahtar ve ampul"},
+      {"id":115821,"from":"Sadece iletken tel","to":"Ampul, anahtar ve plastik ip"},
+      {"id":115822,"from":"Pil ve mıknatıs","to":"Pil, pusula ve kablo"}]},
+    {"id":28520,"question":{"from":"Anahtar açıkken ampul neden yanar mı?","to":"Basit bir devrede anahtar açıkken ampul yanar mı?"},"options":[
+      {"id":115833,"from":"Evet, yanar","to":"Evet, pil olduğu sürece yanar"},
+      {"id":115834,"from":"Hayır, devre açık olduğu için akım akmaz ve yanmaz","to":"Hayır, devre tamamlanmadığı için"},
+      {"id":115835,"from":"Yarım parlaklıkta yanar","to":"Evet, ama daha sönük yanar"},
+      {"id":115836,"from":"Yanıp söner","to":"Evet, ama yanıp söner"}]},
+    {"id":28524,"options":[
+      {"id":115849,"from":"Güzel görünsün diye","to":"Elektriğin daha hızlı iletilmesi için"},
+      {"id":115850,"from":"Elektrik çarpmasını önlemek için (plastik yalıtkandır)","to":"Plastik yalıtkan olduğu için, çarpmayı önler"},
+      {"id":115851,"from":"Kabloyu sağlamlaştırmak için","to":"Bakırın paslanıp kopmasını önlemek için"},
+      {"id":115852,"from":"Akımı güçlendirmek için","to":"Plastik iletken olduğu için akımı artırır"}]},
+    {"id":28527,"options":[
+      {"id":115861,"from":"Evet, saf su iyi bir iletkendir","to":"Evet, her tür su elektriği iyi iletir"},
+      {"id":115862,"from":"Hayır, saf su yalıtkandır ancak içinde çözünmüş madde varsa iletir","to":"Çok az iletir; tuzlu su ise iyi iletir"},
+      {"id":115863,"from":"Hiçbir su elektrik iletmez","to":"Hayır, tuzlu su da dahil hiçbir su iletmez"},
+      {"id":115864,"from":"Sadece sıcak su iletir","to":"Yalnızca kaynayan saf su elektriği iletir"}]},
+    {"id":28528,"options":[
+      {"id":115865,"from":"Rahat olduğu için","to":"Lastik iletken olduğu için akımı toprağa verir"},
+      {"id":115866,"from":"Lastik yalıtkan olduğu için elektrik çarpmasından korur","to":"Lastik yalıtkan olduğu için çarpılmayı önler"},
+      {"id":115867,"from":"Kirlenmeyi önlemek için","to":"Kabloların ellerini kesmesini önlemek için"},
+      {"id":115868,"from":"Soğuktan korunmak için","to":"Lastik akımı güçlendirip işi hızlandırır"}]},
+    {"id":28534,"options":[
+      {"id":115889,"from":"Çok pahalıdır","to":"Ampuller paralel bağlıdan daha parlak yanar"},
+      {"id":115890,"from":"Bir ampul bozulunca tüm ampuller söner","to":"Bir ampul bozulursa hepsi söner"},
+      {"id":115891,"from":"Çok parlak yanar","to":"Pil, paralel bağlamaya göre çabuk biter"},
+      {"id":115892,"from":"Dezavantajı yoktur","to":"Her ampul ayrı anahtarla açılmak zorundadır"}]},
+    {"id":28535,"options":[
+      {"id":115893,"from":"Işık üretmek","to":"Işık enerjisini elektriğe dönüştürmek"},
+      {"id":115894,"from":"Kimyasal enerjiyi elektrik enerjisine dönüştürmek","to":"Kimyasal enerjiyi elektriğe dönüştürmek"},
+      {"id":115895,"from":"Isı üretmek","to":"Elektrik enerjisini ısıya dönüştürmek"},
+      {"id":115896,"from":"Hareket enerjisi üretmek","to":"Hareket enerjisini elektriğe dönüştürmek"}]},
+    {"id":28539,"options":[
+      {"id":115911,"from":"Hiçbir fark yoktur","to":"İkisi de bir kez kullanılıp atılır"},
+      {"id":115912,"from":"Şarj edilebilir piller tekrar kullanılabilir, daha çevre dostu","to":"Şarjlı piller tekrar tekrar kullanılabilir"},
+      {"id":115913,"from":"Tek kullanımlık piller daha güçlüdür","to":"Tek kullanımlık piller de şarj edilebilir"},
+      {"id":115914,"from":"Şarj edilebilir piller daha zararlıdır","to":"Şarjlı piller çevreye daha çok atık bırakır"}]},
+    {"id":28542,"options":[
+      {"id":115925,"from":"Devrenin kısa olması","to":"Devrede çok kısa kablo kullanılması"},
+      {"id":115926,"from":"Akımın yükten geçmeden doğrudan pilin kutupları arasında akması","to":"Akımın ampule uğramadan pilin uçları arasında akması"},
+      {"id":115927,"from":"Pilin bitmesi","to":"Pilin bitip devreye akım verememesi"},
+      {"id":115928,"from":"Anahtarın kapalı olması","to":"Anahtar kapanınca devrenin tamamlanması"}]},
+    {"id":28545,"options":[
+      {"id":115937,"from":"Gürültü yapar","to":"Hatlar yüksek ses çıkarıp kulağa zarar verir"},
+      {"id":115938,"from":"Çok yüksek voltaj taşır, yaklaşmak ölümcül olabilir","to":"Çok yüksek gerilim taşır, yaklaşmak ölümcüldür"},
+      {"id":115939,"from":"Sadece kuşlar için tehlikelidir","to":"Yalnızca kuşlar ve uçaklar için tehlikelidir"},
+      {"id":115940,"from":"Görüntü kirliliği yapar","to":"Direkler devrilebileceği için uyarı konur"}]}
+  ],
+  "add": [
+    {"lessonId":3279,"type":"DRAG_DROP","question":"Gök cisimlerini sınıflandır: kendi ışığını üretir mi?","explanation":"Yıldızlar (Güneş dahil) ışık üretir; gezegenler ve uydular Güneş'ten aldıkları ışığı yansıtır.","zones":[{"label":"Işık kaynağı"},{"label":"Işığı yansıtır"}],"items":[{"text":"Güneş","zone":0},{"text":"Ay","zone":1},{"text":"Dünya","zone":1},{"text":"Kutup Yıldızı","zone":0},{"text":"Mars","zone":1}]},
+    {"lessonId":3288,"type":"DRAG_DROP","question":"Hayvanları omurgalı ve omurgasız olarak sınıflandır.","explanation":"Omurgalıların iç iskeleti ve omurgası vardır; böcekler, yumuşakçalar ve solucanlarda omurga yoktur.","zones":[{"label":"Omurgalı"},{"label":"Omurgasız"}],"items":[{"text":"Kurbağa","zone":0},{"text":"Salyangoz","zone":1},{"text":"Kartal","zone":0},{"text":"Arı","zone":1},{"text":"Yunus","zone":0},{"text":"Toprak solucanı","zone":1}]},
+    {"lessonId":3293,"type":"DRAG_DROP","question":"Hangi kuvvet temas gerektirir? Sınıflandır.","explanation":"Mıknatıs ve yer çekimi uzaktan etki eder; itme, çekme ve sürtünme için temas gerekir.","zones":[{"label":"Temas gerektirir"},{"label":"Uzaktan etki eder"}],"items":[{"text":"Kapıyı itmek","zone":0},{"text":"Mıknatısın çiviyi çekmesi","zone":1},{"text":"Sürtünme kuvveti","zone":0},{"text":"Elmanın yere düşmesi","zone":1},{"text":"Halat çekmek","zone":0}]},
+    {"lessonId":3295,"type":"DRAG_DROP","question":"Olayları hal değişimi türüne göre sınıflandır.","explanation":"Erime katıdan sıvıya, buharlaşma sıvıdan gaza, yoğuşma gazdan sıvıya geçiştir.","zones":[{"label":"Erime"},{"label":"Buharlaşma"},{"label":"Yoğuşma"}],"items":[{"text":"Dondurmanın akması","zone":0},{"text":"Islak çamaşırın kuruması","zone":1},{"text":"Aynanın buğulanması","zone":2},{"text":"Karın güneşte su olması","zone":0},{"text":"Sabah çimlerdeki çiy","zone":2},{"text":"Su birikintisinin kaybolması","zone":1}]},
+    {"lessonId":3300,"type":"DRAG_DROP","question":"Maddeleri ışığı geçirme durumuna göre sınıflandır.","explanation":"Saydam maddeler ışığın tamamına yakınını, yarı saydamlar bir kısmını geçirir; opak maddeler geçirmez ve gölge oluşturur.","zones":[{"label":"Saydam"},{"label":"Yarı saydam"},{"label":"Opak"}],"items":[{"text":"Pencere camı","zone":0},{"text":"Buzlu cam","zone":1},{"text":"Tahta kapı","zone":2},{"text":"Yağlı kâğıt","zone":1},{"text":"Saf su","zone":0},{"text":"Taş duvar","zone":2}]},
+    {"lessonId":3306,"type":"DRAG_DROP","question":"Atıkları doğru geri dönüşüm kutusuna yerleştir.","explanation":"Kâğıt/karton, plastik ve cam ayrı toplanırsa geri dönüşümü kolaylaşır.","zones":[{"label":"Kâğıt"},{"label":"Plastik"},{"label":"Cam"}],"items":[{"text":"Gazete","zone":0},{"text":"Su şişesi (pet)","zone":1},{"text":"Reçel kavanozu","zone":2},{"text":"Karton kutu","zone":0},{"text":"Deterjan kutusu (plastik)","zone":1},{"text":"Kırık bardak","zone":2}]},
+    {"lessonId":3310,"type":"DRAG_DROP","question":"Maddeleri iletken ve yalıtkan olarak sınıflandır.","explanation":"Metaller ve grafit elektriği iletir; plastik, cam, tahta ve lastik yalıtkandır.","zones":[{"label":"İletken"},{"label":"Yalıtkan"}],"items":[{"text":"Bakır tel","zone":0},{"text":"Plastik cetvel","zone":1},{"text":"Demir çivi","zone":0},{"text":"Lastik silgi","zone":1},{"text":"Alüminyum folyo","zone":0},{"text":"Tahta kaşık","zone":1}]}
+  ]
+}

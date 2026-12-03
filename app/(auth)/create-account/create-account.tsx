@@ -17,15 +17,17 @@ type CreateAccountFormProps = {
   referralCodeFromUrl?: string;
 };
 
+const MIN_PASSWORD_LEN = 8;
+
+/**
+ * Kayıt: yalnızca e-posta + şifre. Doğrulama maili yok; hesap hemen açılır
+ * ve kullanıcı sınıf/okul seçimine (onboarding) gider.
+ */
 export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProps) {
   const referralCookieSynced = useRef(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [username, setUsername] = useState(""); 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  /** Ücretsiz hesap: KVKK + gizlilik + kullanım şartları (mesafeli satış ödeme anında). */
-  const [legalAccepted, setLegalAccepted] = useState(false);
 
   const router = useRouter();
 
@@ -41,37 +43,20 @@ export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProp
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Prevent multiple submissions
     if (isLoading) return;
-    
-    if (password !== confirmPassword) {
-      toast.error("Şifreler eşleşmiyor");
-      return;
-    }
-    if (!username.trim()) {
-      toast.error("Lütfen bir kullanıcı adı giriniz");
-      return;
-    }
-    if (!legalAccepted) {
-      toast.error(
-        "Devam etmek için Kullanım Şartları, Gizlilik Politikası ve KVKK Aydınlatma Metni'ni kabul etmelisiniz.",
-      );
-      return;
-    }
 
-    if (password.length < 8) {
-      toast.error("Şifre en az 8 karakter olmalıdır.");
+    if (password.length < MIN_PASSWORD_LEN) {
+      toast.error(`Şifre en az ${MIN_PASSWORD_LEN} karakter olmalıdır.`);
       return;
     }
 
     try {
       setIsLoading(true);
       const fd = new FormData();
-      fd.set("username", username.trim());
       fd.set("email", email.trim());
       fd.set("password", password);
-      fd.set("legalAccepted", legalAccepted ? "1" : "0");
+      // Kayıt butonunun altındaki bilgilendirme metni: butona basmak kabul anlamına gelir.
+      fd.set("legalAccepted", "1");
       if (referralCodeFromUrl) {
         fd.set("referralCode", referralCodeFromUrl);
       }
@@ -81,34 +66,22 @@ export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProp
         setIsLoading(false);
         return;
       }
-      toast.success("Hesabınız oluşturuldu. Hoş geldiniz!");
-      router.push("/");
+      toast.success("Hesabın oluşturuldu. Şimdi sınıfını ve okulunu seçelim!");
+      router.push("/onboarding");
       router.refresh();
     } catch (err) {
       toast.error(getClientAuthTransientErrorMessage(err));
       setIsLoading(false);
     }
-    // Don't reset isLoading on success - let the redirect happen
   };
 
   return (
     <form onSubmit={handleSubmit} className="flex w-full min-w-0 flex-col space-y-4">
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        Aynı hesapla talep açabilir veya hizmet verebilirsin. Kayıt ücretsizdir.
-      </p>
-      <input
-        id="username"
-        type="text"
-        placeholder="Kullanıcı Adı"
-        className="w-full min-w-0 rounded-xl border border-border bg-background p-3 transition-opacity focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        disabled={isLoading}
-        required
-      />
       <input
         id="email"
         type="email"
+        inputMode="email"
+        autoComplete="email"
         placeholder="E-posta"
         className="w-full min-w-0 rounded-xl border border-border bg-background p-3 transition-opacity focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60"
         value={email}
@@ -118,78 +91,24 @@ export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProp
       />
       <PasswordInput
         id="password"
-        placeholder="Şifre"
+        placeholder={`Şifre (en az ${MIN_PASSWORD_LEN} karakter)`}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         disabled={isLoading}
         required
-        autoComplete="new-password"
-      />
-      <PasswordInput
-        id="confirmPassword"
-        placeholder="Şifre Tekrar"
-        value={confirmPassword}
-        onChange={(e) => setConfirmPassword(e.target.value)}
-        disabled={isLoading}
-        required
+        minLength={MIN_PASSWORD_LEN}
         autoComplete="new-password"
       />
 
-      <label className="flex w-full min-w-0 cursor-pointer items-start gap-2 text-xs leading-snug text-muted-foreground">
-        <input
-          id="legalAccepted"
-          type="checkbox"
-          checked={legalAccepted}
-          onChange={(e) => setLegalAccepted(e.target.checked)}
-          disabled={isLoading}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-input text-suk-brand focus:ring-2 focus:ring-ring focus:ring-offset-0"
-          required
-          aria-describedby="legal-consent-description"
-        />
-        <span id="legal-consent-description">
-          <Link
-            prefetch={false}
-            href="/yasal/kullanim-sartlari"
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-suk-brand hover:underline"
-          >
-            Kullanım Şartları
-          </Link>
-          ,{" "}
-          <Link
-            prefetch={false}
-            href="/yasal/gizlilik"
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-suk-brand hover:underline"
-          >
-            Gizlilik Politikası
-          </Link>
-          {" "}ve{" "}
-          <Link
-            prefetch={false}
-            href="/yasal/kvkk"
-            target="_blank"
-            rel="noopener"
-            className="font-medium text-suk-brand hover:underline"
-          >
-            KVKK Aydınlatma Metni
-          </Link>
-          &apos;ni okudum ve kabul ediyorum.
-        </span>
-      </label>
-
-      {/* Sign up button */}
       <Button
         className="w-full transition-all"
         type="submit"
-        disabled={isLoading || !legalAccepted}
+        disabled={isLoading}
         variant="secondary"
-        style={{ 
-          opacity: isLoading ? 0.6 : 1, 
-          cursor: isLoading ? 'not-allowed' : 'pointer',
-          pointerEvents: isLoading ? 'none' : 'auto' // Prevent ANY clicks during loading
+        style={{
+          opacity: isLoading ? 0.6 : 1,
+          cursor: isLoading ? "not-allowed" : "pointer",
+          pointerEvents: isLoading ? "none" : "auto",
         }}
       >
         {isLoading ? (
@@ -198,11 +117,27 @@ export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProp
             Hesap oluşturuluyor...
           </>
         ) : (
-          'E-posta ile Kayıt Ol'
+          "Kayıt Ol"
         )}
       </Button>
 
-      <p className="text-center text-sm mt-6">
+      <p className="text-xs leading-snug text-muted-foreground">
+        Kayıt olarak{" "}
+        <Link prefetch={false} href="/yasal/kullanim-sartlari" target="_blank" rel="noopener" className="font-medium text-suk-brand hover:underline">
+          Kullanım Şartları
+        </Link>
+        &apos;nı kabul etmiş olursun. Verilerinin nasıl işlendiğini{" "}
+        <Link prefetch={false} href="/yasal/kvkk" target="_blank" rel="noopener" className="font-medium text-suk-brand hover:underline">
+          KVKK Aydınlatma Metni
+        </Link>{" "}
+        ve{" "}
+        <Link prefetch={false} href="/yasal/gizlilik" target="_blank" rel="noopener" className="font-medium text-suk-brand hover:underline">
+          Gizlilik Politikası
+        </Link>
+        &apos;nda bulabilirsin.
+      </p>
+
+      <p className="text-center text-sm mt-2">
         Zaten bir hesabın var mı?{" "}
         <Link
           prefetch={false}
@@ -213,12 +148,7 @@ export function CreateAccountForm({ referralCodeFromUrl }: CreateAccountFormProp
         </Link>
       </p>
 
-      <OAuthSignIn
-        isLoading={isLoading}
-        onLoadingChange={setIsLoading}
-        redirectUrl="/"
-        termsAccepted={legalAccepted}
-      />
+      <OAuthSignIn isLoading={isLoading} onLoadingChange={setIsLoading} redirectUrl="/learn" />
     </form>
   );
 }

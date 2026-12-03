@@ -8,6 +8,13 @@ import { getAdminActor } from "@/lib/admin";
 import { logAdminActionAsync } from "@/lib/admin-audit";
 import { CACHE_TAGS } from "@/lib/cache-tags";
 import { logger } from "@/lib/logger";
+import {
+  formatBlockingIssues,
+  normalizeImportChallenge,
+  validateImportUnits,
+  type ImportChallenge,
+  type ImportUnit,
+} from "@/lib/course-import";
 
 const log = logger.child({ labels: { module: "admin/course-builder" } });
 
@@ -542,119 +549,116 @@ export async function deleteChallengeOption(optionId: number) {
   }
 }
 
+type ImportTx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+/** Bir dersin sorularını (şıklarıyla) yazar; sıra ders içinde 1'den başlar. */
+async function insertLessonChallenges(
+  tx: ImportTx,
+  lessonId: number,
+  rawChallenges: ImportChallenge[],
+  startOrder: number,
+): Promise<number> {
+  let order = startOrder;
+  for (const raw of rawChallenges) {
+    const ch = normalizeImportChallenge(raw);
+    order++;
+    const [challenge] = await tx
+      .insert(challenges)
+      .values({
+        lessonId,
+        type: ch.type,
+        question: ch.question,
+        explanation: ch.explanation,
+        questionImageSrc: ch.questionImageSrc,
+        order,
+        difficulty: ch.difficulty,
+        tags: ch.tags,
+        timeLimit: ch.timeLimit,
+        metadata: ch.metadata,
+      })
+      .returning({ id: challenges.id });
+    if (ch.options.length > 0) {
+      const rows: ChallengeOptionInsert[] = ch.options.map((opt) => ({
+        challengeId: challenge.id,
+        text: opt.text,
+        correct: opt.correct,
+        imageSrc: opt.imageSrc,
+        audioSrc: opt.audioSrc,
+        correctOrder: opt.correctOrder,
+        pairId: opt.pairId,
+        isBlank: opt.isBlank,
+        dragData: opt.dragData,
+      }));
+      await tx.insert(challengeOptions).values(rows);
+    }
+  }
+  return order - startOrder;
+}
+
 // Import Course from JSON
+type ImportCourseResult =
+  | {
+      success: true;
+      error?: undefined;
+      course: typeof courses.$inferSelect;
+      stats: { units: number; lessons: number; challenges: number };
+    }
+  | { success: false; error: string; course?: undefined; stats?: undefined };
+
 export async function importCourseFromJSON(jsonData: {
   course: { title: string; imageSrc?: string };
-  units: Array<{
-    title: string;
-    description: string;
-    order: number;
-    lessons: Array<{
-      title: string;
-      order: number;
-      challenges: Array<{
-        question: string;
-        type: string;
-        difficulty?: string;
-        tags?: string;
-        explanation?: string;
-        timeLimit?: number;
-        metadata?: string;
-        questionImageSrc?: string;
-        options: Array<{
-          text?: string;
-          correct: boolean;
-          imageSrc?: string;
-          audioSrc?: string;
-          correctOrder?: number;
-          sequenceOrder?: number;
-          pairId?: number;
-          isBlank?: boolean;
-          dragData?: string;
-        }>;
-      }>;
-    }>;
-  }>;
-}) {
+  units: ImportUnit[];
+}): Promise<ImportCourseResult> {
   try {
     await requireAdmin();
-    const [course] = await db
-      .insert(courses)
-      .values({
-        title: jsonData.course.title,
-        imageSrc: jsonData.course.imageSrc || "/courses/default.svg",
-      })
-      .returning();
+    const blocking = formatBlockingIssues(validateImportUnits(jsonData.units ?? []));
+    if (blocking) return { success: false, error: blocking };
 
-    let totalUnits = 0;
-    let totalLessons = 0;
-    let totalChallenges = 0;
-
-    for (const unitData of jsonData.units) {
-      const [unit] = await db
-        .insert(units)
+    const result = await db.transaction(async (tx) => {
+      const [course] = await tx
+        .insert(courses)
         .values({
-          courseId: course.id,
-          title: unitData.title,
-          description: unitData.description,
-          order: unitData.order,
+          title: jsonData.course.title,
+          imageSrc: jsonData.course.imageSrc || "/courses/default.svg",
         })
         .returning();
-      totalUnits++;
 
-      for (const lessonData of unitData.lessons) {
-        const [lesson] = await db
-          .insert(lessons)
+      let totalUnits = 0;
+      let totalLessons = 0;
+      let totalChallenges = 0;
+
+      for (let unitIdx = 0; unitIdx < jsonData.units.length; unitIdx++) {
+        const unitData = jsonData.units[unitIdx];
+        const [unit] = await tx
+          .insert(units)
           .values({
-            unitId: unit.id,
-            title: lessonData.title,
-            order: lessonData.order,
+            courseId: course.id,
+            title: unitData.title,
+            description: unitData.description,
+            order: unitData.order ?? unitIdx + 1,
           })
           .returning();
-        totalLessons++;
+        totalUnits++;
 
-        for (const challengeData of lessonData.challenges) {
-          const [challenge] = await db
-            .insert(challenges)
+        for (let lessonIdx = 0; lessonIdx < unitData.lessons.length; lessonIdx++) {
+          const lessonData = unitData.lessons[lessonIdx];
+          const [lesson] = await tx
+            .insert(lessons)
             .values({
-              lessonId: lesson.id,
-              type: challengeData.type as "SELECT" | "ASSIST" | "DRAG_DROP" | "FILL_BLANK" | "MATCH_PAIRS" | "SEQUENCE" | "TIMER_CHALLENGE",
-              question: challengeData.question,
-              explanation: challengeData.explanation,
-              questionImageSrc: challengeData.questionImageSrc,
-              order: challengeData.options ? totalChallenges + 1 : 1,
-              difficulty: challengeData.difficulty as "EASY" | "MEDIUM" | "HARD" | undefined,
-              tags: challengeData.tags,
-              timeLimit: challengeData.timeLimit,
-              metadata: challengeData.metadata,
+              unitId: unit.id,
+              title: lessonData.title,
+              order: lessonData.order ?? lessonIdx + 1,
             })
             .returning();
-          totalChallenges++;
-
-          if (challengeData.options && challengeData.options.length > 0) {
-            const rows: ChallengeOptionInsert[] = challengeData.options.map((opt) => ({
-              challengeId: challenge.id,
-              text: opt.text ?? "",
-              correct: opt.correct,
-              imageSrc: opt.imageSrc,
-              audioSrc: opt.audioSrc,
-              correctOrder: opt.correctOrder ?? opt.sequenceOrder,
-              pairId: opt.pairId,
-              isBlank: opt.isBlank,
-              dragData: opt.dragData,
-            }));
-            await db.insert(challengeOptions).values(rows);
-          }
+          totalLessons++;
+          totalChallenges += await insertLessonChallenges(tx, lesson.id, lessonData.challenges, 0);
         }
       }
-    }
+      return { course, stats: { units: totalUnits, lessons: totalLessons, challenges: totalChallenges } };
+    });
 
     invalidateCourseCaches();
-    return {
-      success: true,
-      course,
-      stats: { units: totalUnits, lessons: totalLessons, challenges: totalChallenges },
-    };
+    return { success: true, ...result };
   } catch (error) {
     log.error({ message: "importCourse failed", error, location: "importCourse" });
     return { success: false, error: `Import failed: ${error instanceof Error ? error.message : String(error)}` };
@@ -667,38 +671,7 @@ export async function importCourseFromJSON(jsonData: {
 // - Challenges are always added (never replaced) to preserve user progress
 export async function appendToCourse(
   courseId: number,
-  jsonData: {
-    units: Array<{
-      title: string;
-      description: string;
-      order?: number;
-      lessons: Array<{
-        title: string;
-        order?: number;
-        challenges: Array<{
-          question: string;
-          type: string;
-          difficulty?: string;
-          tags?: string;
-          explanation?: string;
-          timeLimit?: number;
-          metadata?: string;
-          questionImageSrc?: string;
-          options: Array<{
-            text?: string;
-            correct: boolean;
-            imageSrc?: string;
-            audioSrc?: string;
-            correctOrder?: number;
-            sequenceOrder?: number;
-            pairId?: number;
-            isBlank?: boolean;
-            dragData?: string;
-          }>;
-        }>;
-      }>;
-    }>;
-  }
+  jsonData: { units: ImportUnit[] },
 ) {
   try {
     await requireAdmin();
@@ -708,120 +681,89 @@ export async function appendToCourse(
     if (!existingCourse) {
       return { success: false, error: "Kurs bulunamadı (ID: " + courseId + ")" };
     }
+    const blocking = formatBlockingIssues(validateImportUnits(jsonData.units ?? []));
+    if (blocking) return { success: false, error: blocking };
 
-    const existingUnits = await db.query.units.findMany({
-      where: eq(units.courseId, courseId),
-      orderBy: (u, { desc }) => [desc(u.order)],
-    });
-    const unitByTitle = new Map(existingUnits.map((u) => [u.title.trim().toLowerCase(), u]));
-    let maxUnitOrder = existingUnits.length > 0 ? existingUnits[0].order : 0;
-
-    let addedUnits = 0;
-    let addedLessons = 0;
-    let addedChallenges = 0;
-    let skippedLessons = 0;
-
-    for (const unitData of jsonData.units) {
-      const unitKey = unitData.title.trim().toLowerCase();
-      let unit = unitByTitle.get(unitKey);
-
-      if (!unit) {
-        maxUnitOrder++;
-        const [newUnit] = await db
-          .insert(units)
-          .values({
-            courseId,
-            title: unitData.title,
-            description: unitData.description,
-            order: unitData.order ?? maxUnitOrder,
-          })
-          .returning();
-        unit = newUnit;
-        addedUnits++;
-      }
-
-      const existingLessons = await db.query.lessons.findMany({
-        where: eq(lessons.unitId, unit.id),
-        orderBy: (l, { desc }) => [desc(l.order)],
+    const stats = await db.transaction(async (tx) => {
+      const existingUnits = await tx.query.units.findMany({
+        where: eq(units.courseId, courseId),
+        orderBy: (u, { desc }) => [desc(u.order)],
       });
-      const lessonByTitle = new Map(
-        existingLessons.map((l) => [l.title.trim().toLowerCase(), l])
-      );
-      let maxLessonOrder = existingLessons.length > 0 ? existingLessons[0].order : 0;
+      const unitByTitle = new Map(existingUnits.map((u) => [u.title.trim().toLowerCase(), u]));
+      let maxUnitOrder = existingUnits.length > 0 ? existingUnits[0].order : 0;
 
-      for (const lessonData of unitData.lessons) {
-        const lessonKey = lessonData.title.trim().toLowerCase();
-        let lesson = lessonByTitle.get(lessonKey);
+      let addedUnits = 0;
+      let addedLessons = 0;
+      let addedChallenges = 0;
+      let skippedLessons = 0;
 
-        if (!lesson) {
-          maxLessonOrder++;
-          const [newLesson] = await db
-            .insert(lessons)
+      for (const unitData of jsonData.units) {
+        const unitKey = unitData.title.trim().toLowerCase();
+        let unit = unitByTitle.get(unitKey);
+
+        if (!unit) {
+          maxUnitOrder++;
+          const [newUnit] = await tx
+            .insert(units)
             .values({
-              unitId: unit.id,
-              title: lessonData.title,
-              order: lessonData.order ?? maxLessonOrder,
+              courseId,
+              title: unitData.title,
+              description: unitData.description,
+              order: unitData.order ?? maxUnitOrder,
             })
             .returning();
-          lesson = newLesson;
-          addedLessons++;
-        } else {
-          skippedLessons++;
+          unit = newUnit;
+          unitByTitle.set(unitKey, newUnit);
+          addedUnits++;
         }
 
-        const maxOrderResult = await db
-          .select({ maxOrder: sql<number>`COALESCE(MAX(${challenges.order}), 0)` })
-          .from(challenges)
-          .where(eq(challenges.lessonId, lesson.id));
-        let challengeOrder = maxOrderResult[0]?.maxOrder ?? 0;
+        const existingLessons = await tx.query.lessons.findMany({
+          where: eq(lessons.unitId, unit.id),
+          orderBy: (l, { desc }) => [desc(l.order)],
+        });
+        const lessonByTitle = new Map(
+          existingLessons.map((l) => [l.title.trim().toLowerCase(), l])
+        );
+        let maxLessonOrder = existingLessons.length > 0 ? existingLessons[0].order : 0;
 
-        for (const chData of lessonData.challenges) {
-          challengeOrder++;
-          const [challenge] = await db
-            .insert(challenges)
-            .values({
-              lessonId: lesson.id,
-              type: chData.type as "SELECT" | "ASSIST" | "DRAG_DROP" | "FILL_BLANK" | "MATCH_PAIRS" | "SEQUENCE" | "TIMER_CHALLENGE",
-              question: chData.question,
-              explanation: chData.explanation,
-              questionImageSrc: chData.questionImageSrc,
-              order: challengeOrder,
-              difficulty: chData.difficulty as "EASY" | "MEDIUM" | "HARD" | undefined,
-              tags: chData.tags,
-              timeLimit: chData.timeLimit,
-              metadata: chData.metadata,
-            })
-            .returning();
-          addedChallenges++;
+        for (const lessonData of unitData.lessons) {
+          const lessonKey = lessonData.title.trim().toLowerCase();
+          let lesson = lessonByTitle.get(lessonKey);
 
-          if (chData.options && chData.options.length > 0) {
-            const rows: ChallengeOptionInsert[] = chData.options.map((opt) => ({
-              challengeId: challenge.id,
-              text: opt.text ?? "",
-              correct: opt.correct,
-              imageSrc: opt.imageSrc,
-              audioSrc: opt.audioSrc,
-              correctOrder: opt.correctOrder ?? opt.sequenceOrder,
-              pairId: opt.pairId,
-              isBlank: opt.isBlank,
-              dragData: opt.dragData,
-            }));
-            await db.insert(challengeOptions).values(rows);
+          if (!lesson) {
+            maxLessonOrder++;
+            const [newLesson] = await tx
+              .insert(lessons)
+              .values({
+                unitId: unit.id,
+                title: lessonData.title,
+                order: lessonData.order ?? maxLessonOrder,
+              })
+              .returning();
+            lesson = newLesson;
+            lessonByTitle.set(lessonKey, newLesson);
+            addedLessons++;
+          } else {
+            skippedLessons++;
           }
+
+          const maxOrderResult = await tx
+            .select({ maxOrder: sql<number>`COALESCE(MAX(${challenges.order}), 0)` })
+            .from(challenges)
+            .where(eq(challenges.lessonId, lesson.id));
+          addedChallenges += await insertLessonChallenges(
+            tx,
+            lesson.id,
+            lessonData.challenges,
+            Number(maxOrderResult[0]?.maxOrder ?? 0),
+          );
         }
       }
-    }
+      return { addedUnits, addedLessons, addedChallenges, skippedLessons };
+    });
 
     invalidateCourseCaches();
-    return {
-      success: true,
-      stats: {
-        addedUnits,
-        addedLessons,
-        addedChallenges,
-        skippedLessons,
-      },
-    };
+    return { success: true, stats };
   } catch (error) {
     log.error({ message: "appendToCourse failed", error, location: "appendToCourse" });
     return {

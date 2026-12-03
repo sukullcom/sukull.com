@@ -16,10 +16,10 @@ import {
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: PWA_MANIFEST_ID,
-    name: "Sukull — Ücretsiz hizmet ilanı",
+    name: "Sukull — Öğrenmeyi Eğlenceli Hale Getiren Platform",
     short_name: "Sukull",
     description:
-      "İhtiyacın olan hizmeti seç, ücretsiz ilan aç, teklifleri karşılaştır. Komisyon yok.",
+      "Derslerini tamamla, beyin oyunlarıyla pratik yap, okulunla yarış ve özel derslerle ilerle.",
     lang: "tr",
     start_url: "/learn",
     scope: "/",

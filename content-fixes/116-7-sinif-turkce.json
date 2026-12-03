@@ -1,0 +1,28 @@
+{
+  "edits": [
+    {"id":29501,"question":{"from":"'Öğrenciler sınava iyi hazırlanmış ve başarılı oldu.' cümlesindeki yapıya dayalı anlatım bozukluğu nedir?","to":"'Kardeşim kitap okumayı, ben de resim yapmayı severim.' cümlesindeki yapıya dayalı anlatım bozukluğu nedir?"},"explanation":"'Kardeşim ... sever' yüklemi eksiktir; 'severim' yalnızca 'ben' öznesine uyar.","options":[
+      {"id":120257,"to":"Birinci cümlenin yüklemi eksiktir."},{"id":120258,"to":"Gereksiz bir sözcük kullanılmıştır."},{"id":120259,"to":"Anlamca çelişen sözcükler vardır."},{"id":120260,"to":"Cümlede anlatım bozukluğu yoktur."}]},
+    {"id":29503,"question":{"from":"'Çocuklar parkta oynayıp, koşarak ve gülerek eğlendi.' cümlesindeki anlatım bozukluğu aşağıdakilerden hangisidir?","to":"'Bu yaz hem tatile gidecek hem de kursa yazılacağız.' cümlesindeki anlatım bozukluğu aşağıdakilerden hangisidir?"},"explanation":"'gidecek' yükleminde kişi eki eksiktir; doğrusu 'gideceğiz'.","options":[
+      {"id":120265,"to":"İlk yüklemde kişi eki eksiktir."},{"id":120266,"to":"Gereksiz bir sözcük kullanılmıştır."},{"id":120267,"to":"Anlamca çelişen sözcükler vardır."},{"id":120268,"to":"Cümlede anlatım bozukluğu yoktur."}]}
+  ],
+  "set": [
+    [29334,119478,"Küçük birikimler zamanla büyür."],[29334,119477,"Suyu boşa harcamamak gerekir."],[29334,119479,"Göller çok yağmurla oluşur."],[29334,119480,"Doğayı her zaman korumalıyız."],
+    [29335,119483,"Bir elin nesi var, iki elin sesi var."],[29335,119481,"Göz boyayarak kendini iyi göstermek"],[29335,119482,"Birini ikna etmek için dil dökmek"],[29335,119484,"Sevinçten etekleri zil çalmak"],
+    [29389,119733,"Zarf (sıfatı niteliyor)"],[29389,119734,"Sıfat (ismi niteliyor)"],[29389,119735,"İsim (varlık adı)"],[29389,119736,"Edat (ilgeç)"],
+    [29411,119837,"Hata doğaldır; önemli olan ondan öğrenmektir."],[29411,119838,"İnsanlar hata yapmadan hiçbir şey öğrenemez."],[29411,119839,"Hatadan kaçınmak için hiç denememek gerekir."],[29411,119840,"Yapılan hatalar asla affedilmemelidir."],
+    [29413,119847,"Bu kitap okuduklarımın en güzeliydi."],[29413,119845,"Dünya, Güneş'in etrafında dolanır."],[29413,119846,"Türkiye'nin başkenti Ankara'dır."],[29413,119848,"Su, deniz seviyesinde 100 °C'de kaynar."],
+    [29447,120005,"Yazarın vermek istediği temel mesaj"],[29447,120006,"Paragrafın ilk cümlesindeki bilgi"],[29447,120007,"Paragrafın en uzun cümlesindeki bilgi"],[29447,120008,"Paragrafta verilen örneklerin tamamı"],
+    [29462,120073,"En yüksek paya sahip veriyi"],[29462,120074,"En düşük paya sahip veriyi"],[29462,120075,"Verilerin ortalama değerini"],[29462,120076,"Grafiğe en son eklenen veriyi"],
+    [29465,120089,"Aynı anlamdaki iki sözcük birlikte kullanılmış."],[29465,120090,"Cümlede özne eksikliği bulunmaktadır."],[29465,120091,"Yüklem kişi eki almadığı için eksik kalmış."],[29465,120092,"Cümlede herhangi bir anlatım bozukluğu yok."],
+    [29466,120093,"Anlamca çelişen sözcükler birlikte kullanılmış."],[29466,120094,"Cümlede özne eksikliği bulunmaktadır."],[29466,120095,"Noktalama işaretleri yanlış kullanılmış."],[29466,120096,"Cümlede herhangi bir anlatım bozukluğu yok."],
+    [29478,120149,"Ne, nerede, ne zaman, neden, nasıl, kim sorularının yanıtlanması"],[29478,120150,"Haberin beş paragraf ve bir başlıktan oluşması"],[29478,120151,"Haberin beş farklı kaynaktan doğrulanması"],[29478,120152,"Haberin beş dilde yayımlanıp bir kez özetlenmesi"],
+    [29495,120229,"\"Hiç kimse\" mi \"bazıları\" mı belirsiz."],[29495,120230,"Cümlede özne eksikliği bulunmaktadır."],[29495,120231,"Yüklem yanlış kişi ekiyle çekimlenmiş."],[29495,120232,"Cümlede herhangi bir belirsizlik yok."],
+    [29496,120233,"\"Küçük\" çocuğu mu arabayı mı niteliyor, belli değil."],[29496,120234,"Cümlede özne eksikliği bulunmaktadır."],[29496,120235,"Yüklemde zaman uyumsuzluğu vardır."],[29496,120236,"Cümlede herhangi bir belirsizlik yok."]
+  ],
+  "add": [
+    {"lessonId":3450,"type":"DRAG_DROP","question":"Fiilleri yapısına göre sınıflandır.","explanation":"Basit fiil ek almamıştır; türemiş fiil yapım eki almıştır; birleşik fiil birden çok sözcükten oluşur.","zones":[{"label":"Basit"},{"label":"Türemiş"},{"label":"Birleşik"}],"items":[{"text":"gel-","zone":0},{"text":"başla-","zone":1},{"text":"yardım et-","zone":2},{"text":"oku-","zone":0},{"text":"temizle-","zone":1},{"text":"hissediver-","zone":2}]},
+    {"lessonId":3455,"type":"DRAG_DROP","question":"Zarfları türüne göre sınıflandır.","zones":[{"label":"Durum"},{"label":"Miktar"},{"label":"Zaman"}],"items":[{"text":"hızlıca (koştu)","zone":0},{"text":"çok (yorgun)","zone":1},{"text":"yarın (gelecek)","zone":2},{"text":"sessizce (girdi)","zone":0},{"text":"az (yedi)","zone":1},{"text":"akşamleyin (döndü)","zone":2}]},
+    {"lessonId":3460,"type":"DRAG_DROP","question":"Cümleleri de/da, ki ve mi yazımına göre sınıflandır.","explanation":"Bağlaç olan 'de/da' ve 'ki' ayrı; hâl eki olan '-de/-da' ve sıfat yapan '-ki' bitişik yazılır.","zones":[{"label":"Doğru yazılmış"},{"label":"Yanlış yazılmış"}],"items":[{"text":"Ben de geleceğim.","zone":0},{"text":"Sende mi geliyorsun?","zone":1},{"text":"Evdeki kitaplar","zone":0},{"text":"Bahçe de oynuyoruz.","zone":1},{"text":"Duydum ki gelmişsin.","zone":0},{"text":"Biliyormusun?","zone":1}]},
+    {"lessonId":3470,"type":"DRAG_DROP","question":"Özellikleri ait olduğu türe yerleştir.","zones":[{"label":"Masal"},{"label":"Fabl"},{"label":"Haber"}],"items":[{"text":"\"Bir varmış bir yokmuş\" ile başlar","zone":0},{"text":"Hayvanlar konuşturulur, ders verilir","zone":1},{"text":"5N 1K sorularını yanıtlar","zone":2},{"text":"Olağanüstü varlıklar bulunur","zone":0},{"text":"Sonunda açık bir öğüt yer alır","zone":1},{"text":"Güncel ve gerçek olay anlatır","zone":2}]}
+  ]
+}

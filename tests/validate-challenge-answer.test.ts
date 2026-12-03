@@ -197,20 +197,80 @@ describe("validateChallengeAnswer / MATCH_PAIRS", () => {
   });
 });
 
-describe("validateChallengeAnswer / DRAG_DROP", () => {
-  it("array payload kabul edilir (mevcut UI legacy)", () => {
-    const res = validateChallengeAnswer(
-      { id: 1, type: "DRAG_DROP" },
-      [opt({ id: 1 })],
-      { kind: "drag_drop", placements: [{ zoneId: "a", itemOptionId: 1 }] },
-    );
+describe("validateChallengeAnswer / DRAG_DROP (Sınıflandır)", () => {
+  const zone = (id: number, zoneId: string, text: string) =>
+    opt({ id, text, dragData: JSON.stringify({ type: "zone", zoneId }) });
+  const item = (id: number, zoneId: string, text: string) =>
+    opt({ id, text, dragData: JSON.stringify({ type: "item", zoneId }) });
+  const options = [
+    zone(1, "asal", "Asal"),
+    zone(2, "bilesik", "Bileşik"),
+    item(3, "asal", "7"),
+    item(4, "bilesik", "9"),
+    item(5, "asal", "13"),
+  ];
+
+  it("her öğe doğru kategoride → doğru", () => {
+    const res = validateChallengeAnswer({ id: 1, type: "DRAG_DROP" }, options, {
+      kind: "drag_drop",
+      placements: [
+        { zoneId: "asal", itemOptionId: 3 },
+        { zoneId: "bilesik", itemOptionId: 4 },
+        { zoneId: "asal", itemOptionId: 5 },
+      ],
+    });
     expect(res).toEqual({ ok: true, isCorrect: true });
+  });
+
+  it("bir öğe yanlış kategoride → yanlış", () => {
+    const res = validateChallengeAnswer({ id: 1, type: "DRAG_DROP" }, options, {
+      kind: "drag_drop",
+      placements: [
+        { zoneId: "asal", itemOptionId: 3 },
+        { zoneId: "asal", itemOptionId: 4 },
+        { zoneId: "asal", itemOptionId: 5 },
+      ],
+    });
+    expect(res).toEqual({ ok: true, isCorrect: false });
+  });
+
+  it("eksik yerleştirme → yanlış (istemci 'doğru' iddiasına güvenilmez)", () => {
+    const res = validateChallengeAnswer({ id: 1, type: "DRAG_DROP" }, options, {
+      kind: "drag_drop",
+      placements: [{ zoneId: "asal", itemOptionId: 3 }],
+    });
+    expect(res).toEqual({ ok: true, isCorrect: false });
+  });
+
+  it("eski biçim (correctItemId) desteklenir", () => {
+    const legacy = [
+      opt({ id: 1, text: "Kedi", dragData: JSON.stringify({ type: "item", itemId: 1 }) }),
+      opt({ id: 2, text: "Cat", dragData: JSON.stringify({ type: "item", itemId: 2 }) }),
+      opt({ id: 3, text: "Türkçe", dragData: JSON.stringify({ type: "zone", zoneId: "zone1", correctItemId: 1 }) }),
+      opt({ id: 4, text: "İngilizce", dragData: JSON.stringify({ type: "zone", zoneId: "zone2", correctItemId: 2 }) }),
+    ];
+    const res = validateChallengeAnswer({ id: 1, type: "DRAG_DROP" }, legacy, {
+      kind: "drag_drop",
+      placements: [
+        { zoneId: "zone1", itemOptionId: 1 },
+        { zoneId: "zone2", itemOptionId: 2 },
+      ],
+    });
+    expect(res).toEqual({ ok: true, isCorrect: true });
+  });
+
+  it("başka sorunun option id'si → invalid_payload", () => {
+    const res = validateChallengeAnswer({ id: 1, type: "DRAG_DROP" }, options, {
+      kind: "drag_drop",
+      placements: [{ zoneId: "asal", itemOptionId: 999 }],
+    });
+    expect(res).toEqual({ ok: false, reason: "invalid_payload" });
   });
 
   it("invalid placements → invalid_payload", () => {
     const res = validateChallengeAnswer(
       { id: 1, type: "DRAG_DROP" },
-      [opt({ id: 1 })],
+      options,
       // @ts-expect-error: kasıtlı geçersiz payload
       { kind: "drag_drop", placements: "not an array" },
     );

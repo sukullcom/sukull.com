@@ -1,8 +1,6 @@
 import { getProfileDataOnServer } from "@/actions/profile";
-import { getProfileAnalytics } from "@/actions/profile-analytics";
 import ProfilePageClient from "./profile-page-client";
 import { getRequestLogger } from "@/lib/logger";
-import { checkSubscriptionStatus } from "@/db/queries";
 import { getServerUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { isRedirectError } from "next/dist/client/components/redirect";
@@ -17,20 +15,9 @@ export default async function ProfilePage() {
   }
 
   try {
-    const hasAnalyticsAccess = await checkSubscriptionStatus(user.id);
-    const [profile, analytics] = await Promise.all([
-      getProfileDataOnServer(),
-      hasAnalyticsAccess ? getProfileAnalytics() : Promise.resolve(null),
-    ]);
+    const profile = await getProfileDataOnServer();
 
-    return (
-      <ProfilePageClient
-        profile={profile}
-        allSchools={[]}
-        analytics={analytics}
-        hasAnalyticsAccess={hasAnalyticsAccess}
-      />
-    );
+    return <ProfilePageClient profile={profile} allSchools={[]} />;
   } catch (error) {
     // Server actions içeride redirect atabilir; bunu yakalayıp yeniden
     // fırlatmak Next.js'in redirect'i işlemesi için zorunlu.

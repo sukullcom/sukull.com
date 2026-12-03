@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { MathRenderer } from "@/components/ui/math-renderer";
+import { findBlankMarkers } from "@/lib/challenge-content-validator";
 
 type Props = {
   options: (typeof challengeOptions.$inferSelect)[];
@@ -42,6 +43,33 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
+/**
+ * Soruyu matematik bölgesi dışındaki tek boşluk işaretinden (`{1}` / `___`)
+ * böler. `\frac{1}{2}` içindeki `{1}` boşluk sayılmaz (eski sürüm sayıp
+ * formülü bölüyordu). Boşluk işareti yoksa soru tek parça gösterilir.
+ */
+function splitQuestionAtBlank(question: string): QuestionPart[] {
+  const [marker] = findBlankMarkers(question);
+  if (!marker) return question ? [{ id: 0, text: question, isBlank: false }] : [];
+  const before = question.slice(0, marker.index);
+  const after = question.slice(marker.index + marker.length);
+  const parts: QuestionPart[] = [];
+  if (before) parts.push({ id: 0, text: balanceDollars(before), isBlank: false });
+  parts.push({ id: 1, text: "", isBlank: true });
+  if (after) parts.push({ id: 2, text: balanceDollars(after), isBlank: false });
+  return parts;
+}
+
+/** Tek sayıda `$` kalırsa sondaki fazla `$`ı atar (yarım formül render edilmesin). */
+function balanceDollars(text: string): string {
+  if (countDollarSigns(text) % 2 === 0) return text;
+  const trailing = text.match(/\$\s*$/);
+  if (trailing) return text.slice(0, -trailing[0].length);
+  const leading = text.match(/^\s*\$/);
+  if (leading) return text.slice(leading[0].length);
+  return text + "$";
+}
+
 export const FillBlankChallenge = ({
   options,
   onSelect,
@@ -60,87 +88,8 @@ export const FillBlankChallenge = ({
   );
 
   useEffect(() => {
-    const parts: QuestionPart[] = [];
-    let id = 0;
-
-    const blankCount = options.filter((opt) => opt.isBlank).length;
-    const numberedPatterns =
-      blankCount > 0
-        ? Array.from({ length: blankCount }, (_, i) => `\\{${i + 1}\\}`).sort(
-            (a, b) => b.length - a.length
-          )
-        : [];
-    const numberedRegex =
-      numberedPatterns.length > 0
-        ? new RegExp(`(${numberedPatterns.join("|")})`)
-        : null;
-
-    const hasNumbered = numberedRegex && numberedRegex.test(question);
-    const hasUnderscore = !hasNumbered && question.includes("___");
-
-    let segments: string[];
-
-    if (hasNumbered && numberedRegex) {
-      segments = question.split(numberedRegex);
-    } else if (hasUnderscore) {
-      segments = question.split("___");
-    } else {
-      segments = [question];
-    }
-
-    if (hasNumbered && numberedRegex) {
-      segments.forEach((seg) => {
-        if (seg.match(/^\{\d+\}$/)) {
-          parts.push({ id: id++, text: "", isBlank: true });
-        } else if (seg) {
-          parts.push({ id: id++, text: seg, isBlank: false });
-        }
-      });
-    } else if (hasUnderscore) {
-      segments.forEach((seg, i) => {
-        if (seg) {
-          parts.push({ id: id++, text: seg, isBlank: false });
-        }
-        if (i < segments.length - 1) {
-          parts.push({ id: id++, text: "", isBlank: true });
-        }
-      });
-    } else {
-      if (question) {
-        parts.push({ id: id++, text: question, isBlank: false });
-      }
-    }
-
-    for (let idx = 0; idx < parts.length; idx++) {
-      const item = parts[idx];
-      if (item.isBlank) continue;
-      const dc = countDollarSigns(item.text);
-      if (dc % 2 === 0) continue;
-      let text = item.text;
-      const trailingDollar = text.match(/\$\s*$/);
-      if (trailingDollar) {
-        text = text.slice(0, -trailingDollar[0].length);
-      } else {
-        text = text + "$";
-      }
-      parts[idx] = { ...item, text };
-      for (let j = idx + 1; j < parts.length; j++) {
-        if (!parts[j].isBlank) {
-          const next = parts[j].text;
-          const leadingDollar = next.match(/^\s*\$/);
-          if (leadingDollar) {
-            parts[j] = {
-              ...parts[j],
-              text: next.slice(leadingDollar[0].length),
-            };
-          }
-          break;
-        }
-      }
-    }
-
-    setQuestionParts(parts);
-  }, [question, options]);
+    setQuestionParts(splitQuestionAtBlank(question));
+  }, [question]);
 
   const handleChipClick = (optionId: number) => {
     if (disabled || status !== "none") return;
@@ -151,7 +100,7 @@ export const FillBlankChallenge = ({
     if (selectedOption === undefined || selectedOption === null) return "";
     const opt = options.find((o) => o.id === selectedOption);
     if (!opt) return "";
-    return opt.text.replace(/^\$+/, "").replace(/\$+$/, "").trim();
+    return opt.text.trim();
   };
 
   const renderPart = (part: QuestionPart) => {
@@ -171,7 +120,7 @@ export const FillBlankChallenge = ({
       <span
         key={part.id}
         className={cn(
-          "inline-flex items-center justify-center mx-1 px-4 py-2 min-w-[80px] min-h-[40px] border-2 rounded-lg transition-all duration-200",
+          "inline-flex items-center justify-center mx-1 px-3 py-1.5 min-w-[72px] min-h-[40px] border-2 rounded-lg transition-all duration-200",
           !hasSelection && "border-dashed border-border bg-muted/60 text-muted-foreground",
           hasSelection && status === "none" && "border-solid border-suk-payment bg-suk-payment-soft text-suk-payment-soft-fg font-semibold",
           status === "correct" && "border-solid border-suk-brand bg-suk-brand-soft text-suk-brand-border font-semibold",
@@ -208,13 +157,13 @@ export const FillBlankChallenge = ({
     <div className="space-y-6">
       {renderQuestionImage()}
 
-      <div className="text-lg leading-relaxed p-6 bg-muted/50 rounded-lg border border-border">
+      <div className="text-base sm:text-lg leading-relaxed p-4 sm:p-6 bg-muted/50 rounded-lg border border-border">
         <div className="flex flex-wrap items-center gap-1">
           {questionParts.map(renderPart)}
         </div>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
         {shuffledOptions.map((option) => {
           const isSelected = selectedOption === option.id;
           const isCorrectAnswer = option.correct;
@@ -225,7 +174,7 @@ export const FillBlankChallenge = ({
               onClick={() => handleChipClick(option.id)}
               disabled={disabled || status !== "none"}
               className={cn(
-                "px-5 py-3 rounded-xl border-2 text-base font-medium transition-all duration-200",
+                "min-h-[52px] px-4 py-3 rounded-xl border-2 border-b-4 text-base font-medium break-words transition-all duration-200",
                 "active:scale-95",
                 status === "none" && !isSelected && "border-border bg-card text-foreground hover:border-suk-payment-ring hover:bg-suk-payment-soft cursor-pointer",
                 status === "none" && isSelected && "border-suk-payment bg-suk-payment-soft text-suk-payment-soft-fg shadow-sm cursor-pointer",

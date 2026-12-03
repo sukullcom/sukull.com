@@ -1,0 +1,32 @@
+{
+  "set": [
+    [38035,157639,"Halk"],[38035,157640,"Tecelli"],[38035,157641,"Tenasüh"],[38035,157642,"Fena"],
+    [38042,157671,"Akıl sınırlıdır; vahiy ve duyularla desteklenmeli"],[38042,157672,"İslam'da aklın hiçbir değeri yoktur"],[38042,157673,"Akıl her konuda tek başına mutlak doğruyu bulur"],[38042,157674,"Akıl yalnızca matematik problemleri için kullanılır"],
+    [38072,157811,"Zati sıfatlar yalnız Allah'a, subutiler sınırlı olarak kullarda da bulunur"],[38072,157812,"İki sıfat grubu arasında anlam bakımından hiçbir fark yoktur"],[38072,157813,"Subuti sıfatlar yalnız insana, zatiler sınırlı olarak Allah'ta da bulunur"],[38072,157814,"Zati sıfatlar Allah'a sonradan, zamanla kazandırılmış sıfatlardır"],
+    [38077,157835,"Hâlık, Bâri, Musavvir, Kuddûs"],[38077,157836,"Yalnızca Rahmân ve Rahîm"],[38077,157837,"Yalnızca Rezzâk (rızık veren)"],[38077,157838,"Yalnızca Kadîr (güç sahibi)"],
+    [38084,157867,"Açık şirk başkasına tapmak, gizli şirk kalbi başkasına bağlamaktır"],[38084,157868,"İki şirk türü arasında hiçbir fark yoktur, ikisi de aynıdır"],[38084,157869,"Gizli şirk günah sayılmaz, yalnızca açık şirk günahtır"],[38084,157870,"Gizli şirk başkasına tapmak, açık şirk kalbi başkasına bağlamaktır"],
+    [38087,157880,"Gösteriş için ibadet etmek"],[38087,157879,"Taştan yapılmış puta tapmak"],[38087,157881,"Güneşe dönüp secde etmek"],[38087,157882,"Ateşi kutsal sayıp tapmak"],
+    [38090,157895,"Allah'ı görüyormuş gibi ibadet etmek"],[38090,157896,"İbadeti yalnızca şeklen yerine getirmek"],[38090,157897,"Yalnızca başkalarının yanında ibadet etmek"],[38090,157898,"İbadetleri olabildiğince azaltmak"],
+    [38093,157911,"Ahlaki davranışların güzelleşmesi"],[38093,157912,"Yalnızca ibadet sayısının artması"],[38093,157913,"Toplumdan tamamen uzaklaşma"],[38093,157914,"Yalnızca maddi başarı elde etme"],
+    [38101,157947,"Takva"],[38101,157948,"Zenginlik"],[38101,157949,"Soy ve nesep"],[38101,157950,"Toplumsal statü"],
+    [38102,157951,"Hiçbir ırk üstün değildir, üstünlük takvadadır"],[38102,157952,"Araplar diğer milletlerden üstün tutulmuştur"],[38102,157953,"Zenginler fakirlerden daha değerli sayılır"],[38102,157954,"Erkekler kadınlardan her alanda üstün sayılır"],
+    [38107,157975,"Allah'ın varlığını ve birliğini kabul etmek"],[38107,157976,"Yalnızca beş vakit namazı kılmak"],[38107,157977,"Yalnızca Ramazan orucunu tutmak"],[38107,157978,"Yalnızca peygamberlere inanmak"],
+    [38114,158007,"Farklı grupların haklarını güvenceye alan ilk belgelerdendir"],[38114,158008,"Yalnızca Müslümanların haklarını düzenleyen bir belgedir"],[38114,158009,"Yalnızca savaş zamanındaki kuralları belirleyen bir belgedir"],[38114,158010,"Yalnızca kabileler arası ticareti düzenleyen bir belgedir"],
+    [38126,158063,"Kaynaklar insana geçici verilmiştir, korunup aktarılmalıdır"],[38126,158064,"Kaynaklar tamamen insanın mülküdür, dilediğince harcar"],[38126,158065,"Doğal kaynaklara hiçbir şekilde dokunulmamalıdır"],[38126,158066,"Doğal kaynaklar yalnızca zenginlerin hakkıdır"],
+    [38129,158079,"Her koşulda çevreye karşı sorumluluğu"],[38129,158080,"Kıyametin çok yakında kopacağını"],[38129,158081,"Yalnızca tarımın ekonomik önemini"],[38129,158082,"Yalnızca ahiret için hazırlık yapmayı"],
+    [38138,158119,"Doğruluk, mahremiyete saygı, gıybetten kaçınma"],[38138,158120,"Olabildiğince çok takipçi edinmeye çalışma"],[38138,158121,"Görülen her haberi araştırmadan paylaşma"],[38138,158122,"Gizli hesaplarla insanları eleştirme"],
+    [38144,158147,"Tıp, matematik, astronomide öncü çalışmalar yaptılar"],[38144,158148,"İslam medeniyetinde hiç bilimsel çalışma yapılmadı"],[38144,158149,"Müslüman bilginler yalnızca dinî ilimlerle uğraştı"],[38144,158150,"Bilimsel çalışmalar yalnızca Avrupa'da gelişti"],
+    [38150,158175,"Doğadaki dengeyi ve ölçüyü korumak"],[38150,158176,"Gökyüzünü düzenli olarak incelemek"],[38150,158177,"Yalnızca ticarette dürüst olmak"],[38150,158178,"Yalnızca yıldızları gözlemlemek"],
+    [38173,158283,"Kendi mezhebini mutlak doğru sayıp diğerlerini reddetmek"],[38173,158284,"Herhangi bir mezhebe bağlı olarak ibadet etmek"],[38173,158285,"Farklı mezhepleri karşılaştırmalı olarak araştırmak"],[38173,158286,"Mezhepler arasında saygılı bir diyalog kurmak"],
+    [38174,158287,"Esaslarda birlik, ayrıntılarda farklılığa saygı"],[38174,158288,"Bütün mezheplerin tek mezhepte birleştirilmesi"],[38174,158289,"Bütün mezheplerin tamamen ortadan kaldırılması"],[38174,158290,"Yalnızca tek bir mezhebin doğru kabul edilmesi"],
+    [38186,158343,"Gıdanın İslami kurallara uygunluğunu belgelemek"],[38186,158344,"Gıdaların lezzetini artırıp tat vermek"],[38186,158345,"Yalnızca et ürünlerinin fiyatını denetlemek"],[38186,158346,"Marketlerdeki gıda fiyatlarını belirlemek"],
+    [38191,158367,"İlk Müslüman ve Peygamber'in en büyük destekçisi"],[38191,158368,"İslam tarihinin ilk kadın savaşçısı olması"],[38191,158369,"Kur'an'ı ilk kez kitap hâline getirmesi"],[38191,158370,"Medine'ye ilk hicret eden kişi olması"],
+    [38197,158395,"Danışarak ortak karar almak"],[38197,158396,"Tek kişinin karar vermesi"],[38197,158397,"Savaş stratejisi belirlemek"],[38197,158398,"Ekonomik planlama yapmak"],
+    [38204,158427,"Zengin-fakir uçurumunu azaltıp adaleti sağlamak"],[38204,158428,"Devlet bütçesine doğrudan katkıda bulunmak"],[38204,158429,"Yalnızca cami inşaatlarını finanse etmek"],[38204,158430,"Zenginleri servetlerinden dolayı cezalandırmak"],
+    [38209,158451,"Bilinçli iman için doğal ve olumlu bir süreçtir"],[38209,158452,"İmanın zayıfladığının açık bir belirtisidir"],[38209,158453,"Kesinlikle kaçınılması gereken büyük günahtır"],[38209,158454,"Yalnızca yetişkinlerin yapabileceği bir şeydir"]
+  ],
+  "add": [
+    {"lessonId":4936,"type":"DRAG_DROP","question":"Davranışları açık ve gizli şirk olarak sınıflandır.","zones":[{"label":"Açık şirk"},{"label":"Gizli şirk"}],"items":[{"text":"Puta tapmak","zone":0},{"text":"Gösteriş için ibadet (riya)","zone":1},{"text":"Güneşe secde etmek","zone":0},{"text":"Övülmek için sadaka vermek","zone":1},{"text":"Allah'a ortak koşmak","zone":0},{"text":"Başarıyı yalnızca kendinden bilmek","zone":1}]},
+    {"lessonId":4934,"type":"DRAG_DROP","question":"Allah'ın sıfatlarını gruplarına göre sınıflandır.","zones":[{"label":"Zati sıfatlar"},{"label":"Subuti sıfatlar"}],"items":[{"text":"Vücud (var olmak)","zone":0},{"text":"İlim (bilmek)","zone":1},{"text":"Kıdem (başlangıcı olmamak)","zone":0},{"text":"Semi (işitmek)","zone":1},{"text":"Vahdaniyet (bir olmak)","zone":0},{"text":"Kudret (gücü yetmek)","zone":1}]}
+  ]
+}

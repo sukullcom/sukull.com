@@ -53,7 +53,7 @@ export function LoginForm({ referralFromUrl, nextPath, verified, loggedOut }: Lo
     if (isLoading) return;
     setIsSubmitting(true);
     const formData = new FormData(e.currentTarget);
-    formData.append("next", safeNextPath(nextPath, "/"));
+    formData.append("next", safeNextPath(nextPath, "/learn"));
     startTransition(async () => {
       try {
         const result = await login(formData);

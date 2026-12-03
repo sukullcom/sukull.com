@@ -17,6 +17,7 @@
  */
 
 import type { challengeOptions, challenges } from "@/db/schema";
+import { isDragDropPlacementCorrect, parseDragDrop } from "@/lib/drag-drop";
 
 type ChallengeRow = typeof challenges.$inferSelect;
 type OptionRow = typeof challengeOptions.$inferSelect;
@@ -32,13 +33,10 @@ export type ChallengeAnswer =
   | { kind: "match_pairs"; pairs: Array<[number, number]> }
   /** SEQUENCE: option id'leri **doğru sıra ile** (1-indexed, ardışık). */
   | { kind: "sequence"; orderedOptionIds: number[] }
-  /**
-   * DRAG_DROP: zone → item eşlemesi. Mevcut UI henüz tam yapılandırılmamış
-   * olduğu için validator burada cömert davranır; ileride genişletilecek.
-   */
+  /** DRAG_DROP (Sınıflandır): her öğenin konduğu kategori. Bkz. `lib/drag-drop.ts`. */
   | { kind: "drag_drop"; placements: Array<{ zoneId: string; itemOptionId: number }> };
 
-/** Doğrulama sonucu. `unsupported` zorla puan vermeme — DRAG_DROP gibi. */
+/** Doğrulama sonucu. */
 export type ChallengeValidationResult =
   | { ok: true; isCorrect: boolean }
   | { ok: false; reason: "missing_answer" | "type_mismatch" | "invalid_payload" };
@@ -167,16 +165,21 @@ export function validateChallengeAnswer(
 
     case "drag_drop": {
       if (challenge.type !== "DRAG_DROP") return { ok: false, reason: "type_mismatch" };
-      // Mevcut DRAG_DROP yapısı (`option.dragData` JSON) henüz net bir
-      // sözleşmeye oturmamış; istemci tarafı ham `correctItemId` ile karar
-      // veriyor. Doğrulamayı buraya eklemek `drag_data` formatının
-      // dondurulmasını gerektiriyor — ayrı bir görev olarak ele alınmalı.
-      // Şimdilik istemci iddiasına güveniyoruz (eski davranış) ama payload
-      // yapısı doğru tipte gelmiş mi en azından kontrol edelim.
       if (!Array.isArray(answer.placements)) {
         return { ok: false, reason: "invalid_payload" };
       }
-      return { ok: true, isCorrect: true };
+      for (const p of answer.placements) {
+        if (
+          !p ||
+          typeof p.zoneId !== "string" ||
+          typeof p.itemOptionId !== "number" ||
+          !optionIdSet.has(p.itemOptionId)
+        ) {
+          return { ok: false, reason: "invalid_payload" };
+        }
+      }
+      const parsed = parseDragDrop(options);
+      return { ok: true, isCorrect: isDragDropPlacementCorrect(parsed, answer.placements) };
     }
 
     default: {

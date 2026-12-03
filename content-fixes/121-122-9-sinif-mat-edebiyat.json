@@ -1,0 +1,678 @@
+{
+ "edits": [
+  {
+   "id": 30640,
+   "question": {
+    "from": "Haber (bildirme) kipleri aşağıdakilerden hangisinde doğru sıralanmıştır?",
+    "to": "Aşağıdakilerin hangisinde yalnızca haber (bildirme) kipleri verilmiştir?"
+   }
+  }
+ ],
+ "set": [
+  [
+   30335,
+   123925,
+   "Problemi çözen adım adım yol"
+  ],
+  [
+   30335,
+   123924,
+   "Bir programlama dilinin adı"
+  ],
+  [
+   30335,
+   123926,
+   "Bilgisayarın donanım parçası"
+  ],
+  [
+   30335,
+   123927,
+   "Ezberlenmesi gereken bir formül"
+  ],
+  [
+   30336,
+   123928,
+   "eşkenar dörtgen"
+  ],
+  [
+   30336,
+   123929,
+   "dikdörtgen"
+  ],
+  [
+   30336,
+   123930,
+   "elips"
+  ],
+  [
+   30336,
+   123931,
+   "paralelkenar"
+  ],
+  [
+   30371,
+   124093,
+   "Paralel doğrularda oluşan açılar"
+  ],
+  [
+   30371,
+   124092,
+   "Dik üçgende Pisagor teoremi"
+  ],
+  [
+   30371,
+   124094,
+   "Çemberde çevre açı özellikleri"
+  ],
+  [
+   30371,
+   124095,
+   "Üçgende kenarlar arası eşitsizlik"
+  ],
+  [
+   30472,
+   124564,
+   "Herkes aynı biçimde yorumlar"
+  ],
+  [
+   30472,
+   124562,
+   "Sanatçının yorumunu taşır"
+  ],
+  [
+   30472,
+   124563,
+   "Estetik bir değer taşır"
+  ],
+  [
+   30472,
+   124565,
+   "Yaratıcılığın ürünüdür"
+  ],
+  [
+   30496,
+   124666,
+   "Milletin birikimi dil yoluyla kuşaklara aktarılır."
+  ],
+  [
+   30496,
+   124664,
+   "Dil, yalnızca günlük iletişim için kullanılır."
+  ],
+  [
+   30496,
+   124665,
+   "Bütün milletler tek bir ortak dil konuşmalıdır."
+  ],
+  [
+   30496,
+   124667,
+   "Dil zamanla hiç değişmez, hep aynı kalır."
+  ],
+  [
+   30504,
+   124700,
+   "Olaydan çok kişinin iç dünyası öne çıkar"
+  ],
+  [
+   30504,
+   124698,
+   "Hızla gelişen ve merak uyandıran olaylar"
+  ],
+  [
+   30504,
+   124699,
+   "Serim, düğüm ve kesin bir çözüm bulunur"
+  ],
+  [
+   30504,
+   124701,
+   "Yalnızca tarihî olay ve kişiler işlenir"
+  ],
+  [
+   30522,
+   124776,
+   "Bağlaç ayrı, hâl eki bitişik yazılır."
+  ],
+  [
+   30522,
+   124774,
+   "Bağlaç da hâl eki de bitişik yazılır."
+  ],
+  [
+   30522,
+   124775,
+   "Bağlaç da hâl eki de ayrı yazılır."
+  ],
+  [
+   30522,
+   124777,
+   "Bağlaç bitişik, hâl eki ayrı yazılır."
+  ],
+  [
+   30525,
+   124787,
+   "Açıklama ya da örnek verilecekken"
+  ],
+  [
+   30525,
+   124786,
+   "Bitmiş cümlelerin sonunda"
+  ],
+  [
+   30525,
+   124788,
+   "Soru bildiren cümlelerin sonunda"
+  ],
+  [
+   30525,
+   124789,
+   "Eş görevli sözcükleri ayırırken"
+  ],
+  [
+   30558,
+   124929,
+   "Olaylar olağanüstü ve gerçek dışıdır"
+  ],
+  [
+   30558,
+   124928,
+   "Yazarları belli olmadığı için"
+  ],
+  [
+   30558,
+   124930,
+   "Masallar çok kısa olduğu için"
+  ],
+  [
+   30558,
+   124931,
+   "Yalnızca çocuklara anlatıldığı için"
+  ],
+  [
+   30563,
+   124949,
+   "Hayvanlar insan gibi konuşturulur"
+  ],
+  [
+   30563,
+   124948,
+   "Tarihî olaylar ayrıntılı anlatılır"
+  ],
+  [
+   30563,
+   124950,
+   "Bilimsel bilgiler aktarılır"
+  ],
+  [
+   30563,
+   124951,
+   "Gerçek kişilerin hayatı anlatılır"
+  ],
+  [
+   30564,
+   124953,
+   "Kıssadan hisse"
+  ],
+  [
+   30564,
+   124952,
+   "Tekerleme"
+  ],
+  [
+   30564,
+   124954,
+   "Serim"
+  ],
+  [
+   30564,
+   124955,
+   "Döşeme"
+  ],
+  [
+   30569,
+   124975,
+   "Millet tarihini olağanüstü unsurlarla anlatır"
+  ],
+  [
+   30569,
+   124974,
+   "Kısa, öz ve öğüt veren bir anlatımı vardır"
+  ],
+  [
+   30569,
+   124976,
+   "Bilimsel bilgileri halka aktarmayı amaçlar"
+  ],
+  [
+   30569,
+   124977,
+   "Sıradan insanların günlük yaşamını anlatır"
+  ],
+  [
+   30571,
+   124983,
+   "Doğuş, yayılma, derleme"
+  ],
+  [
+   30571,
+   124982,
+   "Derleme, doğuş, yayılma"
+  ],
+  [
+   30571,
+   124984,
+   "Doğuş, derleme, yayılma"
+  ],
+  [
+   30571,
+   124985,
+   "Yayılma, derleme, doğuş"
+  ],
+  [
+   30586,
+   125050,
+   "Ünlem"
+  ],
+  [
+   30586,
+   125048,
+   "Edat"
+  ],
+  [
+   30586,
+   125049,
+   "Bağlaç"
+  ],
+  [
+   30586,
+   125051,
+   "Zamir"
+  ],
+  [
+   30587,
+   125053,
+   "Roman daha uzundur; çok olay ve kişi içerir"
+  ],
+  [
+   30587,
+   125052,
+   "Roman kısa, hikâye ise uzun ve ayrıntılıdır"
+  ],
+  [
+   30587,
+   125054,
+   "Roman gerçek olayları, hikâye kurguyu anlatır"
+  ],
+  [
+   30587,
+   125055,
+   "Roman nesirle, hikâye ise nazımla yazılır"
+  ],
+  [
+   30609,
+   125151,
+   "Tek başına birçok karakteri canlandırır"
+  ],
+  [
+   30609,
+   125150,
+   "Perde arkasında gölge oyunu oynatır"
+  ],
+  [
+   30609,
+   125152,
+   "Yazılı bir metni olduğu gibi okur"
+  ],
+  [
+   30609,
+   125153,
+   "Hikâyeyi kuklalar aracılığıyla anlatır"
+  ],
+  [
+   30619,
+   125193,
+   "Biyografiyi başkası, otobiyografiyi kişinin kendisi yazar"
+  ],
+  [
+   30619,
+   125192,
+   "Biyografi kısa, otobiyografi ise uzun ve ayrıntılıdır"
+  ],
+  [
+   30619,
+   125194,
+   "Biyografi kurgusaldır, otobiyografi ise gerçeğe dayanır"
+  ],
+  [
+   30619,
+   125195,
+   "Biyografiyi kişinin kendisi, otobiyografiyi başkası yazar"
+  ],
+  [
+   30626,
+   125223,
+   "E-posta elektronik ortamda anında iletilir"
+  ],
+  [
+   30626,
+   125222,
+   "E-posta mektuptan her zaman daha uzundur"
+  ],
+  [
+   30626,
+   125224,
+   "Mektup alıcısına e-postadan hızlı ulaşır"
+  ],
+  [
+   30626,
+   125225,
+   "E-postada hitap ve imza hiç bulunmaz"
+  ],
+  [
+   30631,
+   125245,
+   "İnternette yayımlanan kişisel yazı sayfası"
+  ],
+  [
+   30631,
+   125244,
+   "Haftada bir basılan yerel gazete türü"
+  ],
+  [
+   30631,
+   125246,
+   "Kurumlar arasında yapılan resmî yazışma"
+  ],
+  [
+   30631,
+   125247,
+   "Radyoda yayınlanan sohbet programı"
+  ],
+  [
+   30632,
+   125249,
+   "Blog herkese açıktır, günlük kişiseldir"
+  ],
+  [
+   30632,
+   125248,
+   "Günlük her zaman blogdan daha uzundur"
+  ],
+  [
+   30632,
+   125250,
+   "Günlük nesnel, blog ise öznel anlatımlıdır"
+  ],
+  [
+   30632,
+   125251,
+   "Blogda yalnızca resmî konular ele alınır"
+  ],
+  [
+   30640,
+   125285,
+   "Görülen geçmiş, şimdiki, gelecek zaman"
+  ],
+  [
+   30640,
+   125284,
+   "İstek, gereklilik, dilek-şart, emir"
+  ],
+  [
+   30640,
+   125286,
+   "Şimdiki zaman, emir, istek, gereklilik"
+  ],
+  [
+   30640,
+   125287,
+   "Geniş zaman, gereklilik, istek, dilek-şart"
+  ],
+  [
+   30641,
+   125289,
+   "Resmî makama yazılı başvuru"
+  ],
+  [
+   30641,
+   125288,
+   "Arkadaşa yazılan özel mektup"
+  ],
+  [
+   30641,
+   125290,
+   "Gün gün tutulan kişisel yazı"
+  ],
+  [
+   30641,
+   125291,
+   "İnternette yayımlanan yazı"
+  ],
+  [
+   30643,
+   125297,
+   "Toplantıda alınan kararları kayda geçirmek"
+  ],
+  [
+   30643,
+   125296,
+   "Yazanın kişisel duygularını anlatmak"
+  ],
+  [
+   30643,
+   125298,
+   "Okurlar için edebî bir eser oluşturmak"
+  ],
+  [
+   30643,
+   125299,
+   "Güncel bir olayı gazeteye haber yapmak"
+  ]
+ ],
+ "add": [
+  {
+   "lessonId": 3599,
+   "type": "DRAG_DROP",
+   "question": "Sayıları rasyonel ve irrasyonel olarak sınıflandır.",
+   "explanation": "Rasyonel sayılar $\\frac{a}{b}$ biçiminde yazılabilir; $\\sqrt{2}$ ve $\\pi$ gibi sayılar yazılamaz.",
+   "zones": [
+    {
+     "label": "Rasyonel"
+    },
+    {
+     "label": "İrrasyonel"
+    }
+   ],
+   "items": [
+    {
+     "text": "$\\frac{3}{4}$",
+     "zone": 0
+    },
+    {
+     "text": "$\\sqrt{2}$",
+     "zone": 1
+    },
+    {
+     "text": "$0{,}25$",
+     "zone": 0
+    },
+    {
+     "text": "$\\pi$",
+     "zone": 1
+    },
+    {
+     "text": "$\\sqrt{16}$",
+     "zone": 0
+    },
+    {
+     "text": "$\\sqrt{5}$",
+     "zone": 1
+    }
+   ]
+  },
+  {
+   "lessonId": 3609,
+   "type": "DRAG_DROP",
+   "question": "Önermeleri doğruluk değerine göre sınıflandır.",
+   "zones": [
+    {
+     "label": "Doğru (1)"
+    },
+    {
+     "label": "Yanlış (0)"
+    }
+   ],
+   "items": [
+    {
+     "text": "$7$ bir asal sayıdır.",
+     "zone": 0
+    },
+    {
+     "text": "$2 + 2 = 5$",
+     "zone": 1
+    },
+    {
+     "text": "Her kare bir dikdörtgendir.",
+     "zone": 0
+    },
+    {
+     "text": "$9$ bir çift sayıdır.",
+     "zone": 1
+    },
+    {
+     "text": "$\\sqrt{25} = 5$",
+     "zone": 0
+    },
+    {
+     "text": "Üçgenin iç açıları toplamı $360°$'dir.",
+     "zone": 1
+    }
+   ]
+  },
+  {
+   "lessonId": 3617,
+   "type": "DRAG_DROP",
+   "question": "Kenar uzunlukları verilen üçgenleri sınıflandır.",
+   "explanation": "$a^2 + b^2 = c^2$ ise dik üçgendir; üç kenar eşitse eşkenardır.",
+   "zones": [
+    {
+     "label": "Dik üçgen"
+    },
+    {
+     "label": "Eşkenar üçgen"
+    },
+    {
+     "label": "İkizkenar (dik değil)"
+    }
+   ],
+   "items": [
+    {
+     "text": "$3, 4, 5$",
+     "zone": 0
+    },
+    {
+     "text": "$6, 6, 6$",
+     "zone": 1
+    },
+    {
+     "text": "$5, 5, 8$",
+     "zone": 2
+    },
+    {
+     "text": "$5, 12, 13$",
+     "zone": 0
+    },
+    {
+     "text": "$2, 2, 2$",
+     "zone": 1
+    },
+    {
+     "text": "$7, 7, 3$",
+     "zone": 2
+    }
+   ]
+  },
+  {
+   "lessonId": 3646,
+   "type": "DRAG_DROP",
+   "question": "Özellikleri ait olduğu şiir türüne yerleştir.",
+   "zones": [
+    {
+     "label": "Lirik"
+    },
+    {
+     "label": "Epik"
+    },
+    {
+     "label": "Didaktik"
+    }
+   ],
+   "items": [
+    {
+     "text": "Coşkulu duygular anlatılır",
+     "zone": 0
+    },
+    {
+     "text": "Kahramanlık konu edilir",
+     "zone": 1
+    },
+    {
+     "text": "Bilgi ve öğüt verilir",
+     "zone": 2
+    },
+    {
+     "text": "Aşk ve ayrılık işlenir",
+     "zone": 0
+    },
+    {
+     "text": "Savaş olayları anlatılır",
+     "zone": 1
+    },
+    {
+     "text": "Ahlak dersi amaçlanır",
+     "zone": 2
+    }
+   ]
+  },
+  {
+   "lessonId": 3652,
+   "type": "DRAG_DROP",
+   "question": "Büyük harfle yazılan sözcükleri edat ve bağlaç olarak sınıflandır.",
+   "zones": [
+    {
+     "label": "Edat"
+    },
+    {
+     "label": "Bağlaç"
+    }
+   ],
+   "items": [
+    {
+     "text": "Senin İÇİN geldim.",
+     "zone": 0
+    },
+    {
+     "text": "Ali VE Ayşe geldi.",
+     "zone": 1
+    },
+    {
+     "text": "Kardeşim GİBİ konuştu.",
+     "zone": 0
+    },
+    {
+     "text": "Çalıştı AMA kazanamadı.",
+     "zone": 1
+    },
+    {
+     "text": "Akşama KADAR bekledi.",
+     "zone": 0
+    },
+    {
+     "text": "Hem okur HEM yazar.",
+     "zone": 1
+    }
+   ]
+  }
+ ]
+}

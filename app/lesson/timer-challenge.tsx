@@ -110,12 +110,12 @@ export const TimerChallenge = ({
   };
 
   return (
-    <div className="relative space-y-6">
+    <div className="relative space-y-4 sm:space-y-6">
       {renderQuestionImage()}
       
       {/* Timer UI */}
-      <div className="bg-card rounded-lg shadow-lg p-6">
-        <div className="flex items-center justify-between mb-4">
+      <div className="sticky top-0 z-10 bg-card rounded-xl border border-border shadow-sm px-4 py-3 sm:p-6">
+        <div className="flex items-center justify-between mb-2 sm:mb-4">
           <div className="flex items-center space-x-2">
             <Timer 
               className={cn(
@@ -140,7 +140,7 @@ export const TimerChallenge = ({
       </div>
 
         {/* Timer Progress Bar */}
-        <div className="w-full bg-muted rounded-full h-3 mb-4">
+        <div className="w-full bg-muted rounded-full h-3">
           <div 
             className={cn(
               "h-3 rounded-full transition-all duration-1000 ease-linear",
@@ -153,7 +153,7 @@ export const TimerChallenge = ({
         </div>
         
         {hasExpired && (
-          <div className="text-center text-muted-foreground text-sm mb-4">
+          <div className="text-center text-muted-foreground text-sm mt-2">
             Süre sona erdi. Cevabını gözden geçir ve devam et.
         </div>
       )}

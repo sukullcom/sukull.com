@@ -2,7 +2,7 @@
 
 import { challengeOptions, challenges } from "@/db/schema";
 import { cn } from "@/lib/utils";
-import { useState, useEffect, useRef, useImperativeHandle, forwardRef } from "react";
+import { useState, useEffect, useRef, useImperativeHandle, forwardRef, useMemo } from "react";
 import Image from "next/image";
 import { MathRenderer } from "@/components/ui/math-renderer";
 import { READY_TO_CHECK } from "./answer-signals";
@@ -32,209 +32,194 @@ type PairCard = {
   pairId: number;
   text: string;
   imageSrc?: string | null;
-  audioSrc?: string | null;
-  isFlipped: boolean;
-  isMatched: boolean;
+  side: "left" | "right";
 };
 
 const MISMATCH_MS = 800;
 
+function normalizeText(t: string): string {
+  return t.replace(/\s+/g, " ").trim();
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/**
+ * İki sütunlu eşleştirme: her çiftin ilk şıkkı (id sırasıyla) solda — kavram,
+ * ikincisi sağda — karşılığı. Sütunlar ayrı karıştırılır; soldan ve sağdan
+ * birer kart seçilir. Yanlış eşleştirme candan düşer.
+ */
 export const MatchPairsChallenge = forwardRef<MatchPairsChallengeHandle | null, Props>(
-  function MatchPairsChallenge({
-  options,
-  onSelect,
-  onPairMistake,
-  status,
-  selectedOption,
-  disabled,
-  questionImageSrc,
-}, ref) {
-  const [cards, setCards] = useState<PairCard[]>([]);
-  const [selectedCards, setSelectedCards] = useState<number[]>([]);
-  const [matchedPairs, setMatchedPairs] = useState<number[]>([]);
-  const [matchedTuples, setMatchedTuples] = useState<Array<[number, number]>>([]);
-  const [isChecking, setIsChecking] = useState(false);
-  const [mismatchingIds, setMismatchingIds] = useState<number[] | null>(null);
-  const [expectedPairCount, setExpectedPairCount] = useState(0);
-  const mismatchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useImperativeHandle(
+  function MatchPairsChallenge(
+    { options, onSelect, onPairMistake, status, selectedOption, disabled, questionImageSrc },
     ref,
-    () => ({
-      getMatchedPairs: () => matchedTuples,
-    }),
-    [matchedTuples],
-  );
-
-  useEffect(() => {
-    return () => {
-      if (mismatchTimeout.current) clearTimeout(mismatchTimeout.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    const pairCards: PairCard[] = [];
-    options.forEach((option) => {
-      if (option.pairId !== null && option.pairId !== undefined) {
-        pairCards.push({
-          id: option.id,
-          pairId: option.pairId,
-          text: option.text,
-          imageSrc: option.imageSrc,
-          audioSrc: option.audioSrc,
-          isFlipped: true,
-          isMatched: false,
+  ) {
+    const { left, right, pairCount } = useMemo(() => {
+      const byPair = new Map<number, (typeof options)[number][]>();
+      for (const o of options) {
+        if (o.pairId === null || o.pairId === undefined) continue;
+        byPair.set(o.pairId, [...(byPair.get(o.pairId) ?? []), o]);
+      }
+      const l: PairCard[] = [];
+      const r: PairCard[] = [];
+      for (const [pairId, opts] of Array.from(byPair.entries())) {
+        const sorted = opts.slice().sort((a, b) => a.id - b.id);
+        sorted.forEach((o, idx) => {
+          const card: PairCard = {
+            id: o.id,
+            pairId,
+            text: o.text,
+            imageSrc: o.imageSrc,
+            side: idx === 0 ? "left" : "right",
+          };
+          (idx === 0 ? l : r).push(card);
         });
       }
-    });
-    const shuffled = [...pairCards].sort(() => Math.random() - 0.5);
-    setCards(shuffled);
-    setExpectedPairCount(new Set(shuffled.map((c) => c.pairId)).size);
-  }, [options]);
+      return { left: shuffle(l), right: shuffle(r), pairCount: byPair.size };
+    }, [options]);
 
-  useEffect(() => {
-    if (status === "none" && selectedOption === undefined) {
-      setSelectedCards([]);
-      setMatchedPairs([]);
-      setMatchedTuples([]);
-      setIsChecking(false);
-      setMismatchingIds(null);
-      setCards((prev) =>
-        prev.map((card) => ({ ...card, isFlipped: true, isMatched: false })),
-      );
-    }
-  }, [status, selectedOption]);
+    const [pickedLeft, setPickedLeft] = useState<number | null>(null);
+    const [pickedRight, setPickedRight] = useState<number | null>(null);
+    const [matchedIds, setMatchedIds] = useState<Set<number>>(new Set());
+    const [matchedTuples, setMatchedTuples] = useState<Array<[number, number]>>([]);
+    const [mismatch, setMismatch] = useState<[number, number] | null>(null);
+    const mismatchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCardClick = (cardId: number) => {
-    if (disabled || isChecking) return;
+    useImperativeHandle(ref, () => ({ getMatchedPairs: () => matchedTuples }), [matchedTuples]);
 
-    const card = cards.find((c) => c.id === cardId);
-    if (!card || card.isMatched || selectedCards.includes(cardId)) return;
-
-    const newSelected = [...selectedCards, cardId];
-    setSelectedCards(newSelected);
-
-    if (newSelected.length === 2) {
-      setIsChecking(true);
-      const [firstCardId, secondCardId] = newSelected;
-      const firstCard = cards.find((c) => c.id === firstCardId);
-      const secondCard = cards.find((c) => c.id === secondCardId);
-
-      if (firstCard && secondCard && firstCard.pairId === secondCard.pairId) {
-        setCards((prev) =>
-          prev.map((c) =>
-            c.id === firstCardId || c.id === secondCardId
-              ? { ...c, isMatched: true }
-              : c,
-          ),
-        );
-        setMatchedPairs((prev) => {
-          const next = [...prev, firstCard.pairId];
-          if (next.length === expectedPairCount) {
-            queueMicrotask(() => onSelect(READY_TO_CHECK));
-          }
-          return next;
-        });
-        setMatchedTuples((prev) => [...prev, [firstCardId, secondCardId]]);
-        setSelectedCards([]);
-        setIsChecking(false);
-      } else {
+    useEffect(
+      () => () => {
         if (mismatchTimeout.current) clearTimeout(mismatchTimeout.current);
-        setMismatchingIds([firstCardId, secondCardId]);
+      },
+      [],
+    );
+
+    useEffect(() => {
+      if (status === "none" && selectedOption === undefined) {
+        setPickedLeft(null);
+        setPickedRight(null);
+        setMatchedIds(new Set());
+        setMatchedTuples([]);
+        setMismatch(null);
+      }
+    }, [status, selectedOption]);
+
+    useEffect(() => {
+      if (pairCount > 0 && matchedTuples.length === pairCount) onSelect(READY_TO_CHECK);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [matchedTuples.length, pairCount]);
+
+    /**
+     * Aynı metinli kartlar birbirinin yerine geçer (ör. sağda iki "Doğru").
+     * Kullanıcı doğru metne dokunduysa, kartın asıl eşini eşleşmiş sayarız.
+     */
+    const resolvePartner = (picked: PairCard, other: PairCard, column: PairCard[]) => {
+      if (picked.pairId === other.pairId) return picked;
+      const key = normalizeText(picked.text);
+      return (
+        column.find(
+          (c) => c.pairId === other.pairId && !matchedIds.has(c.id) && normalizeText(c.text) === key,
+        ) ?? null
+      );
+    };
+
+    const tryMatch = (leftId: number, rightId: number) => {
+      const pickedL = left.find((c) => c.id === leftId);
+      const pickedR = right.find((c) => c.id === rightId);
+      if (!pickedL || !pickedR) return;
+      const r = resolvePartner(pickedR, pickedL, right);
+      const l = r ? pickedL : resolvePartner(pickedL, pickedR, left);
+      if (r || l) {
+        const finalL = r ? pickedL : (l as PairCard);
+        const finalR = r ?? pickedR;
+        setMatchedIds((prev) => new Set(prev).add(finalL.id).add(finalR.id));
+        setMatchedTuples((prev) => [...prev, [finalL.id, finalR.id]]);
+        setPickedLeft(null);
+        setPickedRight(null);
+      } else {
+        setMismatch([leftId, rightId]);
         onPairMistake?.();
+        if (mismatchTimeout.current) clearTimeout(mismatchTimeout.current);
         mismatchTimeout.current = setTimeout(() => {
-          setSelectedCards([]);
-          setIsChecking(false);
-          setMismatchingIds(null);
+          setMismatch(null);
+          setPickedLeft(null);
+          setPickedRight(null);
         }, MISMATCH_MS);
       }
-    }
-  };
+    };
 
-  const getGridCols = () => {
-    const cardCount = cards.length;
-    if (cardCount <= 4) return "grid-cols-2";
-    if (cardCount <= 6) return "grid-cols-3";
-    if (cardCount <= 8) return "grid-cols-4";
-    return "grid-cols-4";
-  };
+    const handleClick = (card: PairCard) => {
+      if (disabled || mismatch || matchedIds.has(card.id)) return;
+      if (card.side === "left") {
+        const next = pickedLeft === card.id ? null : card.id;
+        setPickedLeft(next);
+        if (next !== null && pickedRight !== null) tryMatch(next, pickedRight);
+      } else {
+        const next = pickedRight === card.id ? null : card.id;
+        setPickedRight(next);
+        if (next !== null && pickedLeft !== null) tryMatch(pickedLeft, next);
+      }
+    };
 
-  const renderQuestionImage = () => {
-    if (!questionImageSrc) return null;
+    const renderCard = (card: PairCard) => {
+      const isMatched = matchedIds.has(card.id);
+      const isPicked = pickedLeft === card.id || pickedRight === card.id;
+      const isMismatching = mismatch?.includes(card.id) ?? false;
+      return (
+        <button
+          key={card.id}
+          type="button"
+          onClick={() => handleClick(card)}
+          disabled={disabled || isMatched}
+          className={cn(
+            "flex min-h-[64px] w-full items-center justify-center rounded-2xl border-2 border-b-[5px] px-3 py-2 text-center text-sm font-medium transition-colors select-none sm:text-base",
+            "active:translate-y-[2px] active:border-b-[3px]",
+            !isPicked && !isMatched && !isMismatching && "border-suk-border border-b-suk-border-strong bg-card text-foreground",
+            isPicked && !isMismatching && "border-suk-payment-ring border-b-suk-payment-border bg-suk-payment-soft text-suk-payment",
+            isMismatching && "border-suk-danger-line border-b-suk-danger-border bg-suk-danger-soft text-suk-danger",
+            isMatched && "border-suk-brand/50 border-b-suk-brand-border bg-suk-brand-soft text-suk-brand opacity-70",
+          )}
+        >
+          {card.imageSrc ? (
+            <span className="relative mr-2 inline-block h-12 w-12 shrink-0">
+              <Image src={card.imageSrc} alt="" fill sizes="48px" className="object-contain" />
+            </span>
+          ) : null}
+          <span className="break-words">
+            <MathRenderer>{card.text}</MathRenderer>
+          </span>
+        </button>
+      );
+    };
+
     return (
-      <div className="mb-4 flex justify-center">
-        <div className="relative max-w-sm w-full aspect-square">
-          <Image
-            src={questionImageSrc}
-            alt="Challenge question image"
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-contain rounded-lg"
-          />
+      <div className="space-y-5">
+        {questionImageSrc ? (
+          <div className="mb-2 flex justify-center">
+            <div className="relative aspect-square w-full max-w-sm">
+              <Image src={questionImageSrc} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="rounded-lg object-contain" />
+            </div>
+          </div>
+        ) : null}
+        <p className="text-center text-sm text-muted-foreground">
+          Soldan bir kart, sağdan karşılığını seç. Yanlış eşleştirme candan düşer.
+        </p>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-3">{left.map(renderCard)}</div>
+          <div className="flex flex-col gap-3">{right.map(renderCard)}</div>
+        </div>
+
+        <div className="text-center text-sm text-muted-foreground">
+          Eşleşen: {matchedTuples.length} / {pairCount} çift
         </div>
       </div>
     );
-  };
-
-  return (
-    <div className="space-y-6">
-      {renderQuestionImage()}
-      <div className="text-center">
-        <h3 className="text-lg font-medium text-foreground mb-2">Eşleşen çiftleri bul</h3>
-        <p className="text-sm text-muted-foreground">
-          İki karta tıkla. Yanlış eşleştirme candan düşer. Tüm çiftler
-          bulununca alttan Kontrol et.
-        </p>
-      </div>
-
-      <div className={cn("grid gap-4 max-w-4xl mx-auto", getGridCols())}>
-        {cards.map((card) => {
-          const isSelected = selectedCards.includes(card.id);
-          const isMatched = card.isMatched;
-          const isMismatching = mismatchingIds?.includes(card.id) ?? false;
-
-          return (
-            <div
-              key={card.id}
-              onClick={() => handleCardClick(card.id)}
-              className={cn(
-                "aspect-square cursor-pointer transition-all duration-75 select-none",
-                "rounded-2xl border-2 border-b-[5px] p-4",
-                "flex flex-col items-center justify-center",
-                "active:translate-y-[2px] active:border-b-[3px]",
-                !disabled && !isMatched && "hover:bg-black/[0.02] dark:hover:bg-white/[0.04]",
-                !isSelected && !isMatched && !isMismatching && "bg-card border-suk-border border-b-suk-border-strong text-foreground",
-                isSelected && "border-suk-payment-ring border-b-suk-payment-border bg-suk-payment-soft text-suk-payment shadow-sm",
-                isMismatching && "border-suk-danger-line border-b-suk-danger-border bg-suk-danger-soft text-suk-danger shadow-sm",
-                isMatched && "border-suk-brand/50 border-b-suk-brand-border bg-suk-brand-soft text-suk-brand opacity-80 pointer-events-none",
-                disabled && "cursor-not-allowed opacity-50",
-              )}
-            >
-              {card.imageSrc && (
-                <div className="relative w-full h-32 mb-3">
-                  <Image
-                    src={card.imageSrc}
-                    alt={card.text || "Match pair item"}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-contain"
-                  />
-                </div>
-              )}
-              {card.text && (
-                <div className="text-sm text-center font-medium text-foreground">
-                  <MathRenderer>{card.text}</MathRenderer>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="text-center text-sm text-muted-foreground">
-        Eşleşen: {matchedPairs.length} / {expectedPairCount} çift
-      </div>
-    </div>
-  );
   },
 );
