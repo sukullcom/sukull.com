@@ -115,21 +115,25 @@ export const SONGS: Song[] = [
   song(
     "interstellar",
     "Interstellar — Main Theme",
-    "Hans Zimmer · First Step & Cornfield Chase (çift el)",
+    "Hans Zimmer · Cornfield Chase (çift el)",
     2,
-    114,
-    `F3:3+A4:1 E5:2 | F3:3+A4:1 E5:2 |
-     G3:3+B4:1 E5:2 | G3:3+B4:1 E5:2 |
-     A3:3+C5:1 E5:2 | A3:3+C5:1 E5:2 |
-     G3:3+D5:1 E5:2 | G3:3+D5:1 C5:1 B4:1 |
-     F3:3+A4:1 E5:1 A4:1 | F3:3+E5:1 A4:1 E5:1 |
-     G3:3+B4:1 E5:1 B4:1 | G3:3+E5:1 B4:1 E5:1 |
-     A3:3+C5:1 E5:1 C5:1 | A3:3+E5:1 C5:1 E5:1 |
-     G3:3+D5:1 E5:1 D5:1 | G3:3+E5:1 C5:1 B4:1 |
-     F3:3+A4:1 E5:1 A4:1 | G3:3+B4:1 E5:1 B4:1 |
-     A3:3+C5:1 E5:1 C5:1 | G3:3+D5:1 C5:1 B4:1 |
-     F3:3+A4:1 E5:2 | G3:3+B4:1 E5:2 |
-     A3:3+C5:1 E5:2 | G3:3+D5:1 C5:1 B4:1 |
+    120,
+    `F3:6+A4:1 E5:2 A4:1 E5:2 |
+     G3:6+B4:1 E5:2 B4:1 E5:2 |
+     A3:6+C5:1 E5:2 C5:1 E5:2 |
+     G3:6+D5:1 E5:2 D5:1 E5:2 |
+     F3:4+A4:1 E5:1 A4:1 E5:1 |
+     G3:4+B4:1 E5:1 B4:1 E5:1 |
+     A3:4+C5:1 E5:1 C5:1 E5:1 |
+     G3:4+D5:1 E5:1 D5:1 E5:1 |
+     F3:6+A4:1 E5:1 A4:1 E5:1 A4:1 E5:1 |
+     G3:6+B4:1 E5:1 B4:1 E5:1 B4:1 E5:1 |
+     A3:6+C5:1 E5:1 C5:1 E5:1 C5:1 E5:1 |
+     G3:6+D5:1 E5:1 D5:1 E5:1 C5:1 B4:1 |
+     F3:4+A4:1 E5:1 A4:1 E5:1 |
+     G3:4+B4:1 E5:1 B4:1 E5:1 |
+     A3:4+C5:1 E5:1 C5:1 E5:1 |
+     G3:4+D5:1 E5:1 C5:1 B4:1 |
      A3:4+A4:4`,
   ),
   song(
