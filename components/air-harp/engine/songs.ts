@@ -100,16 +100,64 @@ export const SONGS: Song[] = [
   song(
     "interstellar",
     "Interstellar — Main Theme",
-    "Hans Zimmer · First Step (sade)",
+    "Hans Zimmer · Cornfield Chase (sade)",
     2,
-    116,
+    112,
     `A4 E5:2 | A4 E5:2 | B4 E5:2 | B4 E5:2 |
-     C5 E5:2 | C5 E5:2 | D5 E5:2 | D5 E5 B4 |
+     C5 E5:2 | C5 E5:2 | D5 E5:2 | D5 E5 C5 |
      A4 E5 A4 | A4 E5 A4 | B4 E5 B4 | B4 E5 B4 |
-     C5 E5 C5 | C5 E5 C5 | D5 E5 D5 | D5 E5 B4 |
-     F4 A4 E5 | C5 A4 E5 | G4 B4 E5 | D5 B4 E5 |
-     A4 C5 E5 | C5 A4 E5 | G4 D5 E5 | D5 C5 B4 |
-     A4 E5:2 | A4:3`,
+     C5 E5 C5 | C5 E5 C5 | D5 E5 D5 | D5 E5 C5 |
+     D5 C5 B4 | D5 C5 B4 | D5 C5 B4 | D5 C5 B4 |
+     A4 E5:2 | B4 E5:2 | C5 E5:2 | D5 E5 C5 | A4:3`,
+  ),
+  song(
+    "inception-time",
+    "Inception — Time",
+    "Hans Zimmer · ana tema",
+    2,
+    76,
+    `A4:2 C5:2 | E4:2 G4:2 | G4:2 B4:2 | D4:2 F#4:2 |
+     A4:2 C5:2 | E4:2 B4:2 | G4:2 B4:2 | D4:2 F#4:2 |
+     C5:1.5 C5:0.5 B4 A4 | G4:1.5 E4 F#4:0.5 E4 |
+     B4:1.5 B4:0.5 A4 G4 | F#4:1.5 D4 E4:0.5 D4 |
+     C5:1.5 C5:0.5 B4 A4 | B4:1.5 C5:0.5 A4 G4 |
+     B4:1.5 B4:0.5 A4 G4 | F#4:1.5 D4 E4:0.5 D4 |
+     C5:2 B4:2 | A4:4`,
+  ),
+  song(
+    "game-of-thrones",
+    "Game of Thrones",
+    "Ramin Djawadi · ana tema",
+    2,
+    120,
+    `E5:3 | A4:2 C5:0.5 D5:0.5 | E5:3 | A4:2 C5:0.5 D5:0.5 | B4:3 |
+     D5:3 | G4:2 C5:0.5 B4:0.5 | D5:3 | G4:2 B4:0.5 A4:0.5 | A4:3 |
+     E5:3 | A4:2 C5:0.5 D5:0.5 | E5:3 | A4:2 C5:0.5 D5:0.5 | B4:3 |
+     D5:3 | G4:2 C5:0.5 B4:0.5 | D5:3 | G4:2 B4:0.5 A4:0.5 | A4:3`,
+  ),
+  song(
+    "pirates",
+    "Karayip Korsanları",
+    "Klaus Badelt · He's a Pirate",
+    2,
+    156,
+    `A3 C4 | D4:2 D4:2 D4 E4 | F4:2 F4:2 F4 G4 | E4:2 E4:2 D4 C4 | C4 D4:3 |
+     A3 C4 | D4:2 D4:2 D4 E4 | F4:2 F4:2 F4 G4 | E4:2 E4:2 D4 C4 | D4:4 |
+     A3 C4 | D4:2 D4:2 D4 F4 | G4:2 G4:2 G4 A4 | Bb4:2 Bb4:2 A4 G4 | A4 D4:3 |
+     D4 E4 | F4:2 F4:2 G4:2 | A4 D4:3 | D4 F4 | E4:2 E4:2 D4 C4 | D4:4`,
+  ),
+  song(
+    "bella-ciao",
+    "Bella Ciao",
+    "İtalyan halk ezgisi",
+    2,
+    104,
+    `E4:0.5 A4:0.5 B4:0.5 C5:0.5 | A4:2 |
+     E4:0.5 A4:0.5 B4:0.5 C5:0.5 | A4:2 |
+     E4:0.5 A4:0.5 B4:0.5 | C5 B4:0.5 A4:0.5 C5 B4:0.5 A4:0.5 |
+     E5 E5 E5 D5:0.5 E5:0.5 | F5 F5:2 |
+     F5:0.5 E5:0.5 D5:0.5 F5:0.5 | E5 E5:2 |
+     E5:0.5 D5:0.5 C5:0.5 | B4 E5 B4 C5 | A4:3`,
   ),
   song(
     "uzay-yolculugu",

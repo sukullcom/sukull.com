@@ -576,15 +576,21 @@ describe("Air Piano eğitim", () => {
     expect(l.time).toBeCloseTo(-LEAD_IN + 0.5, 5);
   });
 
-  it("Interstellar ana teması eğitim modunda baştan sona çalınır", () => {
-    const interstellar = getSong("interstellar");
-    expect(interstellar).toBeDefined();
-    const l = new FallingLesson(interstellar!, "wait");
-    expect(l.notes.every((n) => !isBlack(n.midi))).toBe(true);
-    l.demo = true;
-    const played: number[] = [];
-    while (!l.finished) for (const n of l.tick(1 / 60)) played.push(n.midi);
-    expect(played).toEqual(l.notes.map((n) => n.midi));
+  it("film ve popüler temalar eğitim modunda baştan sona çalınır", () => {
+    for (const id of ["interstellar", "inception-time", "game-of-thrones", "pirates", "bella-ciao"]) {
+      const s = getSong(id);
+      expect(s, id).toBeDefined();
+      const l = new FallingLesson(s!, "wait");
+      l.demo = true;
+      const played: number[] = [];
+      while (!l.finished) for (const n of l.tick(1 / 60)) played.push(n.midi);
+      expect(played, id).toEqual(l.notes.map((n) => n.midi));
+    }
+    // Interstellar yalnızca 5 beyaz tuşla (A4–E5) tek elde çalınabilir.
+    const interstellar = getSong("interstellar")!;
+    const pitches = new Set(interstellar.notes.filter((n) => n.midi !== null).map((n) => n.midi!));
+    expect(pitches.size).toBe(5);
+    expect(Array.from(pitches).every((m) => !isBlack(m))).toBe(true);
   });
 });
 
