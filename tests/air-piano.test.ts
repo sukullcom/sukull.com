@@ -577,7 +577,7 @@ describe("Air Piano eğitim", () => {
   });
 
   it("film ve popüler temalar eğitim modunda baştan sona çalınır", () => {
-    for (const id of ["interstellar", "inception-time", "game-of-thrones", "pirates", "bella-ciao"]) {
+    for (const id of ["interstellar-short", "interstellar", "inception-time", "game-of-thrones", "pirates", "bella-ciao"]) {
       const s = getSong(id);
       expect(s, id).toBeDefined();
       const l = new FallingLesson(s!, "wait");

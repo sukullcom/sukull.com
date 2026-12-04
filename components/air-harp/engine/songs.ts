@@ -113,6 +113,22 @@ export const SONGS: Song[] = [
      C4 G3 C4:2 | C4 G3 C4:2`,
   ),
   song(
+    "interstellar-short",
+    "Interstellar — Kısa",
+    "Hans Zimmer · 4 adımlı kısa sürüm (çift el)",
+    1,
+    120,
+    `F3:4+A4:1 E5:1 A4:1 E5:1 |
+     G3:4+B4:1 E5:1 B4:1 E5:1 |
+     A3:4+C5:1 E5:1 C5:1 E5:1 |
+     G3:4+D5:1 E5:1 D5:1 E5:1 |
+     F3:4+A4:1 E5:1 A4:1 E5:1 |
+     G3:4+B4:1 E5:1 B4:1 E5:1 |
+     A3:4+C5:1 E5:1 C5:1 E5:1 |
+     G3:4+D5:1 E5:1 C5:1 B4:1 |
+     A3:4+A4:4`,
+  ),
+  song(
     "interstellar",
     "Interstellar — Main Theme",
     "Hans Zimmer · Cornfield Chase (çift el)",
