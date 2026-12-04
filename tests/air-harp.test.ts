@@ -5,6 +5,13 @@ import {
   DEFAULT_PERMISSIONS_POLICY,
   permissionsPolicyFor,
 } from "@/lib/permissions-policy";
+import {
+  classifyError,
+  describeError,
+  isCameraBlockedByDocumentPolicy,
+  reloadOnceForCameraPolicy,
+  type DocumentWithPolicy,
+} from "@/components/air-harp/errors";
 import { lengthToMidi, midiToFreq, noteName, quantize, SCALES } from "@/components/air-harp/engine/scale";
 import { HarpString, sideOf } from "@/components/air-harp/engine/strings";
 
@@ -21,6 +28,45 @@ describe("Air Harp kamera izni", () => {
       expect(permissionsPolicyFor(p)).toBe(DEFAULT_PERMISSIONS_POLICY);
     }
     expect(DEFAULT_PERMISSIONS_POLICY).toContain("camera=()");
+  });
+
+  it("belge politikası kamerayı engelliyorsa (SPA geçişi) tespit eder", () => {
+    const blocked = { featurePolicy: { allowsFeature: (f: string) => f !== "camera" } } as unknown as DocumentWithPolicy;
+    const allowed = { permissionsPolicy: { allowsFeature: () => true } } as unknown as DocumentWithPolicy;
+    const unsupported = {} as unknown as DocumentWithPolicy;
+
+    expect(isCameraBlockedByDocumentPolicy(blocked)).toBe(true);
+    expect(isCameraBlockedByDocumentPolicy(allowed)).toBe(false);
+    expect(isCameraBlockedByDocumentPolicy(unsupported)).toBe(false);
+  });
+
+  it("belge politikası için sayfayı en fazla bir kez yeniler (döngüye girmez)", () => {
+    const map = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => void map.set(k, v),
+    };
+    let reloads = 0;
+    const reload = () => {
+      reloads += 1;
+    };
+
+    expect(reloadOnceForCameraPolicy({ pathname: "/air-piano", now: 1000, storage, reload })).toBe(true);
+    expect(reloads).toBe(1);
+    // 10 saniye içinde aynı yolda tekrar yenileme yapmaz
+    expect(reloadOnceForCameraPolicy({ pathname: "/air-piano", now: 5000, storage, reload })).toBe(false);
+    expect(reloads).toBe(1);
+    // Farklı yolda ya da süre dolunca yeniden izin verir
+    expect(reloadOnceForCameraPolicy({ pathname: "/air-harp", now: 5000, storage, reload })).toBe(true);
+    expect(reloads).toBe(2);
+    expect(reloadOnceForCameraPolicy({ pathname: "/air-harp", now: 20_000, storage, reload })).toBe(true);
+    expect(reloads).toBe(3);
+  });
+
+  it("işletim sistemi engelini tarayıcı izni reddinden ayırır", () => {
+    expect(classifyError({ name: "NotAllowedError", message: "Permission denied" })).toBe("denied");
+    expect(classifyError({ name: "NotAllowedError", message: "Permission denied by system" })).toBe("systemDenied");
+    expect(describeError("systemDenied", "Air Piano").title).toContain("Cihaz");
   });
 });
 

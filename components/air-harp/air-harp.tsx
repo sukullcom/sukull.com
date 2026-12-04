@@ -38,7 +38,13 @@ import type { AirHarpEngine, EngineSettings, EngineStatus, Mode } from "./engine
 import { ROOT_NAMES, SCALES, type ScaleId } from "./engine/scale";
 import { SONGS } from "./engine/songs";
 import type { HandTracker } from "./engine/tracker";
-import { classifyError, type ErrorKind } from "./errors";
+import {
+  classifyError,
+  isCameraBlockedByDocumentPolicy,
+  reloadOnceForCameraPolicy,
+  tryRecoverCameraPolicy,
+  type ErrorKind,
+} from "./errors";
 import {
   Divider,
   downloadBlob,
@@ -162,6 +168,9 @@ export default function AirHarp() {
   // ------------------------------------------------------------ hazırlık
 
   useEffect(() => {
+    if (isCameraBlockedByDocumentPolicy() && reloadOnceForCameraPolicy()) {
+      return;
+    }
     setPrefs(loadPrefs());
     setCanFullscreen(typeof document !== "undefined" && !!document.documentElement.requestFullscreen);
 
@@ -261,8 +270,14 @@ export default function AirHarp() {
     }
     void audioRef.current?.resume();
 
+    if (isCameraBlockedByDocumentPolicy() && reloadOnceForCameraPolicy()) {
+      startingRef.current = false;
+      return;
+    }
+
+    let stream: MediaStream;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: {
           facingMode: "user",
@@ -271,9 +286,25 @@ export default function AirHarp() {
           frameRate: { ideal: 60, max: 60 },
         },
       });
+    } catch (err) {
+      const kind = classifyError(err);
+      if (kind === "denied" && (await tryRecoverCameraPolicy())) {
+        startingRef.current = false;
+        return;
+      }
+      if (kind === "denied") setPermissionDenied(true);
+      setErrorKind(kind);
+      setPhase("error");
+      teardown();
+      startingRef.current = false;
+      return;
+    }
+
+    try {
       streamRef.current = stream;
       setPermissionDenied(false);
       const video = videoRef.current!;
+      video.muted = true;
       video.srcObject = stream;
       await video.play();
       if (!video.videoWidth) {
@@ -282,10 +313,8 @@ export default function AirHarp() {
           window.setTimeout(resolve, 1500);
         });
       }
-    } catch (err) {
-      const kind = classifyError(err);
-      if (kind === "denied") setPermissionDenied(true);
-      setErrorKind(kind);
+    } catch {
+      setErrorKind("unknown");
       setPhase("error");
       teardown();
       startingRef.current = false;

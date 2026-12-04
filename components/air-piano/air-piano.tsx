@@ -33,7 +33,13 @@ import {
 import { SONGS } from "@/components/air-harp/engine/songs";
 import { noteName } from "@/components/air-harp/engine/scale";
 import type { HandTracker } from "@/components/air-harp/engine/tracker";
-import { classifyError, type ErrorKind } from "@/components/air-harp/errors";
+import {
+  classifyError,
+  isCameraBlockedByDocumentPolicy,
+  reloadOnceForCameraPolicy,
+  tryRecoverCameraPolicy,
+  type ErrorKind,
+} from "@/components/air-harp/errors";
 import {
   Divider,
   downloadBlob,
@@ -146,6 +152,11 @@ export default function AirPiano() {
   // ------------------------------------------------------------ hazırlık
 
   useEffect(() => {
+    // İstemci-içi geçişle (ör. /games veya /login sonrası) gelindiyse belge
+    // `Permissions-Policy: camera=()` başlığını korur; tek seferlik tam yenilemeyle düzelt.
+    if (isCameraBlockedByDocumentPolicy() && reloadOnceForCameraPolicy()) {
+      return;
+    }
     setPrefs(loadPrefs());
     setCanFullscreen(typeof document !== "undefined" && !!document.documentElement.requestFullscreen);
     let cancelled = false;
@@ -233,14 +244,36 @@ export default function AirPiano() {
     }
     void audio?.resume();
 
+    if (isCameraBlockedByDocumentPolicy() && reloadOnceForCameraPolicy()) {
+      startingRef.current = false;
+      return;
+    }
+
+    let stream: MediaStream;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
         video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, max: 60 } },
       });
+    } catch (err) {
+      const kind = classifyError(err);
+      if (kind === "denied" && (await tryRecoverCameraPolicy())) {
+        startingRef.current = false;
+        return;
+      }
+      if (kind === "denied") setPermissionDenied(true);
+      setErrorKind(kind);
+      setPhase("error");
+      teardown();
+      startingRef.current = false;
+      return;
+    }
+
+    try {
       streamRef.current = stream;
       setPermissionDenied(false);
       const video = videoRef.current!;
+      video.muted = true;
       video.srcObject = stream;
       await video.play();
       if (!video.videoWidth) {
@@ -249,10 +282,8 @@ export default function AirPiano() {
           window.setTimeout(resolve, 1500);
         });
       }
-    } catch (err) {
-      const kind = classifyError(err);
-      if (kind === "denied") setPermissionDenied(true);
-      setErrorKind(kind);
+    } catch {
+      setErrorKind("unknown");
       setPhase("error");
       teardown();
       startingRef.current = false;

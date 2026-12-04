@@ -1,5 +1,6 @@
 export type ErrorKind =
   | "denied"
+  | "systemDenied"
   | "notFound"
   | "inUse"
   | "insecure"
@@ -14,9 +15,105 @@ export interface ErrorInfo {
   retry: boolean;
 }
 
+type PolicyLike = { allowsFeature?: (feature: string) => boolean };
+export type DocumentWithPolicy = Document & {
+  permissionsPolicy?: PolicyLike;
+  featurePolicy?: PolicyLike;
+};
+
+const POLICY_RELOAD_KEY = "sukull.camera-policy-reload";
+const POLICY_RELOAD_COOLDOWN_MS = 10_000;
+
+/**
+ * Next.js istemci-içi geçişle (ör. /games → /air-piano veya /login → /air-piano)
+ * gelindiyse belge, önceki sayfanın `Permissions-Policy: camera=()` başlığını
+ * korur ve tarayıcı site izni olsa bile kamerayı reddeder.
+ */
+export function isCameraBlockedByDocumentPolicy(doc?: DocumentWithPolicy | null): boolean {
+  const d = doc ?? (typeof document !== "undefined" ? (document as DocumentWithPolicy) : null);
+  if (!d) return false;
+  const policy = d.permissionsPolicy ?? d.featurePolicy;
+  if (typeof policy?.allowsFeature !== "function") return false;
+  try {
+    return policy.allowsFeature("camera") === false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Belge düzeyi `Permissions-Policy` başlığını almak için sayfayı en fazla bir
+ * kez (10 sn koruma penceresiyle) tam olarak yeniler.
+ */
+export function reloadOnceForCameraPolicy(opts?: {
+  pathname?: string;
+  now?: number;
+  storage?: Pick<Storage, "getItem" | "setItem"> | null;
+  reload?: () => void;
+}): boolean {
+  if (typeof window === "undefined" && !opts?.reload) return false;
+  const pathname = opts?.pathname ?? window.location.pathname;
+  const now = opts?.now ?? Date.now();
+  const storage =
+    opts && "storage" in opts
+      ? opts.storage
+      : (() => {
+          try {
+            return window.sessionStorage;
+          } catch {
+            return null;
+          }
+        })();
+
+  if (!storage) return false;
+
+  try {
+    const prev = storage.getItem(POLICY_RELOAD_KEY);
+    if (prev) {
+      const sep = prev.lastIndexOf(":");
+      const prevPath = sep > 0 ? prev.slice(0, sep) : "";
+      const prevAt = sep > 0 ? Number(prev.slice(sep + 1)) : NaN;
+      if (prevPath === pathname && Number.isFinite(prevAt) && now - prevAt < POLICY_RELOAD_COOLDOWN_MS) {
+        return false;
+      }
+    }
+    storage.setItem(POLICY_RELOAD_KEY, `${pathname}:${now}`);
+  } catch {
+    return false;
+  }
+
+  if (opts?.reload) opts.reload();
+  else window.location.reload();
+  return true;
+}
+
+/**
+ * `getUserMedia` izin hatası verdiğinde belge politikası bayatsa ya da site izni
+ * aslında `granted` durumundaysa tek seferlik tam yenilemeyle kurtarır.
+ */
+export async function tryRecoverCameraPolicy(): Promise<boolean> {
+  if (isCameraBlockedByDocumentPolicy()) {
+    return reloadOnceForCameraPolicy();
+  }
+  try {
+    const perm = await navigator.permissions?.query({ name: "camera" as PermissionName });
+    if (perm?.state === "granted") {
+      return reloadOnceForCameraPolicy();
+    }
+  } catch {
+    /* Permissions API desteklenmiyor */
+  }
+  return false;
+}
+
 export function classifyError(err: unknown): ErrorKind {
-  const name = (err as { name?: string })?.name ?? "";
-  if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") return "denied";
+  const e = err as { name?: string; message?: string } | null | undefined;
+  const name = e?.name ?? "";
+  const message = e?.message ?? "";
+  if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
+    if (/by system/i.test(message)) return "systemDenied";
+    return "denied";
+  }
   if (name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError") return "notFound";
   if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") return "inUse";
   return "unknown";
@@ -51,6 +148,28 @@ function browserSteps(): string[] {
   ];
 }
 
+function systemSteps(): string[] {
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  if (/Macintosh|Mac OS X/i.test(ua)) {
+    return [
+      "Sistem Ayarları → Gizlilik ve Güvenlik → Kamera bölümünü aç.",
+      "Kullandığın tarayıcı için kamera iznini açık yap.",
+      "Tarayıcıyı yeniden başlatıp bu sayfada “Tekrar dene”ye bas.",
+    ];
+  }
+  if (/Windows/i.test(ua)) {
+    return [
+      "Ayarlar → Gizlilik ve güvenlik → Kamera bölümünü aç.",
+      "Masaüstü uygulamalarının kamerana erişmesine izin ver.",
+      "Tarayıcıyı yeniden başlatıp “Tekrar dene”ye bas.",
+    ];
+  }
+  return [
+    "Cihaz ayarlarından tarayıcı için kamera iznini aç.",
+    "Sayfayı yenileyip “Tekrar dene”ye bas.",
+  ];
+}
+
 export function describeError(kind: ErrorKind, app = "Air Harp"): ErrorInfo {
   switch (kind) {
     case "denied":
@@ -58,6 +177,13 @@ export function describeError(kind: ErrorKind, app = "Air Harp"): ErrorInfo {
         title: "Kamera izni verilmedi",
         body: `${app} ellerini görebilmek için kameraya ihtiyaç duyuyor. Görüntün yalnızca cihazında işlenir; hiçbir yere gönderilmez ve kaydedilmez.`,
         steps: browserSteps(),
+        retry: true,
+      };
+    case "systemDenied":
+      return {
+        title: "Cihaz kamera erişimini engelliyor",
+        body: `Tarayıcı izni açık olsa da işletim sistemin tarayıcının kameraya erişmesine izin vermiyor.`,
+        steps: systemSteps(),
         retry: true,
       };
     case "notFound":

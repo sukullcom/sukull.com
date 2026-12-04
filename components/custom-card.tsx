@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { ButtonProps } from "@/components/ui/button";
+import { isCameraPath } from "@/lib/permissions-policy";
 
 interface CardProps {
   imageSrc?: string;
@@ -48,15 +49,31 @@ const CustomCard: React.FC<CardProps> = ({
         ) : null}
         <h3 className="text-xl font-semibold text-center mb-4">{title}</h3>
         <div className="mt-auto w-full">
-          <Link prefetch={false} href={disabled ? "#" : href} className="w-full block">
-            <Button 
-              variant={variant}
-              className="w-full whitespace-pre-line"
-              disabled={disabled}
-            >
-              {buttonText}
-            </Button>
-          </Link>
+          {!disabled && isCameraPath(href) ? (
+            // Kamera gerektiren sayfalara tam belge geçişiyle git; aksi hâlde
+            // Next.js SPA geçişi önceki sayfanın `Permissions-Policy: camera=()`
+            // başlığını korur ve tarayıcı izni olsa bile kamerayı reddeder.
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
+            <a href={href} className="w-full block">
+              <Button
+                variant={variant}
+                className="w-full whitespace-pre-line"
+                disabled={disabled}
+              >
+                {buttonText}
+              </Button>
+            </a>
+          ) : (
+            <Link prefetch={false} href={disabled ? "#" : href} className="w-full block">
+              <Button
+                variant={variant}
+                className="w-full whitespace-pre-line"
+                disabled={disabled}
+              >
+                {buttonText}
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
     </div>
