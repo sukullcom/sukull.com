@@ -11,6 +11,11 @@ export interface SongNote {
   /** MIDI numarası; sus için null. */
   midi: number | null;
   beats: number;
+  /**
+   * Aynı anda (çift el / akor olarak) basılacak ek notalar (piyano eğitiminde).
+   * Her birinin kendi süresi vardır; adım `beats` kadar ilerler.
+   */
+  chord?: { midi: number; beats: number }[];
 }
 
 export interface Song {
@@ -31,15 +36,25 @@ export function parseNote(token: string): number {
   return (Number(m[3]) + 1) * 12 + LETTERS[m[1]] + acc;
 }
 
+function parsePart(part: string): { midi: number | null; beats: number } {
+  const [name, dur] = part.split(":");
+  const beats = dur ? Number(dur) : 1;
+  if (!(beats > 0)) throw new Error(`Geçersiz süre: ${part}`);
+  return { midi: name === "r" ? null : parseNote(name), beats };
+}
+
 export function parseMelody(src: string): SongNote[] {
   return src
     .split(/[\s|]+/)
     .filter(Boolean)
     .map((tok) => {
-      const [name, dur] = tok.split(":");
-      const beats = dur ? Number(dur) : 1;
-      if (!(beats > 0)) throw new Error(`Geçersiz süre: ${tok}`);
-      return { midi: name === "r" ? null : parseNote(name), beats };
+      const parts = tok.split("+").map(parsePart);
+      const main = parts[parts.length - 1];
+      if (parts.length === 1) return main;
+      const chord = parts
+        .slice(0, -1)
+        .filter((p): p is { midi: number; beats: number } => p.midi !== null);
+      return chord.length ? { ...main, chord } : main;
     });
 }
 
@@ -100,15 +115,22 @@ export const SONGS: Song[] = [
   song(
     "interstellar",
     "Interstellar — Main Theme",
-    "Hans Zimmer · Cornfield Chase (sade)",
+    "Hans Zimmer · First Step & Cornfield Chase (çift el)",
     2,
-    112,
-    `A4 E5:2 | A4 E5:2 | B4 E5:2 | B4 E5:2 |
-     C5 E5:2 | C5 E5:2 | D5 E5:2 | D5 E5 C5 |
-     A4 E5 A4 | A4 E5 A4 | B4 E5 B4 | B4 E5 B4 |
-     C5 E5 C5 | C5 E5 C5 | D5 E5 D5 | D5 E5 C5 |
-     D5 C5 B4 | D5 C5 B4 | D5 C5 B4 | D5 C5 B4 |
-     A4 E5:2 | B4 E5:2 | C5 E5:2 | D5 E5 C5 | A4:3`,
+    114,
+    `F3:3+A4:1 E5:2 | F3:3+A4:1 E5:2 |
+     G3:3+B4:1 E5:2 | G3:3+B4:1 E5:2 |
+     A3:3+C5:1 E5:2 | A3:3+C5:1 E5:2 |
+     G3:3+D5:1 E5:2 | G3:3+D5:1 C5:1 B4:1 |
+     F3:3+A4:1 E5:1 A4:1 | F3:3+E5:1 A4:1 E5:1 |
+     G3:3+B4:1 E5:1 B4:1 | G3:3+E5:1 B4:1 E5:1 |
+     A3:3+C5:1 E5:1 C5:1 | A3:3+E5:1 C5:1 E5:1 |
+     G3:3+D5:1 E5:1 D5:1 | G3:3+E5:1 C5:1 B4:1 |
+     F3:3+A4:1 E5:1 A4:1 | G3:3+B4:1 E5:1 B4:1 |
+     A3:3+C5:1 E5:1 C5:1 | G3:3+D5:1 C5:1 B4:1 |
+     F3:3+A4:1 E5:2 | G3:3+B4:1 E5:2 |
+     A3:3+C5:1 E5:2 | G3:3+D5:1 C5:1 B4:1 |
+     A3:4+A4:4`,
   ),
   song(
     "inception-time",

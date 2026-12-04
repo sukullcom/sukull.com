@@ -485,7 +485,7 @@ describe("Air Piano klavye", () => {
 
   it("şarkı aralığı tüm notaları kapsar", () => {
     for (const song of SONGS) {
-      const midis = song.notes.filter((n) => n.midi !== null).map((n) => n.midi!) as number[];
+      const midis = new FallingLesson(song, "wait").notes.map((n) => n.midi);
       const r = rangeForNotes(midis);
       for (const m of midis) {
         expect(m).toBeGreaterThanOrEqual(r.lo);
@@ -586,11 +586,22 @@ describe("Air Piano eğitim", () => {
       while (!l.finished) for (const n of l.tick(1 / 60)) played.push(n.midi);
       expect(played, id).toEqual(l.notes.map((n) => n.midi));
     }
-    // Interstellar yalnızca 5 beyaz tuşla (A4–E5) tek elde çalınabilir.
+    // Interstellar çift el (sol el F3-G3-A3 bas, sağ el A4-E5 melodi), siyah tuşsuz ve eşzamanlı akorlu.
     const interstellar = getSong("interstellar")!;
-    const pitches = new Set(interstellar.notes.filter((n) => n.midi !== null).map((n) => n.midi!));
-    expect(pitches.size).toBe(5);
-    expect(Array.from(pitches).every((m) => !isBlack(m))).toBe(true);
+    const lesson = new FallingLesson(interstellar, "wait");
+    const allPitches = Array.from(new Set(lesson.notes.map((n) => n.midi)));
+    expect(allPitches.every((m) => !isBlack(m))).toBe(true);
+    expect(Math.min(...allPitches)).toBe(53); // F3 (sol el bas)
+    expect(Math.max(...allPitches)).toBe(76); // E5 (sağ el melodi)
+    // İlk anda F3 ve A4 aynı anda başlar; Bekle modunda hangi el önce basarsa bassın kabul edilir.
+    const firstBatch = lesson.notes.filter((n) => n.start === 0);
+    expect(firstBatch.map((n) => n.midi).sort((a, b) => a - b)).toEqual([53, 69]);
+    lesson.tick(LEAD_IN + 0.1);
+    expect(lesson.waiting).toBe(true);
+    expect(lesson.press(69)).toBe("perfect"); // önce sağ el
+    expect(lesson.waiting).toBe(true); // sol el hâlâ bekleniyor
+    expect(lesson.press(53)).toBe("perfect"); // sonra sol el
+    expect(lesson.waiting).toBe(false);
   });
 });
 

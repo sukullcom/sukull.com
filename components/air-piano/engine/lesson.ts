@@ -74,11 +74,16 @@ export class FallingLesson {
     const notes: FallingNote[] = [];
     for (const n of song.notes) {
       const dur = n.beats * spb;
+      if (n.chord) {
+        for (const c of n.chord) {
+          notes.push({ midi: c.midi, start: t, dur: c.beats * spb * 0.92, state: "pending" });
+        }
+      }
       if (n.midi !== null) notes.push({ midi: n.midi, start: t, dur: dur * 0.92, state: "pending" });
       t += dur;
     }
     this.notes = notes;
-    this.end = t;
+    this.end = notes.reduce((acc, n) => Math.max(acc, n.start + n.dur), t);
   }
 
   get index(): number {
@@ -130,11 +135,19 @@ export class FallingLesson {
     if (this.finished || this.demo || this.time < -0.5) return null;
     if (this.style === "wait") {
       const p = this.nextPending();
-      if (p && p.midi === midi && this.time >= p.start - WAIT_EARLY) {
-        p.state = "hit";
-        this.perfect++;
-        this.waiting = false;
-        return "perfect";
+      if (p && this.time >= p.start - WAIT_EARLY) {
+        const match = this.notes.find(
+          (n) => n.state === "pending" && Math.abs(n.start - p.start) < 0.01 && n.midi === midi,
+        );
+        if (match) {
+          match.state = "hit";
+          this.perfect++;
+          const moreAtStart = this.notes.some(
+            (n) => n.state === "pending" && Math.abs(n.start - p.start) < 0.01,
+          );
+          this.waiting = moreAtStart && this.time >= p.start;
+          return "perfect";
+        }
       }
       this.wrong++;
       return "wrong";
