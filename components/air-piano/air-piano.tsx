@@ -119,7 +119,13 @@ const MODES: Record<PianoMode, { label: string; icon: typeof Piano; desc: string
   learn: { label: "Eğitim", icon: GraduationCap, desc: "Düşen renkli notalara zamanında bas." },
 };
 
-export default function AirPiano() {
+export default function AirPiano({
+  backHref = "/games",
+  backLabel = "Oyunlar",
+}: {
+  backHref?: string;
+  backLabel?: string;
+} = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -529,12 +535,22 @@ export default function AirPiano() {
         aria-label="Air Piano sahnesi"
       />
 
-      {phase === "intro" && <IntroScreen onStart={start} modelProgress={modelProgress} permissionDenied={permissionDenied} />}
+      {phase === "intro" && (
+        <IntroScreen
+          onStart={start}
+          modelProgress={modelProgress}
+          permissionDenied={permissionDenied}
+          backHref={backHref}
+          backLabel={backLabel}
+        />
+      )}
       {phase === "starting" && <StartingScreen step={step} progress={modelProgress} />}
       {phase === "error" && errorKind && (
         <ErrorScreen
           kind={errorKind}
           app="Air Piano"
+          backHref={backHref}
+          backLabel={backHref === "/games" ? "Oyunlara dön" : "Ana sayfaya dön"}
           onRetry={() => {
             setPhase("intro");
             void start();
@@ -546,7 +562,7 @@ export default function AirPiano() {
         <>
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4" style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}>
             <div className="pointer-events-auto flex items-center gap-2">
-              <IconLink href="/games" label="Oyunlara dön">
+              <IconLink href={backHref} label={backHref === "/games" ? "Oyunlara dön" : "Ana sayfaya dön"}>
                 <ArrowLeft className="h-5 w-5" />
               </IconLink>
               <ModeSwitch mode={mode} onChange={setMode} />
@@ -722,13 +738,25 @@ const STEPS: Record<PianoMode, { icon: typeof Hand; title: string; text: string 
   ],
 };
 
-function IntroScreen({ onStart, modelProgress, permissionDenied }: { onStart: () => void; modelProgress: number; permissionDenied: boolean }) {
+function IntroScreen({
+  onStart,
+  modelProgress,
+  permissionDenied,
+  backHref,
+  backLabel,
+}: {
+  onStart: () => void;
+  modelProgress: number;
+  permissionDenied: boolean;
+  backHref: string;
+  backLabel: string;
+}) {
   return (
     <div className="absolute inset-0 overflow-y-auto">
       <DecorKeys />
       <div className="relative mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center gap-7 px-5 py-16 text-center">
-        <Link href="/games" className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white/80 transition hover:bg-white/20">
-          <ArrowLeft className="h-4 w-4" /> Oyunlar
+        <Link href={backHref} className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white/80 transition hover:bg-white/20">
+          <ArrowLeft className="h-4 w-4" /> {backLabel}
         </Link>
         <div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300/80">Sukull Lab</p>

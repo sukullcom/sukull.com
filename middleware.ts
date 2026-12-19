@@ -11,7 +11,7 @@ import {
 import { getApiAllowedOrigins } from '@/lib/same-origin-api'
 import { isPublicShareImage, isRetiredMarketplacePath } from '@/lib/marketplace/public-path'
 import { isPublicPrivateLessonPath } from '@/lib/private-lesson-public'
-import { permissionsPolicyFor } from '@/lib/permissions-policy'
+import { cameraAliasTarget, isCameraPath, permissionsPolicyFor } from '@/lib/permissions-policy'
 
 const isProd = process.env.NODE_ENV === 'production';
 
@@ -419,11 +419,20 @@ export async function middleware(req: NextRequest) {
     return response;
   }
 
-  // Always-public marketing/legal pages. These must be reachable for both
-  // anonymous visitors (SEO + KVKK / mesafeli satış compliance) AND for
-  // signed-in users (footer links from /learn, /shop, etc.) without ever
+  // Türkçe enstrüman URL kısayolları (/air-piyano → /air-piano vb.).
+  const cameraAlias = cameraAliasTarget(pathname);
+  if (cameraAlias) {
+    const url = req.nextUrl.clone();
+    url.pathname = cameraAlias;
+    const redirect = NextResponse.redirect(url, 308);
+    redirect.headers.set(REQUEST_ID_HEADER, requestId);
+    return redirect;
+  }
+
+  // Always-public marketing/legal pages and camera instruments. These must be
+  // reachable for both anonymous visitors AND signed-in users without ever
   // redirecting. We short-circuit before the auth cookie check so Supabase
-  // isn't hit for a static document view.
+  // isn't hit for a public page view.
   if (
     pathname === '/hakkimizda' ||
     pathname === '/bildirim/iptal' ||
@@ -431,6 +440,7 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/yasal/') ||
     pathname === '/courses' ||
     pathname.startsWith('/courses/') ||
+    isCameraPath(pathname) ||
     isPublicShareImage(pathname)
   ) {
     const response = NextResponse.next({ request: { headers: forwardedHeaders } });

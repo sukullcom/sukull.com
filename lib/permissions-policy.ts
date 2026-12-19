@@ -10,8 +10,19 @@ export const CAMERA_PERMISSIONS_POLICY = 'camera=(self), microphone=(), geolocat
 
 const CAMERA_PATHS: readonly string[] = ['/air-harp', '/air-piano', '/air-drums'];
 
+const CAMERA_ALIASES: Record<string, string> = {
+  '/air-piyano': '/air-piano',
+  '/air-arp': '/air-harp',
+  '/air-bateri': '/air-drums',
+};
+
 export function isCameraPath(pathname: string): boolean {
   return CAMERA_PATHS.some((p) => pathname === p || pathname.startsWith(p + '/'));
+}
+
+export function cameraAliasTarget(pathname: string): string | null {
+  const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  return CAMERA_ALIASES[clean] ?? null;
 }
 
 export function permissionsPolicyFor(pathname: string): string {

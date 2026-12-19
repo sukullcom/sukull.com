@@ -128,7 +128,19 @@ export function StartingScreen({ step, progress }: { step: StartStep; progress: 
   );
 }
 
-export function ErrorScreen({ kind, onRetry, app }: { kind: ErrorKind; onRetry: () => void; app?: string }) {
+export function ErrorScreen({
+  kind,
+  onRetry,
+  app,
+  backHref = "/games",
+  backLabel = "Oyunlara dön",
+}: {
+  kind: ErrorKind;
+  onRetry: () => void;
+  app?: string;
+  backHref?: string;
+  backLabel?: string;
+}) {
   const info = describeError(kind, app);
   return (
     <div className="absolute inset-0 flex items-center justify-center overflow-y-auto px-5 py-10">
@@ -161,10 +173,10 @@ export function ErrorScreen({ kind, onRetry, app }: { kind: ErrorKind; onRetry: 
             </button>
           )}
           <Link
-            href="/games"
+            href={backHref}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3 font-semibold transition hover:bg-white/20"
           >
-            Oyunlara dön
+            {backLabel}
           </Link>
         </div>
       </div>

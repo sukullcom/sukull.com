@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CAMERA_PERMISSIONS_POLICY,
   DEFAULT_PERMISSIONS_POLICY,
+  cameraAliasTarget,
   permissionsPolicyFor,
 } from "@/lib/permissions-policy";
 import {
@@ -28,6 +29,15 @@ describe("Air Harp kamera izni", () => {
       expect(permissionsPolicyFor(p)).toBe(DEFAULT_PERMISSIONS_POLICY);
     }
     expect(DEFAULT_PERMISSIONS_POLICY).toContain("camera=()");
+  });
+
+  it("Türkçe URL kısayollarını asıl enstrüman yollarına yönlendirir", () => {
+    expect(cameraAliasTarget("/air-piyano")).toBe("/air-piano");
+    expect(cameraAliasTarget("/air-piyano/")).toBe("/air-piano");
+    expect(cameraAliasTarget("/air-arp")).toBe("/air-harp");
+    expect(cameraAliasTarget("/air-bateri")).toBe("/air-drums");
+    expect(cameraAliasTarget("/air-piano")).toBeNull();
+    expect(cameraAliasTarget("/air-piyanos")).toBeNull();
   });
 
   it("belge politikası kamerayı engelliyorsa (SPA geçişi) tespit eder", () => {
