@@ -14,5 +14,5 @@ export default function AirHarpPage() {
   const signedIn = cookies()
     .getAll()
     .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
-  return <AirHarp backHref={signedIn ? "/games" : "/"} backLabel={signedIn ? "Oyunlar" : "Ana sayfa"} />;
+  return <AirHarp backHref={signedIn ? "/games" : "/air"} backLabel={signedIn ? "Oyunlar" : "Enstrümanlar"} />;
 }

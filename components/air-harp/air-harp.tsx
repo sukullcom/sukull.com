@@ -608,7 +608,7 @@ export default function AirHarp({
         <ErrorScreen
           kind={errorKind}
           backHref={backHref}
-          backLabel={backHref === "/games" ? "Oyunlara dön" : "Ana sayfaya dön"}
+          backLabel={backHref === "/games" ? "Oyunlara dön" : backHref === "/air" ? "Enstrümanlara dön" : "Ana sayfaya dön"}
           onRetry={() => {
             setPhase("intro");
             void start();
@@ -620,7 +620,7 @@ export default function AirHarp({
         <>
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4" style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}>
             <div className="pointer-events-auto flex items-center gap-2">
-              <IconLink href={backHref} label={backHref === "/games" ? "Oyunlara dön" : "Ana sayfaya dön"}>
+              <IconLink href={backHref} label={backHref === "/games" ? "Oyunlara dön" : backHref === "/air" ? "Enstrümanlara dön" : "Ana sayfaya dön"}>
                 <ArrowLeft className="h-5 w-5" />
               </IconLink>
               <ModeSwitch mode={mode} onChange={setMode} />

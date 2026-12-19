@@ -14,5 +14,5 @@ export default function AirPianoPage() {
   const signedIn = cookies()
     .getAll()
     .some((c) => c.name.startsWith("sb-") && c.name.includes("-auth-token"));
-  return <AirPiano backHref={signedIn ? "/games" : "/"} backLabel={signedIn ? "Oyunlar" : "Ana sayfa"} />;
+  return <AirPiano backHref={signedIn ? "/games" : "/air"} backLabel={signedIn ? "Oyunlar" : "Enstrümanlar"} />;
 }

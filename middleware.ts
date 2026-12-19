@@ -440,6 +440,8 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/yasal/') ||
     pathname === '/courses' ||
     pathname.startsWith('/courses/') ||
+    pathname === '/air' ||
+    pathname === '/air/' ||
     isCameraPath(pathname) ||
     isPublicShareImage(pathname)
   ) {
